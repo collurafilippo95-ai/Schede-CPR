@@ -1,0 +1,34 @@
+SCHEDE CYBERPUNK RED - come pubblicarla (5 minuti, gratis)
+
+OPZIONE A - Netlify Drop (la piu' semplice, senza account per provarla)
+1. Vai su https://app.netlify.com/drop
+2. Trascina la cartella "schede-cpr" (quella con index.html dentro).
+3. Ottieni un link tipo https://nome-casuale.netlify.app  -> mandalo al tuo amico.
+   Registrando un account gratuito il link resta tuo e puoi scegliere il nome.
+
+OPZIONE B - GitHub Pages
+1. Crea un repository pubblico su GitHub e carica tutti i file di questa cartella.
+2. Settings > Pages > Branch: main / root > Save.
+3. Il link sara' https://TUONOME.github.io/NOMEREPO/
+
+USO
+- Apri il link una volta con internet: poi funziona anche offline.
+- Telefono: menu del browser > "Aggiungi a schermata Home" / "Installa app".
+- I personaggi sono salvati sul dispositivo (non online): tu e il tuo amico non vedete le schede dell'altro.
+- "Backup" nell'elenco salva tutti i personaggi in un file .json; "Importa" li rimette (anche su un altro dispositivo).
+- Non cancellare i dati del sito dal browser senza aver fatto un backup.
+
+AGGIORNARE L'APP
+Quando ti mando una nuova versione, ricarica i file nello stesso posto (Netlify: trascina di nuovo la cartella
+sul sito; GitHub: sostituisci i file). Al prossimo accesso con internet tutti ricevono la versione nuova.
+
+v6: oggetti come pulsanti (scheda completa, vendi/usa), conferme su acquisti e vendite, requisiti cyberware, data di gioco, modificatori reali, munizioni caricate.
+
+=== Versione 7 ===
+- Capacità di ruolo: tocca il riquadro sulla scheda pag. 1. Solitario, Tecnico e Meditech hanno la ripartizione dei punti; tutti i ruoli hanno note e testo del manuale (con le regole del tuo Grado).
+- Tocca la sigla di una statistica o il nome di un'abilità per la spiegazione del manuale.
+- Armature: Corpo/Testa; lo Scudo ha la sua categoria e va sempre nello slot Scudo.
+- Munizioni: tocca "Munizioni" (pag. 2 o pannello cataloghi) per scorte, acquisto e correzioni. Le armi consumano la scorta quando le ricarichi o cambi tipo.
+- Catalogo armi: tabella gittata, modalità di fuoco, qualità (Bassa/Standard/Alta, scelta all'acquisto), accessori.
+- Cyberware: restrizioni per arto (braccio/gamba), un solo Speedware, un solo Telaio, una sola mano/piede/copertura per arto, ecc.
+- Nuovo catalogo "Equipaggiamento" e filtro per fonte (Black Chrome, Black Chrome+, Garage, Farmacia, Cyberware in Saldo, Mezzanotte, DLC-02, In Silenzio).
