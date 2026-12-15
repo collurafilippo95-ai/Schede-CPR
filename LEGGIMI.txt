@@ -41,3 +41,13 @@ v6: oggetti come pulsanti (scheda completa, vendi/usa), conferme su acquisti e v
   Composto Binario, Guaina Occultante, Profumo Nymph, Scanner per Impronte, Scanner Retinico, Tuta Brandizzata, Cuffia da Capocarro.
 - Le Cyberdita di Black Chrome mantengono il testo breve del listino (nel manuale sono solo in elenco).
 - Aggiornamento sul sito: carica i 5 file nel repository GitHub (Add file > Upload files) e fai Commit.
+
+=== v9 ===
+- Creazione personaggio: tocca il nome di una statistica o di un'abilità (scheda con la descrizione del manuale) e il riquadro "Capacità di ruolo" (descrizione completa, senza campi da compilare).
+- Oggetti mancanti aggiunti da Black Chrome: 20 cyberware (Alveolo Low Cost, Coprocessore Riflessi, Cyberbraccio Neo-Soviet, Cybermano Modulare, Flashbulb, Lanciarete e Shotgun Popup, Schermature, Upgrade per Cyberarti, ecc.), 3 Telai Lineari impiantati + EL-F4-NT, 7 armi (Matchmaker, Engage, Mastiff, ModFire 10X, Tommyknocker, Bouncer, FangFist), armature/abiti (Armatura Shock, Lotos Netsuit, Casco MechaMan, Holo-Wear, Guanto Smart), 4 esplosivi, fluidi Arasaka, Porta-Printer, Aerial Sphere, veicoli (AeroCop, Herakles, Street King, MegaHauler, Hoverboard JetBoy).
+- Le Cyberdita ora hanno il testo esatto del manuale e richiedono una Cybermano Modulare.
+- Corretti i dati di TechHammer e Sternmeyer M-04 (erano scambiati con altre armi).
+- Descrizioni più leggibili: citazione in corsivo, regole in paragrafi, bonus in verde e malus in rosso, VD/danni/prezzi evidenziati, statistiche come "pillole", requisiti in riquadro rosso.
+- Cyberware con armi (lame, Wolvers, Popup, Cyberdita armate...): compaiono anche nella sezione Armi della pagina 1, collegate al cyberware (se lo vendi/rimuovi spariscono).
+- Corretto il controllo requisiti dei Telai Lineari: ora conta anche l'aumento di FIS dato dai Lacci Osseo-Muscolari già installati.
+- Aggiornamento sul sito: carica i 5 file nel repository GitHub (Add file > Upload files) e fai Commit.
