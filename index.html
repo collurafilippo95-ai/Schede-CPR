@@ -198,7 +198,18 @@ input.itb,textarea.itb{background:rgba(20,48,122,.08)!important}
 .cwb .ck input{pointer-events:none}.cwb .ck.itb{background:rgba(20,48,122,.12)}
 .mdb{position:absolute;left:1px;top:1px;font:700 8px/9px Arial;padding:0 2px;border-radius:2px;color:#fff;z-index:4;pointer-events:none}.mdb.up{background:#1e8a3a}.mdb.dn{background:#d3281c}
 .md .cp{cursor:pointer}.md .cp:hover{border-color:#d3281c}
-.md .rqd{margin:6px 0;font-size:14px}.md .red{color:#ff3b30;text-transform:uppercase}
+.md .rqd{margin:6px 0;font-size:14px}
+.mkb .dib{margin-left:auto;display:flex;gap:6px}.mkb .dib button{display:flex;align-items:center;gap:4px;padding:5px 10px}
+.md .dpk{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}.md .dpk b{font-size:34px;min-width:50px;text-align:center}.md .dpk button{font-size:22px;width:48px}
+.md .dtray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0;min-height:70px}
+.md .dd{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#d3281c,#7a120b);border:2px solid #ff6a5c;color:#fff;font:800 26px Arial;box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.md .dd.s6{border-radius:12px}.md .dd.s10{clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);border-radius:0;border:0;width:66px;height:66px;padding-top:6px}
+.md .dd.roll{animation:dsh .38s linear infinite}.md .dd.land{animation:dpop .35s ease-out}
+@keyframes dsh{0%{transform:rotate(0) translateY(0) scale(1)}25%{transform:rotate(95deg) translateY(-16px) scale(1.08)}50%{transform:rotate(190deg) translateY(0) scale(.95)}75%{transform:rotate(275deg) translateY(-10px) scale(1.06)}100%{transform:rotate(360deg) translateY(0) scale(1)}}
+@keyframes dpop{0%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.92)}100%{transform:scale(1)}}
+.md .dtot{text-align:center;margin:6px 0 4px}.md .dtot small{display:block;color:#999;text-transform:uppercase;letter-spacing:.08em;font-size:11px}.md .dtot b{font-size:54px;color:#fff;line-height:1}
+.md .dh{margin:10px 0;padding:8px 10px;border-radius:6px;font-weight:700}.md .dh.up{background:#14221a;border:1px solid #1e8a3a;color:#7fe08a}.md .dh.dn{background:#261616;border:1px solid #d3281c;color:#ff7b6b}
+.md .red{color:#ff3b30;text-transform:uppercase}
 .md .id p{margin:7px 0}.md .id h4{margin:14px 0 4px;color:#ff6a5c;font-size:12px;letter-spacing:.06em;border-bottom:1px solid #3a2020;padding-bottom:2px}
 .md .id .fl{font-style:italic;color:#8f8f8f;border-left:3px solid #444;padding:1px 0 1px 10px;margin:8px 0 10px}
 .md .id ul{list-style:none;margin:5px 0 8px;padding:0}.md .id li{position:relative;background:#1b1b1b;border-left:3px solid #3a3a3a;border-radius:4px;margin:4px 0;padding:6px 9px 6px 12px}
@@ -422,7 +433,7 @@ function renderWizard(){
   <div class="der" id="der"></div>`;
  else h=`<h2>Abilità</h2><p>Accanto a ogni abilità vedi il valore della statistica e il totale (statistica + livello). Hai ${CFG.skills} punti. ${SKALL.filter(x=>x.min&&!x.free).length*CFG.smin} sono già assegnati alle ${SKALL.filter(x=>x.min&&!x.free).length} abilità di base (livello ${CFG.smin}, non scendono sotto). In più hai la lingua madre a livello 4, gratis: scrivi il nome della lingua. Le abilità con (×2) costano il doppio. Livello massimo alla creazione: ${CFG.slevel}.</p>
   ${SKCAT.map(g=>`<div class="grp">${g.t}</div>`+g.items.map(x=>x.head?`<div class="row" style="border-left-color:#777"><div class="nm">${x.label}<small>${x.code}</small></div></div>`:
-   `<div class="row${x.sub?' sub':''}"><div class="nm">${x.sub?`<input class="t" data-wn="${x.key}" placeholder="Nome (${x.label})" autocomplete="off"><small data-st="${x.key}" style="display:block;margin:3px 0 0"></small>`:`<span class="inf" data-act="wkinfo" data-n="${esc(x.label)}">${x.label}</span><small data-st="${x.key}"></small>`}</div>${stepper(`data-act="wlv" data-k="${x.key}" data-d="-1"`,`data-lv="${x.key}"`,`data-act="wlv" data-k="${x.key}" data-d="1"`)}</div>`).join('')).join('')}`;
+   `<div class="row${x.sub?' sub':''}"><div class="nm">${x.sub?`<span class="inf" data-act="wkinfo" data-n="${esc(x.label)}" style="display:block;margin-bottom:3px">${x.label}</span><input class="t" data-wn="${x.key}" placeholder="Nome (${x.label})" autocomplete="off"><small data-st="${x.key}" style="display:block;margin:3px 0 0"></small>`:`<span class="inf" data-act="wkinfo" data-n="${esc(x.label)}">${x.label}</span><small data-st="${x.key}"></small>`}</div>${stepper(`data-act="wlv" data-k="${x.key}" data-d="-1"`,`data-lv="${x.key}"`,`data-act="wlv" data-k="${x.key}" data-d="1"`)}</div>`).join('')).join('')}`;
  app.innerHTML=`<div id="bar"><button class="g" data-act="back">←</button><h1>Nuovo personaggio · passo ${n}/3</h1><span class="rem" id="rem" ${n===1?'style="display:none"':''}></span></div>
   <div class="wz">${h}</div><div class="wzf">${n>1?'<button class="g" data-act="wback">Indietro</button>':''}<button data-act="wnext">${n===3?'Crea personaggio':'Avanti'}</button></div>`;
  $$('[data-k]',app).forEach(el=>{el.value=el.dataset.k==='__name'?cur.name:(cur.data[el.dataset.k]??'')});
@@ -466,7 +477,7 @@ async function viewList(){
 function viewSheet(){
  app.innerHTML=`<div id="bar"><button class="g" data-act="back">←</button><input class="nm" data-k="__name" placeholder="Nome personaggio" autocomplete="off"><div class="tabs">${[1,2,3].map(n=>`<button class="g tb" data-act="tab" data-n="${n}">${n}</button>`).join('')}<button class="g tb" data-act="tab" data-n="4">Immagini</button></div><div class="zm"><button class="g" data-act="zm" data-d="-1">−</button><button class="g" data-act="zm" data-d="0">Adatta</button><button class="g" data-act="zm" data-d="1">+</button></div><button class="g" id="autob" data-act="auto"></button><button class="g" data-act="print">Stampa</button><button class="g" data-act="expone">Esporta</button><span id="st"></span></div>
  <div id="pages">${P1}${P2}${P3}</div>
- <div class="mk"><div class="mkh">Mercato e cataloghi · Denaro: <b id="mkm"></b> <button class="g" data-act="money">Denaro e movimenti</button></div><div class="mkb">${[['drugs','Droghe'],['weapons','Armi'],['armor','Armature'],['housing','Alloggi'],['life','Stili di vita'],['veh','Veicoli'],['cyberware','Cyberware'],['gear','Equipaggiamento']].map(([t,l])=>`<button data-act="shop" data-t="${t}">${l}</button>`).join('')}<button data-act="ammo">Munizioni</button></div><div class="mkb"><button class="g" data-act="payrent">Paga affitto</button><button class="g" data-act="paylife">Paga stile di vita</button></div><div class="mkb dtb"><label>Data di gioco</label><input class="t" data-dt="d" inputmode="numeric" maxlength="2" placeholder="gg"><span>/</span><input class="t" data-dt="m" inputmode="numeric" maxlength="2" placeholder="mm"><span>/</span><input class="t" data-dt="y" inputmode="numeric" maxlength="4" placeholder="aaaa" style="width:70px"><span class="muted">usata per acquisti di cyberware e movimenti</span></div><div class="fxp"><div class="mkh" style="margin:8px 0 4px">Effetti attivi e modificatori</div><div id="fxl"></div></div><div class="mkn">Dentro la scheda puoi anche toccare le intestazioni evidenziate (Arma, Armatura, nome di una zona cyberware) o il pulsante ? e i + per aprire la scelta corrispondente. Gli oggetti acquistati sono pulsanti: toccali per la scheda completa (uso, vendita, munizioni).</div></div>
+ <div class="mk"><div class="mkh">Mercato e cataloghi · Denaro: <b id="mkm"></b> <button class="g" data-act="money">Denaro e movimenti</button></div><div class="mkb">${[['drugs','Droghe'],['weapons','Armi'],['armor','Armature'],['housing','Alloggi'],['life','Stili di vita'],['veh','Veicoli'],['cyberware','Cyberware'],['gear','Equipaggiamento']].map(([t,l])=>`<button data-act="shop" data-t="${t}">${l}</button>`).join('')}<button data-act="ammo">Munizioni</button></div><div class="mkb"><button class="g" data-act="payrent">Paga affitto</button><button class="g" data-act="paylife">Paga stile di vita</button><span class="dib"><button class="g" data-act="dice" data-s="6" title="Lancia d6" aria-label="Lancia d6"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg> d6</button><button class="g" data-act="dice" data-s="10" title="Lancia d10" aria-label="Lancia d10"><svg viewBox="0 0 24 24" width="26" height="26"><polygon points="12,2 22,9 18,22 6,22 2,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg> d10</button></span></div><div class="mkb dtb"><label>Data di gioco</label><input class="t" data-dt="d" inputmode="numeric" maxlength="2" placeholder="gg"><span>/</span><input class="t" data-dt="m" inputmode="numeric" maxlength="2" placeholder="mm"><span>/</span><input class="t" data-dt="y" inputmode="numeric" maxlength="4" placeholder="aaaa" style="width:70px"><span class="muted">usata per acquisti di cyberware e movimenti</span></div><div class="fxp"><div class="mkh" style="margin:8px 0 4px">Effetti attivi e modificatori</div><div id="fxl"></div></div><div class="mkn">Dentro la scheda puoi anche toccare le intestazioni evidenziate (Arma, Armatura, nome di una zona cyberware) o il pulsante ? e i + per aprire la scelta corrispondente. Gli oggetti acquistati sono pulsanti: toccali per la scheda completa (uso, vendita, munizioni).</div></div>
  <div class="gal" style="display:none"><button data-act="gadd">+ Aggiungi immagini</button><div class="grid"></div></div>`;
  fill();showPage(page);
 }
@@ -857,7 +868,30 @@ function chooseSkill(){return new Promise(res=>{const seen=new Set(),L=SKALL.fil
  const el=modal(`<h2>Chip Abilità</h2><p>Quale abilità fornisce il chip? (Livello +3, a meno che tu la conosca già meglio.)</p><select class="t" id="csk">${L.map(x=>`<option value="${slug(x.label)}">${esc(x.label)}${x.mult===2?' — costo 1.000 E$':' — costo 500 E$'}</option>`).join('')}</select><div class="r2"><button data-m="ok">Scegli</button><button class="g" data-m="no">Annulla</button></div>`);
  el.style.zIndex=140;const done=v=>{el.remove();res(v)};
  el._H.ok=()=>{const s=$('#csk',el).value,x=L.find(z=>slug(z.label)===s);done({s,l:x.label,mult:x.mult})};el._H.no=()=>done(null);el.querySelector('.mx').onclick=()=>done(null)})}
+function swapList(c,zone){const I=IT(),out=[],zc=z=>!!cur.data[`cw.${z}.chk`];
+ const inst=Object.entries(I).filter(([k,x])=>x.t==='cyberware'),inZ=inst.filter(([k,x])=>x.z===zone);
+ const add=(k,x,w)=>{if(!out.some(o=>o[0]===k))out.push([k,x,w])};
+ const gd=x=>GD.cw.find(q=>q.n===x.n)||{};
+ const zz=CWD.find(x=>x[0]===zone),isBase=BASE.includes(c.n)&&zz[6]===1,n=c.n;
+ if(isUni(c))inZ.forEach(([k,x])=>add(k,x,'“'+c.n+'” si installa solo come unico cyberware nell’arto'));
+ if(isBase)inZ.forEach(([k,x])=>{if(!/\.base$/.test(k)&&isUni(gd(x)))add(k,x,'“'+x.n+'” è un’opzione unica dell’arto di carne')});
+ if(/^(Kerenzikov|Sandevistan)$/.test(n))inst.forEach(([k,x])=>{if(/^(Kerenzikov|Sandevistan)$/.test(x.n)&&x.n!==n)add(k,x,'si può avere un solo Speedware')});
+ if(/^Telaio Lineare/.test(n))inst.forEach(([k,x])=>{if(/^Telaio Lineare/.test(x.n))add(k,x,'si può avere un solo Telaio Lineare')});
+ const nb=inZ.filter(([k,x])=>!BASE.includes(x.n));
+ if(/^Mano /.test(n)&&!/^Mano Standard$/.test(n))nb.forEach(([k,x])=>{if(/^Mano /.test(x.n))add(k,x,'il braccio può avere una sola mano')});
+ if(/^(Piede |Cyberpiede)/.test(n))nb.forEach(([k,x])=>{if(/^(Piede |Cyberpiede)/.test(x.n))add(k,x,'la gamba può avere un solo piede')});
+ if(/^Copertura/.test(n))nb.forEach(([k,x])=>{if(/^Copertura/.test(x.n))add(k,x,'l’arto può avere una sola Copertura')});
+ return out}
 async function buyCw(c,zone){
+ const zz0=CWD.find(x=>x[0]===zone),pair0=isPaired(c),tg=pair0?(c.g==='Cyberottiche'?['ocd','ocs']:['gbd','gbs']):[zone];
+ if(BASE.includes(c.n)&&zz0[6]===1&&cur.data[`cw.${zone}.chk`]){alert(`${c.n} è già installato in ${zz0[1]}.`);return}
+ let sw=[];tg.forEach(z=>swapList(c,z).forEach(o=>{if(!sw.some(q=>q[0]===o[0]))sw.push(o)}));
+ let snap=null;
+ if(sw.length){if(!confirm(`Per installare "${c.n}" devi prima rimuovere:\n`+sw.map(([k,x,w])=>`• ${x.n} (${zn(x.z)}) — ${w}`).join('\n')+`\n\nLa rimozione è senza rimborso (se poi annulli l’acquisto, tutto torna com’era). Procedere?`))return;
+  snap=JSON.stringify(cur.data);sw.forEach(([k])=>{if(IT()[k])clearRows(k)});fill()}
+ const r=await buyCw1(c,zone);
+ if(!r&&snap){cur.data=JSON.parse(snap);fill();touch()}}
+async function buyCw1(c,zone){
  const zz=CWD.find(x=>x[0]===zone),isBase=BASE.includes(c.n)&&zz[6]===1,pair=isPaired(c),zs=pair?zonesFor(c).filter((z,i,a)=>a.length===2?true:z===zone):[zone];
  const targets=pair?(c.g==='Cyberottiche'?['ocd','ocs']:['gbd','gbs']):[zone];
  if(isBase&&cur.data[`cw.${zone}.chk`]){alert(`${c.n} è già installato in ${zz[1]}.`);return}
@@ -874,7 +908,7 @@ async function buyCw(c,zone){
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
  if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0)}
- fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`)}
+ fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
 /* ----- negozio ----- */
 const SHOP={
  weapons:{t:'Armi',cats:['Pistole','Armi a Spalla','Armi Pesanti','Mischia','Insolite'],items:()=>GD.weapons.map(w=>({cat:w.c,n:w.n,p:w.p,st:`${w.s} · danno ${w.d||'—'} · ${w.m?'caricatore '+w.m+' · ':''}CF ${w.f}`,d:w.x,raw:w}))},
@@ -961,7 +995,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
  if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='dip')openDeps();
  else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z}:{});
- else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
+ else if(a==='dice')openDice(+t.dataset.s);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
  else if(a==='chip'){const i=+t.dataset.i;t.dataset.c==='fc'?openWoundCard(i):openDepCard(i)}
  else if(a==='fxend')endFx(+t.dataset.i)});
 document.addEventListener('input',e=>{const t=e.target;if(!cur||!t.dataset||!t.dataset.dt)return;const g=cur.data.__date=cur.data.__date||{};g[t.dataset.dt]=t.value.replace(/\D/g,'').slice(0,t.dataset.dt==='y'?4:2);touch()});
@@ -1013,6 +1047,25 @@ function roleBlocks(rn,g){const P=GD.role[rn]||[],out=[];let on=false;
  for(const p of P){if(p.startsWith('▶')){const m=/Grado\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*$/.exec(p);on=!!m&&g>=+m[1]&&g<=+(m[2]||m[1]);if(on)out.push(p);continue}if(on)out.push(p)}return out}
 const paraHtml=p=>p.startsWith('▶')?`<h4>${esc(p.replace('▶','').trim())}</h4>`:`<div class="id${p.startsWith('•')?' li':''}">${esc(p)}</div>`;
 const NOTE_LBL={Rocker:'I tuoi Fan e i locali dove suoni',Media:'Storie, fonti e contatti',Corporativo:'La tua Squadra aziendale',['Tutore dell’Ordine']:'Rinforzi, colleghi e distretto',Fixer:'Contatti, clienti e Operatore',Nomade:'Scuderia di Famiglia (veicoli) e Branco',Netrunner:'Note sull’Interfaccia (architetture, programmi)',Solitario:'Note',Tecnico:'Note (progetti, oggetti inventati)',Meditech:'Note (pazienti, farmaci prodotti)'};
+function openDice(sides){
+ let n=Math.max(1,Math.min(30,+localStorage.getItem('cpr-dn'+sides)||1));
+ const el=modal('','sub');const mb=el.querySelector('.mb');let busy=false;
+ const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%sides+1};
+ const shape=v=>`<div class="dd s${sides}"><span>${v}</span></div>`;
+ const pickUI=()=>{mb.innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Lancia d${sides}</h2><div class="muted">Quanti dadi vuoi lanciare?</div><div class="dpk"><button class="g" data-m="dm">−</button><b id="dn">${n}</b><button class="g" data-m="dp">+</button></div><div class="chips">${[1,2,3,4,5,6,8,10].map(x=>`<button class="g${x===n?' on':''}" data-m="dset" data-n="${x}">${x}</button>`).join('')}</div><button data-m="go" style="margin-top:10px;width:100%">Lancia ${n}d${sides}</button>`};
+ pickUI();
+ el._H.dm=()=>{n=Math.max(1,n-1);pickUI()};el._H.dp=()=>{n=Math.min(30,n+1);pickUI()};el._H.dset=b=>{n=+b.dataset.n;pickUI()};
+ const go=()=>{if(busy)return;busy=true;try{localStorage.setItem('cpr-dn'+sides,n)}catch(_){}
+  const res=Array.from({length:n},rnd);
+  mb.innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Lancio ${n}d${sides}…</h2><div class="dtray">${res.map(()=>shape('?')).join('')}</div>`;
+  const ds=[...mb.querySelectorAll('.dd')];ds.forEach(d=>d.classList.add('roll'));
+  const iv=setInterval(()=>ds.forEach(d=>{if(d.classList.contains('roll'))d.firstChild.textContent=rnd()}),70);
+  ds.forEach((d,i)=>setTimeout(()=>{d.classList.remove('roll');d.classList.add('land');d.firstChild.textContent=res[i]},900+Math.min(i,12)*110));
+  setTimeout(()=>{clearInterval(iv);const tot=res.reduce((a,b)=>a+b,0);
+   let hint='';if(sides===10&&n===1){if(res[0]===10)hint='<div class="dh up">10: Successo Critico — tira un altro d10 e somma il risultato.</div>';else if(res[0]===1)hint='<div class="dh dn">1: Fallimento Critico — tira un altro d10 e sottrailo.</div>'}
+   if(sides===6&&n===1&&false)hint='';
+   mb.innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Risultato ${n}d${sides}</h2><div class="dtray">${res.map(v=>`<div class="dd s${sides} land"><span>${v}</span></div>`).join('')}</div><div class="dtot"><small>Totale</small><b>${tot}</b></div>${n>1?`<div class="muted" style="text-align:center">${res.join(' + ')} = ${tot}</div>`:''}${hint}<div class="r2" style="margin-top:12px"><button data-m="go">Rilancia ${n}d${sides}</button><button class="g" data-m="chg">Cambia numero</button></div>`;busy=false},900+Math.min(n-1,12)*110+500)};
+ el._H.go=go;el._H.chg=()=>pickUI()}
 function openRoleInfo(rn){const r=ROLES.find(x=>slug(x.n)===slug(rn||''));if(!r)return;
  modal(`<h2>${esc(r.a)}</h2><div class="muted">Capacità di Ruolo del ${esc(r.n)} · solo descrizione (la compilerai sulla scheda)</div><div class="cap"><b>${esc(r.a)}</b><br>${r.ad}</div><h3>Regole complete dal manuale</h3>${(GD.role[r.n]||[]).map(paraHtml).join('')||'<p class="muted">Descrizione estesa non disponibile.</p>'}`,'sub')}
 function openRoleAb(){

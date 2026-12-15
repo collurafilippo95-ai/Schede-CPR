@@ -51,3 +51,9 @@ v6: oggetti come pulsanti (scheda completa, vendi/usa), conferme su acquisti e v
 - Cyberware con armi (lame, Wolvers, Popup, Cyberdita armate...): compaiono anche nella sezione Armi della pagina 1, collegate al cyberware (se lo vendi/rimuovi spariscono).
 - Corretto il controllo requisiti dei Telai Lineari: ora conta anche l'aumento di FIS dato dai Lacci Osseo-Muscolari già installati.
 - Aggiornamento sul sito: carica i 5 file nel repository GitHub (Add file > Upload files) e fai Commit.
+
+=== v10 ===
+- Creazione personaggio: tutte le abilità (anche Musica, Conoscenza della Zona, Linguaggio, ecc.) hanno la scheda informativa.
+- Cyberware: se un'opzione "unica" (es. Wolvers) va montata dove c'è un Cyberbraccio (o viceversa) l'app chiede prima di rimuovere l'impianto incompatibile (senza rimborso; se annulli l'acquisto tutto torna com'era). Regola applicata anche a Telaio Lineare (uno solo), Speedware (uno solo), Mano/Piede/Copertura (uno per zona).
+- Dadi: nell'area sotto le schede, a destra di "Paga stile di vita", pulsanti d6 e d10: scegli quanti lanciarne, animazione e scheda col risultato.
+Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
