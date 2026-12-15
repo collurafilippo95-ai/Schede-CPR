@@ -32,3 +32,12 @@ v6: oggetti come pulsanti (scheda completa, vendi/usa), conferme su acquisti e v
 - Catalogo armi: tabella gittata, modalità di fuoco, qualità (Bassa/Standard/Alta, scelta all'acquisto), accessori.
 - Cyberware: restrizioni per arto (braccio/gamba), un solo Speedware, un solo Telaio, una sola mano/piede/copertura per arto, ecc.
 - Nuovo catalogo "Equipaggiamento" e filtro per fonte (Black Chrome, Black Chrome+, Garage, Farmacia, Cyberware in Saldo, Mezzanotte, DLC-02, In Silenzio).
+
+=== v8 ===
+- Descrizioni esatte (testo originale dei manuali) per tutti gli oggetti degli altri manuali:
+  Black Chrome, Black Chrome+, Il Garage di Woodchipper, Farmacia di Hornet, Cyberware Indispensabile in Saldo,
+  Mezzanotte con Upload (Cyberdeck e Hardware), Edgerunners DLC-02 (Potenziamenti), In Silenzio.
+- Aggiunti oggetti mancanti: 5 App di Black Chrome, e da In Silenzio: Chip di Traduzione (cyberware),
+  Composto Binario, Guaina Occultante, Profumo Nymph, Scanner per Impronte, Scanner Retinico, Tuta Brandizzata, Cuffia da Capocarro.
+- Le Cyberdita di Black Chrome mantengono il testo breve del listino (nel manuale sono solo in elenco).
+- Aggiornamento sul sito: carica i 5 file nel repository GitHub (Add file > Upload files) e fai Commit.
