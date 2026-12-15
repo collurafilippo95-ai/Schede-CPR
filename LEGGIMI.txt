@@ -57,3 +57,13 @@ v6: oggetti come pulsanti (scheda completa, vendi/usa), conferme su acquisti e v
 - Cyberware: se un'opzione "unica" (es. Wolvers) va montata dove c'è un Cyberbraccio (o viceversa) l'app chiede prima di rimuovere l'impianto incompatibile (senza rimborso; se annulli l'acquisto tutto torna com'era). Regola applicata anche a Telaio Lineare (uno solo), Speedware (uno solo), Mano/Piede/Copertura (uno per zona).
 - Dadi: nell'area sotto le schede, a destra di "Paga stile di vita", pulsanti d6 e d10: scegli quanti lanciarne, animazione e scheda col risultato.
 Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
+
+=== v11 ===
+- Scheda 3 completamente rifatta: modulo Cyberware interattivo (tema scuro tattico) con diagramma anatomico a livelli e card per ogni zona.
+- Il corpo si aggiorna in tempo reale: occhi, udito, neurale, braccia, gambe, impianti interni/esterni, fashionware, borgware.
+- Hotspot cliccabili: evidenziano e portano alla card della zona.
+- Card: monta/rimuovi base e opzioni, slot liberi/occupati, data/nota modificabile per ogni impianto.
+- Borgware dinamico: Innesto MultiOttico (fino a 5 Cyberocchi aggiuntivi), Innesto Spalla Artificiale (2 Cyberbraccia inferiori), Modulo Sensori (5 opzioni Cyberudito sulle antenne). Se rimuovi l'innesto, spariscono anche ciò che ospitava (con avviso nella carta).
+- Riepilogo: Perdita d'Umanità da cyberware (HL), Umanità attuale, slot occupati, impianti montati. Gli impianti montati prima della v11 non hanno la perdita registrata.
+- Correzione: un'opzione "unica" (Wolvers, Digitolame...) chiede di rimuovere altro solo se montata su un arto di carne; su un Cyberbraccio si monta normalmente.
+Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.

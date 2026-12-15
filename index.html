@@ -232,6 +232,57 @@ input.itb,textarea.itb{background:rgba(20,48,122,.08)!important}
 .rrw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a2a2a}.rrw .ref{font-size:12px;opacity:.8}
 .rrw .rst{display:flex;align-items:center;gap:8px;white-space:nowrap}.rrw .rst b{min-width:22px;text-align:center}.rpt{margin:10px 0 4px}
 .id.li{padding-left:10px}details>summary{cursor:pointer;margin:8px 0}h4{margin:10px 0 2px}
+/* ---- v11: scheda 3 interattiva ---- */
+.wrap.cwm{overflow:visible;width:min(100%,1180px)!important;height:auto!important;margin:6px auto}
+.cwroot{background-color:#1A1D21;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;border:2px solid #C81E1E;border-radius:10px;padding:14px;color:#e9ecef;font:14px/1.3 system-ui,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cwroot *{box-sizing:border-box}
+.cwtop{font:700 12px system-ui;letter-spacing:1px;color:#aeb4ba;padding:0 4px 8px}
+.cwban{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:#C81E1E;padding:8px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.cwban h2{margin:0;font:800 22px system-ui;color:#fff;letter-spacing:.5px}.cwban h2 small{font-size:15px;font-weight:700;opacity:.95}
+.cwban .hint{font-size:12px;color:#ffd9d6;flex:1;min-width:120px}
+.cwban .hlb{font:700 12px system-ui;color:#fff;background:rgba(0,0,0,.28);border:1px solid #ff9b94;padding:4px 10px;border-radius:3px}
+.cwsub{font:700 15px system-ui;color:#8d949a;letter-spacing:1px;padding:12px 4px 8px}
+.cwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.cwcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cwbody{position:sticky;top:60px}
+.cwsvg{width:100%;height:auto;display:block;max-height:calc(100vh - 90px)}
+.cc{background:#D8DCE0;color:#181A1C;border-radius:4px;border-left:4px solid #8a9096;padding:8px 10px;scroll-margin:70px}
+.cc.on{border-left-color:#C81E1E}
+.cc.lk{opacity:.5}
+.cc .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 13px system-ui;text-transform:uppercase;letter-spacing:.3px;padding-bottom:5px;border-bottom:1px solid #a6acb2;margin-bottom:3px}
+.cc .ch[data-act]{cursor:pointer}
+.cc .cnt{font-size:12px;color:#C81E1E}
+.bx{width:20px;height:20px;border:2px solid #C81E1E;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:#fff;background:#fff;flex:none}
+.bx.y{background:#C81E1E}
+.hk{display:none}
+.rw{display:flex;gap:8px;align-items:center;min-height:32px;border-bottom:1px solid #c3c8cd;font-size:13px}
+.rw .nm{flex:1;min-width:0;font-weight:600;cursor:pointer;padding:5px 0;overflow-wrap:anywhere}
+.rw .nm:hover{color:#C81E1E}
+.rw .nm i{font-weight:400;font-size:11px;color:#555;font-style:normal}
+.rw .cn{width:40%;max-width:140px;border:0;border-bottom:1px dashed #9aa0a6;background:transparent;font:12px system-ui;color:#333;padding:4px 2px;border-radius:0;outline:0}
+.rw .cn:focus{border-bottom-color:#C81E1E;background:#fff}
+.rw.add{justify-content:center;color:#4b5258;border:1px dashed #8b9298;border-radius:4px;margin-top:5px;cursor:pointer;font-weight:600}
+.rw.add:hover{background:#cbd0d5}
+.rw.st{justify-content:space-between}
+.ni{padding:12px 4px;color:#4b5258;font-size:13px;cursor:pointer;text-align:center;border:1px dashed #8b9298;border-radius:4px;margin-top:5px}
+.ni:hover{background:#cbd0d5}
+.mt{display:flex;gap:4px;align-items:center;font-size:11px;color:#4b5258;padding-top:6px}
+.mt b{width:10px;height:10px;border-radius:50%;border:2px solid #C81E1E;display:inline-block}.mt b.f{background:#C81E1E}
+.mt span{margin-left:4px}
+.sb{margin-top:8px;padding:6px 8px;background:#cdd2d7;border-radius:4px;border-left:3px solid #8a9096}.sb.on{border-left-color:#C81E1E}
+.sb .sh{display:flex;justify-content:space-between;align-items:center;font:700 12px system-ui;text-transform:uppercase;padding-bottom:3px}.sb .sh[data-act]{cursor:pointer}
+.fl{display:flex;flex-wrap:wrap;gap:5px;padding-top:7px}.fl span{font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid #9aa0a6;color:#6b7279}.fl span.y{background:#C81E1E;border-color:#C81E1E;color:#fff}
+.cc.fl2,.cc.fl{animation:cwfl 1.3s}
+@keyframes cwfl{0%,65%{box-shadow:0 0 0 3px #ffe27a,0 0 20px 6px rgba(255,70,50,.85)}100%{box-shadow:0 0 0 0 transparent}}
+.hs{cursor:pointer}
+.hs .pl{fill:#1A1D21;stroke:#C81E1E;stroke-width:1.6}.hs.on .pl{fill:#4a1416}
+.hs:hover .pl{fill:#C81E1E}
+.hs text{fill:#fff;font:700 13px system-ui;pointer-events:none}
+.hs .hp{fill:#1A1D21;stroke:#C81E1E;stroke-width:2.5}.hs.on .hp{fill:#C81E1E}.hs .pp{font-size:12px}
+.hs .bd{fill:#C81E1E}.hs .bt{font-size:11px}
+@keyframes cwp{50%{opacity:.55}}.glw{animation:cwp 2.4s infinite}
+@media(max-width:860px){.cwgrid{display:flex;flex-direction:column}.cwbody{order:-1;position:static}.cwcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start}.cwsvg{max-height:none}.cwban h2{font-size:18px}}
+@media print{.wrap.cwm{width:960px!important}.cwbody{position:static}}
 </style>
 </head>
 <body>
@@ -365,7 +416,7 @@ const P2=PG(2,`
 `);
 
 /* ---------- pagina 3 ---------- */
-const CWD=[['cud','Sistema Cyberudito',211,54.6,242,3,1],['ocd','Cyberocchio Dx',36,137,234,3,1],['ocs','Cyberocchio Sx',398,137,234,3,1],['brd','Cyberbraccio Dx',36,225.4,234,4,1],['brs','Cyberbraccio Sx',398,225.4,234,4,1],['neu','Collegamento Neurale',208,446,252,5,1],['gbd','Cybergamba Dx',36,566.4,234,3,1],['gbs','Cybergamba Sx',398,566.4,234,3,1],['imi','Implanti Interni',646,56.4,214,7,0],['ime','Implanti Esterni',646,205,214,7,0],['fas','Fashionware',646,354,214,7,0],['bor','Borgware',646,502.4,214,7,0]];
+const CWD=[['cud','Sistema Cyberudito',211,54.6,242,3,1],['ocd','Cyberocchio Dx',36,137,234,3,1],['ocs','Cyberocchio Sx',398,137,234,3,1],['brd','Cyberbraccio Dx',36,225.4,234,4,1],['brs','Cyberbraccio Sx',398,225.4,234,4,1],['neu','Collegamento Neurale',208,446,252,5,1],['gbd','Cybergamba Dx',36,566.4,234,3,1],['gbs','Cybergamba Sx',398,566.4,234,3,1],['imi','Implanti Interni',646,56.4,214,7,0],['ime','Implanti Esterni',646,205,214,7,0],['fas','Fashionware',646,354,214,7,0],['bor','Borgware',646,502.4,214,7,0],['oc1','Cyberocchio Aggiuntivo 1',0,0,0,3,1],['oc2','Cyberocchio Aggiuntivo 2',0,0,0,3,1],['oc3','Cyberocchio Aggiuntivo 3',0,0,0,3,1],['oc4','Cyberocchio Aggiuntivo 4',0,0,0,3,1],['oc5','Cyberocchio Aggiuntivo 5',0,0,0,3,1],['bid','Cyberbraccio Inferiore Dx',0,0,0,4,1],['bis','Cyberbraccio Inferiore Sx',0,0,0,4,1],['mos','Modulo Sensori (antenne)',0,0,0,5,0]];
 function cwb([id,t,x,y,w,n,ck]){
  const inn=w-8,lab=Math.round(inn*.385),chk=Math.round(inn*.1),cols=ck?`${lab}px ${chk}px 1fr`:'1fr 1fr';
  let h=`<div class="cwb" style="left:${x}px;top:${y}px;width:${w}px;grid-template-columns:${cols}"><div class="bk pl nmh hot" data-act="shop" data-t="cyberware" data-z="${id}" style="font-size:9px"><span>${t}</span></div>`;
@@ -378,11 +429,7 @@ const BONES=`<g fill="#e6e6e6" stroke="#bdbdbd" stroke-width="2.2" stroke-lineca
 <g fill="none" stroke="#d2d2d2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M333 200V345"/><path d="M293 214Q333 204 373 214"/><path d="M293 214L268 300L246 372"/><path d="M373 214L398 300L420 372"/><path d="M313 372L306 470L302 560"/><path d="M353 372L360 470L364 560"/></g>
 <g fill="none" stroke="#c8c8c8" stroke-width="2.5" stroke-linecap="round"><path d="M240 376l-5 25M246 378l-3 28M252 378l-1 26M418 376l5 25M424 378l3 28M430 378l1 26M296 566l-4 24M302 568l0 26M308 566l3 24M358 566l-3 24M364 568l1 26M370 566l4 24"/></g>`;
 const ARR=`<g fill="none" stroke="#d3281c" stroke-width="3"><path d="M282 127V170H302"/><path d="M388 127V170H364"/><path d="M270 198H298L312 186"/><path d="M398 198H368L354 186"/><path d="M333 446V158"/></g><g fill="#d3281c"><path d="M311 170l-10 -6v12z"/><path d="M355 170l10 -6v12z"/><path d="M333 146l-6 12h12z"/><path d="M320 179l-14 2 11 10z"/><path d="M346 179l14 2 -11 10z"/></g>`;
-const P3=PG(3,`<svg class="fr" width="880" height="680" viewBox="0 0 880 680">${BONES}${ARR}</svg>
- <div class="h1" style="left:40px;top:38px">CYBERWARE</div>
- ${CWD.map(cwb).join('')}
- <div class="note" style="left:44px;top:352px;width:158px">Per il cyberware con un componente base (come un Cyberocchio) marca la casella quando lo installi. Le opzioni vanno negli slot sotto.</div>
- <div class="note" style="left:466px;top:352px;width:158px">Per il cyberware senza componente base (come gli Implanti) segna ogni componente negli slot della categoria corrispondente.</div>`);
+const P3=`<div class="wrap pg cwm" data-p="3"><div class="cwroot" id="cwroot"></div></div>`;
 
 /* ---------- stato ---------- */
 const app=$('#app');
@@ -482,6 +529,7 @@ function viewSheet(){
  fill();showPage(page);
 }
 function fill(){
+ renderCw();
  $$('[data-k]',app).forEach(el=>{const k=el.dataset.k;let v=k==='__name'?cur.name:cur.data[k];if(v===undefined&&el.dataset.def)v=el.dataset.def;if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});
  portrait();gallery();calc();
  $$('[data-v]',app).forEach(e=>{const v=cur.data[e.dataset.v];e.textContent=v?' · '+v:''});updMoney();afterFill();
@@ -504,7 +552,7 @@ function calc(){
 function portrait(){const b=$('.portrait');if(!b)return;const s=cur.data.__portrait,i=$('img',b);if(s){i.src=s;b.classList.add('has')}else{i.removeAttribute('src');b.classList.remove('has')}}
 function gallery(){const g=$('.gal .grid');if(!g)return;const L=cur.data.__gallery||[];g.innerHTML=L.length?L.map((x,i)=>`<div class="gi"><img src="${x.src}" data-act="lb" data-i="${i}" alt=""><div class="gc"><input value="${esc(x.cap)}" data-cap="${i}" placeholder="Didascalia"><button class="d" data-act="gdel" data-i="${i}">×</button></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Nessuna immagine. Aggiungine quante ne vuoi.</div>'}
 function scale(){if(S.zoom)return S.zoom;const w=document.documentElement.clientWidth-12,h=innerHeight-70;return Math.max(.3,Math.min(3,w>=900&&w>h?Math.min(w/880,h/680):w/880))}
-function fit(){const s=scale();$$('.pg').forEach(w=>{w.style.width=880*s+'px';w.style.height=680*s+'px';$('.sheet',w).style.transform=`scale(${s})`})}
+function fit(){const s=scale();$$('.pg:not(.cwm)').forEach(w=>{w.style.width=880*s+'px';w.style.height=680*s+'px';$('.sheet',w).style.transform=`scale(${s})`})}
 function showPage(n){page=n;$$('.pg').forEach(e=>e.style.display=(+e.dataset.p===n)?'block':'none');const g=$('.gal');if(g)g.style.display=n===4?'block':'none';const mk=$('.mk');if(mk)mk.style.display=n===4?'none':'block';$$('.tb').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));history.replaceState(null,'',`#/c/${cur.id}/${n}`);fit();fitText();scrollTo(0,0)}
 function fitText(){$$('.sr .nm>span,.sr .hb.n>span,.cwb .nmh>span').forEach(s=>{s.style.transform='';const p=s.parentElement,a=p.clientWidth-(p.classList.contains('nm')?4:6),w=s.offsetWidth;if(w>a&&a>0)s.style.transform=`scaleX(${(a/w).toFixed(3)})`})}
 
@@ -641,7 +689,7 @@ const handTxt=h=>h==='var.'?'mani variabili':h==='2'?'2 mani':'1 mano';
 const zn=id=>(CWD.find(x=>x[0]===id)||[])[1]||id;
 const BASE=['Cyberocchio','Sistema Cyberudito','Cyberbraccio','Cybergamba','Collegamento Neurale','Cyberbraccio Neo-Soviet','Cyberocchio Sponsorizzato','Sistema Cyberudito Low Cost'];
 const CAPO={'Cyberbraccio Neo-Soviet':3,'Cyberocchio Sponsorizzato':2,'Sistema Cyberudito Low Cost':1};
-const BASEZ={ocd:'Cyberocchio',ocs:'Cyberocchio',cud:'Sistema Cyberudito',brd:'Cyberbraccio',brs:'Cyberbraccio',gbd:'Cybergamba',gbs:'Cybergamba',neu:'Collegamento Neurale'};
+const BASEZ={ocd:'Cyberocchio',ocs:'Cyberocchio',cud:'Sistema Cyberudito',brd:'Cyberbraccio',brs:'Cyberbraccio',gbd:'Cybergamba',gbs:'Cybergamba',oc1:'Cyberocchio',oc2:'Cyberocchio',oc3:'Cyberocchio',oc4:'Cyberocchio',oc5:'Cyberocchio',bid:'Cyberbraccio',bis:'Cyberbraccio',neu:'Collegamento Neurale'};
 const nameKey=k=>/^ar\./.test(k)?k+'.n':(k==='alloggio'||k==='stile')?k:k+'.n';
 function nameEl(k){if(/^ar\./.test(k))return $(`.an[data-v="${k}.n"]`);return $(`[data-k="${nameKey(k)}"]`)}
 function instCw(){return Object.values(IT()).filter(x=>x.t==='cyberware')}
@@ -668,7 +716,7 @@ function markItems(){
 function setName(k,txt){const d=cur.data;d[nameKey(k)]=txt}
 function newWeapon(w,loaded){const o=ammoOpts(w),def=(o.find(x=>x.v==='Base|')||o.find(x=>x.v==='Base|Slug')||o.find(x=>x.v==='Perforanti')||o[0]||{}).v;
  const max=parseInt(w.m)||0;return{t:'weapons',n:w.n,am:def||'',max,ld:isNaN(loaded)?max:loaded}}
-function clearRows(k){const it=IT()[k],d=cur.data;if(!it)return;
+function clearRows_v10(k){const it=IT()[k],d=cur.data;if(!it)return;
  const del=(...a)=>a.forEach(x=>delete d[x]);
  if(it.t==='weapons'||it.t==='cwweapon'){const p=k;del(p+'.n',p+'.d',p+'.c',p+'.f',p+'.o');if(it.t==='cwweapon'&&IT()[it.of])IT()[it.of].nw=1}
  else if(it.t==='armor'){del(k+'.n',k+'.pa',k+'.pen')}
@@ -733,6 +781,8 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
    if((c.rq||[]).length)h+=`<div class="rqd"><b class="red">RICHIEDE:</b> ${c.rq.map(x=>esc(x.replace(/^Richiede\s*/,''))).join(' ')}</div>`;
    h+=`<div class="id">${TXH(c.n,c.d)}</div>`;
    const fx=cwEffText(it);if(fx)h+=`<div class="id"><b>Effetto applicato alla scheda:</b> ${fx}</div>`;
+   if(DEPW[it.n])h+=`<div class="id"><b>Attenzione:</b> se lo rimuovi o lo vendi, vengono rimossi anche ${DEPW[it.n]}.</div>`;
+   if(it.hl!==undefined)h+=`<div class="is">Perdita d’Umanità registrata: ${it.hl}</div>`;
    if(it.sk)h+=`<div class="id"><b>Abilità del chip:</b> ${esc(it.skl||it.sk)} (Livello +3)</div>`}
   else if(it.t==='housing'){h+=`<div class="is">Affitto: ${c.r===null?'—':c.free?'fornito dalla Corp':eur(c.r)+'/mese'} · Acquisto: ${c.b?eur(c.b):'—'}${it.own?' · <b>di tua proprietà</b>':''}</div><div class="id">${esc(c.d)}</div>`}
   else if(it.t==='life'){h+=`<div class="is">${eur(c.p)} al mese</div><div class="id">${esc(c.d)}</div>`}
@@ -857,7 +907,7 @@ function addCwWeapon(key,c){const I=IT(),d=cur.data,W=CWW[c.n];if(!W||!I[key]||I
  I['w.'+i]={t:'cwweapon',n:c.n,of:key};
  Object.assign(d,{[`w.${i}.n`]:c.n,[`w.${i}.d`]:W[0],[`w.${i}.c`]:W[3]||'',[`w.${i}.f`]:String(W[1]),[`w.${i}.o`]:`Cyberware · ${W[2]} · occultabile`});return true}
 function placeCw(c,z,when,sk,skl){const I=IT(),d=cur.data,zz=CWD.find(x=>x[0]===z),isBase=BASE.includes(c.n)&&zz[6]===1;
- if(isBase){d[`cw.${z}.chk`]=true;I[`cw.${z}.base`]={t:'cyberware',n:c.n,z};return `cw.${z}.base`}
+ if(isBase){d[`cw.${z}.chk`]=true;d[`cw.${z}.bd`]=when;I[`cw.${z}.base`]={t:'cyberware',n:c.n,z};return `cw.${z}.base`}
  const n=Math.max(1,c.s||0),i=freeRun(z,n);const key=`cw.${z}.${i<0?'x'+Date.now()%100000:i}`;
  if(i<0){I[key]={t:'cyberware',n:c.n,z,hid:1};return key}
  const it={t:'cyberware',n:c.n,z};if(sk){it.sk=sk;it.skl=skl}I[key]=it;
@@ -873,7 +923,7 @@ function swapList(c,zone){const I=IT(),out=[],zc=z=>!!cur.data[`cw.${z}.chk`];
  const add=(k,x,w)=>{if(!out.some(o=>o[0]===k))out.push([k,x,w])};
  const gd=x=>GD.cw.find(q=>q.n===x.n)||{};
  const zz=CWD.find(x=>x[0]===zone),isBase=BASE.includes(c.n)&&zz[6]===1,n=c.n;
- if(isUni(c))inZ.forEach(([k,x])=>add(k,x,'“'+c.n+'” si installa solo come unico cyberware nell’arto'));
+ if(isUni(c)&&!zc(zone))inZ.forEach(([k,x])=>add(k,x,'“'+c.n+'” si installa solo come unico cyberware nell’arto'));
  if(isBase)inZ.forEach(([k,x])=>{if(!/\.base$/.test(k)&&isUni(gd(x)))add(k,x,'“'+x.n+'” è un’opzione unica dell’arto di carne')});
  if(/^(Kerenzikov|Sandevistan)$/.test(n))inst.forEach(([k,x])=>{if(/^(Kerenzikov|Sandevistan)$/.test(x.n)&&x.n!==n)add(k,x,'si può avere un solo Speedware')});
  if(/^Telaio Lineare/.test(n))inst.forEach(([k,x])=>{if(/^Telaio Lineare/.test(x.n))add(k,x,'si può avere un solo Telaio Lineare')});
@@ -907,7 +957,7 @@ async function buyCw1(c,zone){
  const when=gd(),keys=targets.map(z=>placeCw(c,z,when,sk,skl));
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
- if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0)}
+ keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0)}
  fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
 /* ----- negozio ----- */
 const SHOP={
@@ -995,7 +1045,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
  if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='dip')openDeps();
  else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z}:{});
- else if(a==='dice')openDice(+t.dataset.s);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
+ else if(a==='dice')openDice(+t.dataset.s);else if(a==='cwfocus')cwFocus(t.dataset.z);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
  else if(a==='chip'){const i=+t.dataset.i;t.dataset.c==='fc'?openWoundCard(i):openDepCard(i)}
  else if(a==='fxend')endFx(+t.dataset.i)});
 document.addEventListener('input',e=>{const t=e.target;if(!cur||!t.dataset||!t.dataset.dt)return;const g=cur.data.__date=cur.data.__date||{};g[t.dataset.dt]=t.value.replace(/\D/g,'').slice(0,t.dataset.dt==='y'?4:2);touch()});
@@ -1066,6 +1116,149 @@ function openDice(sides){
    if(sides===6&&n===1&&false)hint='';
    mb.innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Risultato ${n}d${sides}</h2><div class="dtray">${res.map(v=>`<div class="dd s${sides} land"><span>${v}</span></div>`).join('')}</div><div class="dtot"><small>Totale</small><b>${tot}</b></div>${n>1?`<div class="muted" style="text-align:center">${res.join(' + ')} = ${tot}</div>`:''}${hint}<div class="r2" style="margin-top:12px"><button data-m="go">Rilancia ${n}d${sides}</button><button class="g" data-m="chg">Cambia numero</button></div>`;busy=false},900+Math.min(n-1,12)*110+500)};
  el._H.go=go;el._H.chg=()=>pickUI()}
+/* ---------- v11: modulo cyberware interattivo (scheda 3) ---------- */
+/* === 1. STATO E REGOLE (nessun DOM): zone dinamiche, modello, totali === */
+const MULTI=['oc1','oc2','oc3','oc4','oc5'];
+const CWX={oc1:'Innesto MultiOttico',oc2:'Innesto MultiOttico',oc3:'Innesto MultiOttico',oc4:'Innesto MultiOttico',oc5:'Innesto MultiOttico',bid:'Innesto Spalla Artificiale',bis:'Innesto Spalla Artificiale',mos:'Modulo Sensori'};
+const DEPN={'Innesto MultiOttico':MULTI,'Innesto Spalla Artificiale':['bid','bis'],'Modulo Sensori':['mos']};
+const DEPW={'Innesto MultiOttico':'i Cyberocchi aggiuntivi (Multi-Ottica) e le loro opzioni','Innesto Spalla Artificiale':'i due Cyberbraccia inferiori e le loro opzioni','Modulo Sensori':'le opzioni montate sulle antenne'};
+const cwActive=z=>!CWX[z]||instCw().some(i=>i.n===CWX[z]);
+const zcap=z=>{const zz=CWD.find(x=>x[0]===z),bi=IT()[`cw.${z}.base`];return bi&&CAPO[bi.n]!==undefined?CAPO[bi.n]:zz[5]};
+function cwZone(z){
+ const zz=CWD.find(x=>x[0]===z),I=IT(),d=cur.data,hasBase=zz[6]===1,base=I[`cw.${z}.base`]||null,cap=zcap(z),rows=[];
+ for(let i=0;i<zz[5];i++){const k=`cw.${z}.${i}`,it=I[k];if(it&&it.t==='cyberware'){let span=1;while(I[`cw.${z}.${i+span}`]&&I[`cw.${z}.${i+span}`].t==='cwspan'&&I[`cw.${z}.${i+span}`].of===k)span++;rows.push({i,k,n:it.n,span,it})}}
+ Object.entries(I).forEach(([k,it])=>{if(it.t==='cyberware'&&it.z===z&&!/\.base$/.test(k)&&!rows.some(r=>r.k===k))rows.push({i:-1,k,n:it.n,span:0,hid:1,it})});
+ let used=0;for(let i=0;i<cap;i++)if(d[`cw.${z}.${i}.n`])used++;
+ return{z,name:zz[1],hasBase,base,baseOn:hasBase?(!!d[`cw.${z}.chk`]&&!!base):true,cap,rows,used,free:Math.max(0,cap-used),active:cwActive(z)}}
+function cwTotals(){
+ let hl=0,old=0,n=0,used=0,tot=0;
+ Object.values(IT()).forEach(it=>{if(it.t==='cyberware'){n++;if(it.hl===undefined)old++;else hl+=it.hl}});
+ CWD.forEach(([z])=>{const m=cwZone(z);if(!m.active||(m.hasBase&&!m.baseOn))return;used+=m.used;tot+=m.cap});
+ return{hl,old,n,used,tot}}
+function cwCascade(n){
+ if(!DEPN[n]||instCw().some(i=>i.n===n))return;
+ DEPN[n].forEach(z=>{Object.entries(IT()).forEach(([k,x])=>{if(x.z===z&&IT()[k])clearRows0(k)});cur.data[`cw.${z}.chk`]=false;delete cur.data[`cw.${z}.bd`]})}
+function clearRows0(k){return clearRows_v10(k)}
+function clearRows(k){const it=IT()[k],n=it&&it.t==='cyberware'?it.n:null,base=/\.base$/.test(k)?it&&it.z:null;
+ clearRows_v10(k);if(base)delete cur.data[`cw.${base}.bd`];if(n)cwCascade(n)}
+/* === 2. INTERFACCIA: card, diagramma a layer, hotspot === */
+const cwKindOf=n=>/Digitolame|Wolvers|Rasoio|Scorticatori|Nocche|Artigliato|Mischia|Zanne|Tagliafili|Serpente/.test(n)?'b':/Popup|Lanciagranate|Shotgun|Lanciarete|Dardi|Colpo Singolo|Gas Jet|Distanza/.test(n)?'g':/Scudo|Rinforzo|Schermatura|Armatura/.test(n)?'s':'m';
+const CWCOL={b:'#f2c230',g:'#ff8a3d',s:'#6cb4ff',m:'#f1f3f5'};
+function cwBodyHtml(m){
+ let h='';
+ if(m.hasBase)h+=`<div class="rw"><span class="nm" data-it="cw.${m.z}.base">${esc(m.base.n)}</span><input class="cn" data-k="cw.${m.z}.bd" placeholder="data / nota" autocomplete="off"></div>`;
+ m.rows.forEach(r=>{h+=`<div class="rw"><span class="nm" data-it="${r.k}">${esc(r.n)}${r.span>1?` <i>· ${r.span} slot</i>`:''}${r.hid?' <i>· senza slot</i>':''}</span>${r.hid?'':`<input class="cn" data-k="${r.k}.d" placeholder="data / nota" autocomplete="off"><span class="hk"><input data-k="${r.k}.n" tabindex="-1"></span>`}</div>`});
+ if(m.free>0)h+=`<div class="rw add" data-act="shop" data-t="cyberware" data-z="${m.z}">[+] ${m.rows.length||m.hasBase?'Slot libero':'Aggiungi'}${m.free>1?' ×'+m.free:''}</div>`;
+ h+=`<div class="mt">${Array.from({length:Math.min(m.cap,8)},(_,i)=>`<b class="${i<m.used?'f':''}"></b>`).join('')}<span>slot ${m.used}/${m.cap}</span></div>`;
+ return h}
+function cwCard(m,title,extra){
+ const lk=!m.active,on=m.hasBase?m.baseOn:m.rows.length>0;
+ const hd=m.hasBase&&!m.baseOn?`data-act="shop" data-t="cyberware" data-z="${m.z}"`:'';
+ let h=`<div class="cc${on?' on':''}${lk?' lk':''}" data-cwc="${m.z}"><div class="ch" ${hd}><span>${esc(title||m.name)}</span>${m.hasBase?`<span class="bx ${m.baseOn?'y':''}">${m.baseOn?'✓':''}</span><span class="hk"><input type="checkbox" data-k="cw.${m.z}.chk" tabindex="-1"></span>`:''}</div>`;
+ if(m.hasBase&&!m.baseOn)h+=`<div class="ni" ${hd}>Non installato · tocca per montare</div>`;
+ else h+=cwBodyHtml(m);
+ return h+(extra||'')+'</div>'}
+function cwSub(m,title){
+ const on=m.baseOn,hd=!on?`data-act="shop" data-t="cyberware" data-z="${m.z}"`:'';
+ return `<div class="sb${on?' on':''}" data-cwc="${m.z}"><div class="sh" ${hd}><span>${esc(title)}</span>${m.hasBase?`<span class="bx ${on?'y':''}">${on?'✓':''}</span><span class="hk"><input type="checkbox" data-k="cw.${m.z}.chk" tabindex="-1"></span>`:''}</div>${m.hasBase&&!on?`<div class="ni" ${hd}>Non installato · tocca per montare</div>`:cwBodyHtml(m)}</div>`}
+function cwMultiCard(){
+ const ms=MULTI.map(cwZone);let first=true,h='',cnt=0;
+ ms.forEach((m,i)=>{if(m.baseOn){cnt++;h+=cwSub(m,'Ottica '+(i+1))}else if(first){first=false;h+=cwSub(m,'Ottica '+(i+1)+' · libera')}});
+ return `<div class="cc on" data-cwc="multi"><div class="ch"><span>Multi-Ottica (Borgware)</span><span class="cnt">${cnt}/5</span></div>${h}</div>`}
+function cwSummary(){const t=cwTotals(),um=parseNum(cur.data.um),mx=parseNum(cur.data.umM);
+ return `<div class="cc on" data-cwc="sum"><div class="ch"><span>Slot attivi / Statistiche</span></div>
+ <div class="rw st"><span>Umanità attuale</span><b>${isNaN(um)?'—':um}${isNaN(mx)?'':' / '+mx}</b></div>
+ <div class="rw st"><span>Perdita da cyberware</span><b>${t.hl?'−'+t.hl:'0'}</b></div>
+ <div class="rw st"><span>Slot occupati</span><b>${t.used} / ${t.tot}</b></div>
+ <div class="rw st"><span>Impianti montati</span><b>${t.n}</b></div>${t.old?`<div class="mt"><span>${t.old} impiant${t.old===1?'o':'i'} montat${t.old===1?'o':'i'} prima di questa versione non ha${t.old===1?'':'nno'} la perdita registrata.</span></div>`:''}</div>`}
+function cwBorgCard(){const m=cwZone('bor'),fl=(on,t)=>`<span class="${on?'y':''}">${t}</span>`;
+ return cwCard(m,'Borgware',`<div class="fl">${fl(cwActive('oc1'),'Multi-Ottica')}${fl(cwActive('bid'),'Braccia inferiori')}${fl(cwActive('mos'),'Antenne sensori')}${fl(instCw().some(i=>/^Telaio Lineare/.test(i.n)),'Telaio')}</div>`)}
+/* diagramma anatomico a layer */
+const CXB=320;
+function cwSvg(){
+ const Z=cwZone,X=(s,dx)=>CXB+s*dx;
+ const lim=(s,pts,col,w,ex='')=>`<path d="M${pts.map(p=>X(s,p[0])+' '+p[1]).join(' L ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+ const ARM=[[60,158],[112,236],[148,322]],LOW=[[48,214],[90,300],[122,392]],LEG=[[26,352],[36,500],[38,650]];
+ const pt=(s,a,b,t)=>[X(s,a[0]+(b[0]-a[0])*t),a[1]+(b[1]-a[1])*t];
+ const limb=(m,s,pts,ghost)=>{const act=m&&m.baseOn&&m.active;let h='';
+  if(ghost&&!act)return lim(s,pts,'#C81E1E',18,'stroke-dasharray="4 6" opacity=".55"')+lim(s,pts,'#c9ccd1',5,'opacity=".5"');
+  if(act){h+=lim(s,pts,'#7d1010',24)+lim(s,pts,'#C81E1E',19)+lim(s,pts,'#ff7468',3,'opacity=".7"')+lim(s,pts.slice(1),'#d9a52a',3,'opacity=".9"')}
+  else h+=lim(s,pts,'#2a2e34',24)+lim(s,pts,'#c9ccd1',6);
+  const e=pts[pts.length-1];h+=`<circle cx="${X(s,e[0])}" cy="${e[1]+8}" r="10" fill="${act?'#C81E1E':'#3a3f46'}" stroke="${act?'#ff7468':'#c9ccd1'}" stroke-width="2"/>`;
+  if(act&&m)m.rows.slice(0,5).forEach((r,j)=>{const kd=cwKindOf(r.n),c=CWCOL[kd];
+   if(kd==='b'){const x=X(s,e[0]);h+=`<g stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M${x-6} ${e[1]+14}l-3 16M${x} ${e[1]+16}v18M${x+6} ${e[1]+14}l3 16"/></g>`}
+   else{const p=pt(s,pts[1],pts[2],.22+.2*j);h+=kd==='s'?`<path d="M${p[0]-6} ${p[1]-6}h12v7l-6 7l-6-7z" fill="${c}" stroke="#181A1C"/>`:`<rect x="${p[0]-6}" y="${p[1]-4}" width="12" height="8" rx="2" fill="${c}" stroke="#181A1C"/>`}
+});
+  return h};
+ const A=z=>Z(z),eye=(z,s)=>{const m=A(z),act=m.baseOn;let h=`<circle cx="${X(s,14)}" cy="74" r="7" fill="${act?'#ff2a2a':'#15171a'}" ${act?'filter="url(#glow)"':''}/>`;
+  if(act)m.rows.slice(0,3).forEach((r,j)=>h+=`<circle cx="${X(s,14)+[-8,0,8][j]}" cy="${[60,57,60][j]}" r="2.6" fill="${CWCOL[cwKindOf(r.n)]}" stroke="#181A1C" stroke-width=".8"/>`);return h};
+ const cud=A('cud'),neu=A('neu'),imi=A('imi'),ime=A('ime'),fas=A('fas'),bor=A('bor');
+ const tel=instCw().find(i=>/^Telaio Lineare/.test(i.n)),spalla=cwActive('bid'),sens=cwActive('mos');
+ let g=`<defs><filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+ /* base neutra */
+ g+=`<g id="ly-base"><path d="M${CXB-62} 150Q${CXB-72} 230 ${CXB-40} 300L${CXB-52} 352H${CXB+52}L${CXB+40} 300Q${CXB+72} 230 ${CXB+62} 150Z" fill="#22262b" stroke="#3a3f46" stroke-width="2"/>`;
+ g+=[-1,1].map(s=>lim(s,LEG,'#2a2e34',26)+lim(s,LEG,'#c9ccd1',6)+`<ellipse cx="${X(s,40)}" cy="668" rx="20" ry="9" fill="#2a2e34" stroke="#c9ccd1" stroke-width="2"/>`).join('');
+ g+=`</g>`;
+ /* gambe */
+ g+=`<g id="ly-gambe">${[['gbd',-1],['gbs',1]].map(([z,s])=>{const m=A(z);if(!m.baseOn)return'';return lim(s,LEG,'#7d1010',28)+lim(s,LEG,'#C81E1E',22)+lim(s,LEG.slice(1),'#d9a52a',3)+`<ellipse cx="${X(s,40)}" cy="668" rx="22" ry="10" fill="#C81E1E" stroke="#ff7468" stroke-width="2"/>`+m.rows.slice(0,4).map((r,j)=>{const p=pt(s,LEG[1],LEG[2],.2+.2*j);return `<rect x="${p[0]-6}" y="${p[1]-4}" width="12" height="8" rx="2" fill="${CWCOL[cwKindOf(r.n)]}" stroke="#181A1C"/>`}).join('')}).join('')}</g>`;
+ /* braccia inferiori (Borgware) e superiori */
+ g+=`<g id="ly-bracciainf">${spalla?[['bid',-1],['bis',1]].map(([z,s])=>limb(A(z),s,LOW,true)+`<circle cx="${X(s,48)}" cy="214" r="7" fill="#1A1D21" stroke="#C81E1E" stroke-width="3"/>`).join(''):''}</g>`;
+ g+=`<g id="ly-braccia">${[['brd',-1],['brs',1]].map(([z,s])=>limb(A(z),s,ARM,false)).join('')}</g>`;
+ /* torace: scheletro */
+ g+=`<g id="ly-torace" fill="none" stroke="#c4c8cd" stroke-linecap="round">${[0,1,2,3,4,5].map(i=>[-1,1].map(s=>`<path d="M${CXB} ${166+i*20}Q${X(s,28)} ${160+i*20} ${X(s,48-i*3)} ${180+i*20}" stroke-width="3" opacity=".85"/>`).join('')).join('')}<path d="M${CXB} 154V262" stroke-width="5"/><path d="M${CXB-62} 152Q${CXB} 140 ${CXB+62} 152" stroke-width="4"/><path d="M${CXB-48} 330Q${CXB-62} 360 ${CXB-36} 392L${CXB-10} 372H${CXB+10}L${CXB+36} 392Q${CXB+62} 360 ${CXB+48} 330" stroke-width="4"/></g>`;
+ g+=`<g id="ly-colonna" fill="#cfd2d6">${Array.from({length:17},(_,i)=>`<rect x="${CXB-6}" y="${112+i*14}" width="12" height="9" rx="3"/>`).join('')}</g>`;
+ /* testa */
+ g+=`<g id="ly-testa"><rect x="${CXB-8}" y="102" width="16" height="22" fill="#b9bdc3"/><ellipse cx="${CXB}" cy="72" rx="29" ry="34" fill="#d9dce0" stroke="#a9adb3" stroke-width="2"/><path d="M${CXB-17} 98h34v8Q${CXB} 114 ${CXB-17} 106z" fill="#cfd2d6" stroke="#a9adb3"/><path d="M${CXB-3} 82l3 8 3-8z" fill="#8d9197"/>${eye('ocd',-1)}${eye('ocs',1)}</g>`;
+ /* multi-ottica */
+ const EX=[[-30,50],[30,50],[0,42],[-40,78],[40,78]];
+ g+=`<g id="ly-multi">${cwActive('oc1')?MULTI.map((z,i)=>{const m=A(z),e=EX[i],x=CXB+e[0];return m.baseOn?`<circle cx="${x}" cy="${e[1]}" r="5" fill="#ff2a2a" filter="url(#glow)"/>`+m.rows.slice(0,2).map((r,j)=>`<circle cx="${x+(j?4:-4)}" cy="${e[1]-8}" r="2" fill="${CWCOL[cwKindOf(r.n)]}"/>`).join(''):`<circle cx="${x}" cy="${e[1]}" r="5" fill="none" stroke="#C81E1E" stroke-width="1.5" stroke-dasharray="2 2"/>`}).join(''):''}</g>`;
+ /* cyberudito + antenne */
+ g+=`<g id="ly-udito">${cud.baseOn?[-1,1].map(s=>`<path d="M${X(s,31)} 64Q${X(s,40)} 76 ${X(s,31)} 88" fill="none" stroke="#ff2a2a" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>`+cud.rows.slice(0,3).map((r,j)=>`<circle cx="${X(s,42)}" cy="${68+j*9}" r="2.6" fill="${CWCOL[cwKindOf(r.n)]}" stroke="#181A1C" stroke-width=".8"/>`).join('')).join(''):''}${sens?[-1,1].map(s=>{const m=A('mos');return `<path d="M${X(s,28)} 60L${X(s,46)} 20" stroke="${m.rows.length?'#ff2a2a':'#C81E1E'}" stroke-width="7" stroke-linecap="round" ${m.rows.length?'filter="url(#glow)"':'stroke-dasharray="3 5" opacity=".7"'}/>`}).join(''):''}</g>`;
+ /* neurale */
+ g+=`<g id="ly-neurale">${neu.baseOn?`<path d="M${CXB} 108V345" stroke="#C81E1E" stroke-width="5" stroke-linecap="round" filter="url(#glow)" class="glw"/><circle cx="${CXB}" cy="112" r="6" fill="#ff2a2a" filter="url(#glow)"/>`+neu.rows.slice(0,5).map((r,j)=>`<circle cx="${CXB+(j%2?9:-9)}" cy="${150+j*30}" r="3.2" fill="${CWCOL[cwKindOf(r.n)]}" stroke="#181A1C" stroke-width=".8"/>`).join(''):''}</g>`;
+ /* torace: interni, esterni, borgware, fashionware */
+ g+=`<g id="ly-interni">${imi.rows.length?`<circle cx="${CXB-14}" cy="206" r="11" fill="#C81E1E" filter="url(#glow)" class="glw"/>`+imi.rows.slice(0,6).map((r,j)=>`<circle cx="${CXB-30+j*8}" cy="232" r="2.6" fill="${CWCOL[cwKindOf(r.n)]}"/>`).join(''):''}</g>`;
+ g+=`<g id="ly-esterni">${ime.rows.length?`<path d="M${CXB-62} 150Q${CXB-72} 230 ${CXB-40} 300M${CXB+62} 150Q${CXB+72} 230 ${CXB+40} 300" fill="none" stroke="#ff2a2a" stroke-width="3" stroke-dasharray="6 4" filter="url(#glow)"/>`:''}</g>`;
+ g+=`<g id="ly-borgware">${bor.rows.length?`<path d="M${CXB-66} 152H${CXB+66}M${CXB-30} 154L${CXB-18} 330M${CXB+30} 154L${CXB+18} 330" fill="none" stroke="#C81E1E" stroke-width="3" opacity=".9"/>`+(tel?`<rect x="${CXB-62}" y="146" width="124" height="14" rx="4" fill="none" stroke="#ff7468" stroke-width="2" filter="url(#glow)"/>`:''):''}</g>`;
+ g+=`<g id="ly-fashion">${fas.rows.length?[[40,52],[-42,96]].map(([a,b])=>`<path d="M${CXB+a} ${b-8}l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#ffd34d" filter="url(#glow)"/>`).join(''):''}</g>`;
+ /* hotspot */
+ const cnt=z=>A(z).rows.length;
+ const HS=[
+  ['oc1','MULTI-OTTICA','l',14,-8,42,()=>cwActive('oc1'),()=>MULTI.filter(q=>A(q).baseOn).length,()=>MULTI.some(q=>A(q).baseOn)],
+  ['cud','UDITO','l',50,-32,80,()=>true,()=>cnt('cud'),()=>cud.baseOn],
+  ['ocd','OCCHIO DX','l',86,-14,74,()=>true,()=>cnt('ocd'),()=>A('ocd').baseOn],
+  ['mos','ANTENNE','l',122,-40,32,()=>sens,()=>cnt('mos'),()=>cnt('mos')>0],
+  ['brd','BRACCIO DX','l',296,-112,236,()=>true,()=>cnt('brd'),()=>A('brd').baseOn],
+  ['bid','BRACCIO INF. DX','l',340,-90,300,()=>spalla,()=>cnt('bid'),()=>A('bid').baseOn],
+  ['gbd','GAMBA DX','l',520,-36,500,()=>true,()=>cnt('gbd'),()=>A('gbd').baseOn],
+  ['fas','FASHIONWARE','r',50,36,58,()=>true,()=>cnt('fas'),()=>cnt('fas')>0],
+  ['ocs','OCCHIO SX','r',86,14,74,()=>true,()=>cnt('ocs'),()=>A('ocs').baseOn],
+  ['neu','NEURALE','r',130,0,130,()=>true,()=>cnt('neu'),()=>neu.baseOn],
+  ['ime','IMPLANTI ESTERNI','r',172,56,190,()=>true,()=>cnt('ime'),()=>cnt('ime')>0],
+  ['imi','IMPLANTI INTERNI','r',214,-14,206,()=>true,()=>cnt('imi'),()=>cnt('imi')>0],
+  ['bor','BORGWARE','r',256,0,170,()=>true,()=>cnt('bor'),()=>cnt('bor')>0],
+  ['brs','BRACCIO SX','r',296,112,236,()=>true,()=>cnt('brs'),()=>A('brs').baseOn],
+  ['bis','BRACCIO INF. SX','r',340,90,300,()=>spalla,()=>cnt('bis'),()=>A('bis').baseOn],
+  ['gbs','GAMBA SX','r',520,36,500,()=>true,()=>cnt('gbs'),()=>A('gbs').baseOn]];
+ g+=`<g id="ly-hotspot">${HS.filter(h=>h[6]()).map(([z,lab,sd,py,ax,ay,,c,on])=>{const o=on(),n=c(),px=sd==='l'?150:490,ex=CXB+ax;
+  const lx=sd==='l'?4:490;return `<g class="hs${o?' on':''}" data-act="cwfocus" data-z="${z}"><line x1="${px}" y1="${py+12}" x2="${ex}" y2="${ay}" stroke="#C81E1E" stroke-width="1.6" opacity=".8"/><rect class="pl" x="${lx}" y="${py}" width="146" height="24" rx="4"/><text x="${lx+(n?(sd==='l'?62:84):73)}" y="${py+17}" text-anchor="middle" ${lab.length*8.2>(n?108:128)?`textLength="${n?108:128}" lengthAdjust="spacingAndGlyphs"`:''}>${lab}</text>${n?`<circle class="bd" cx="${sd==='l'?px-12:px+12}" cy="${py+12}" r="9"/><text class="bt" x="${sd==='l'?px-12:px+12}" y="${py+16}" text-anchor="middle">${n}</text>`:''}<circle class="hp" cx="${ex}" cy="${ay}" r="8"/><text class="pp" x="${ex}" y="${ay+4.5}" text-anchor="middle">${o?'✓':'+'}</text><circle cx="${ex}" cy="${ay}" r="15" fill="transparent"/></g>`}).join('')}</g>`;
+ return `<svg class="cwsvg" viewBox="0 0 640 700" role="img" aria-label="Diagramma anatomico cyberware">${g}</svg>`}
+function renderCw(){
+ const r=document.getElementById('cwroot');if(!r||!cur||cur.draft)return;
+ const t=cwTotals(),C=z=>cwCard(cwZone(z));
+ const cud=cwZone('cud');
+ const left=[cwCard(cud,null,cwActive('mos')?cwSub(cwZone('mos'),'Modulo Sensori · antenne'):''),C('ocd'),C('ocs'),cwActive('oc1')?cwMultiCard():'',C('brd'),C('brs'),cwActive('bid')?cwCard(cwZone('bid'),'Braccio inferiore Dx (Borgware)')+cwCard(cwZone('bis'),'Braccio inferiore Sx (Borgware)'):'',C('gbd'),C('gbs')].join('');
+ const right=[C('neu'),C('imi'),C('ime'),C('fas'),cwBorgCard(),cwSummary()].join('');
+ r.innerHTML=`<div class="cwtop"><span>SCHEDA DEL PERSONAGGIO • 3/3</span></div>
+ <div class="cwban"><h2>CYBERWARE <small>[MODULO INTERATTIVO]</small></h2><span class="hint">Tocca per montare / gestire</span><span class="hlb">PERDITA UMANITÀ TOTALE: <b>${t.hl}</b> &nbsp;|&nbsp; HL: <b>${t.hl?'−'+t.hl:'0'}</b></span></div>
+ <div class="cwsub">CORPO &amp; INNESTI</div>
+ <div class="cwgrid"><div class="cwcol cwl">${left}</div><div class="cwbody">${cwSvg()}</div><div class="cwcol cwr">${right}</div></div>`}
+function cwFocus(z){
+ const q=s=>app.querySelector(s);
+ let el=q(`[data-cwc="${z}"]`)||q(`[data-cwc="${MULTI.includes(z)?'multi':(z==='bid'||z==='bis'||z==='mos')?'bor':z}"]`);if(!el)return;
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ el.classList.remove('fl');void el.offsetWidth;el.classList.add('fl')}
+
 function openRoleInfo(rn){const r=ROLES.find(x=>slug(x.n)===slug(rn||''));if(!r)return;
  modal(`<h2>${esc(r.a)}</h2><div class="muted">Capacità di Ruolo del ${esc(r.n)} · solo descrizione (la compilerai sulla scheda)</div><div class="cap"><b>${esc(r.a)}</b><br>${r.ad}</div><h3>Regole complete dal manuale</h3>${(GD.role[r.n]||[]).map(paraHtml).join('')||'<p class="muted">Descrizione estesa non disponibile.</p>'}`,'sub')}
 function openRoleAb(){
@@ -1137,9 +1330,13 @@ function cwKind(c){const n=c.n,d=c.d||'';
  if(/^Cyberdit/.test(n))return'arm';
  const m=/^Opzione ([^.]+)\./i.exec(d);if(m){const t=m[1].toLowerCase();if(/cyberbraccio/.test(t)&&/neuralware/.test(t))return'neu';if(/cyberarto/.test(t))return'limb';if(/cyberbraccio/.test(t))return'arm';if(/cybergamba/.test(t))return'leg'}
  return null}
-function zonesFor(c){const k=cwKind(c);
+function zonesFor_v10(c){const k=cwKind(c);
  if(k==='arm')return['brd','brs'];if(k==='leg')return['gbd','gbs'];if(k==='limb')return['brd','brs','gbd','gbs'];if(k==='neu')return['neu'];
  return zonesFor_old(c)}
+function zonesFor(c){const z=zonesFor_v10(c).slice(),add=a=>a.forEach(x=>{if(cwActive(x)&&!z.includes(x))z.push(x)});
+ if(isPaired(c))return z;
+ if(c.g==='Cyberottiche')add(MULTI);else if(c.g==='Cyberudito'&&!BASE.includes(c.n))add(['mos']);else if(z.includes('brd'))add(['bid','bis']);
+ return z}
 const CUM=n=>/^(Laccio OsseoMuscolare|Tatuaggio Luminoso|Contatore di Uccisioni|Unghie Turn-On|Chip )/.test(n);
 const isUni=c=>/(installabil[ei]|può essere installat[oa]) come unico/i.test(c.d||'');
 function cwCheck(c,zone){let m=cwCheck_old(c,zone);const k=cwKind(c),zc=z=>!!cur.data[`cw.${z}.chk`],ins=instCw(),uni=isUni(c),empty=!ins.some(x=>x.z===zone);
