@@ -67,3 +67,9 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 - Riepilogo: Perdita d'Umanità da cyberware (HL), Umanità attuale, slot occupati, impianti montati. Gli impianti montati prima della v11 non hanno la perdita registrata.
 - Correzione: un'opzione "unica" (Wolvers, Digitolame...) chiede di rimuovere altro solo se montata su un arto di carne; su un Cyberbraccio si monta normalmente.
 Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
+
+=== v12 ===
+- Scheda 3: il corpo ora usa le tue immagini (scheletro vuoto + cyberscheletro ritagliato in parti). Ogni parte compare solo se montata: occhi, multi-ottica, udito, antenne, neurale, organi interni, telaio/cintura, braccia (esterne = Cyberbraccio, interne = braccia inferiori Borgware, lama se c'e' un'opzione a lama), gambe.
+- Il braccio/gamba naturale scompare quando viene montato quello cibernetico.
+- Layout come nel riferimento: scheletro al centro e due colonne di card ai lati, anche su telefono (la scheda si rimpicciolisce come le altre pagine: ingrandisci con pizzico o con i tasti + / -).
+Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
