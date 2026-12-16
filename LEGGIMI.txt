@@ -73,3 +73,10 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 - Il braccio/gamba naturale scompare quando viene montato quello cibernetico.
 - Layout come nel riferimento: scheletro al centro e due colonne di card ai lati, anche su telefono (la scheda si rimpicciolisce come le altre pagine: ingrandisci con pizzico o con i tasti + / -).
 Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
+
+=== v13 ===
+- Braccia: quelle di base (Cyberbraccio) sono le interne (sotto); le aggiuntive Borgware sono le esterne (sopra, con la lama).
+- Tolte etichette e pulsanti sullo scheletro: si usano solo le card.
+- Corretti i titoli tagliati nelle card; "Implanti" -> "Impianti" ovunque (anche nei personaggi gia' salvati).
+- Intestazione come nel riferimento; resta solo "Perdita umanita' totale".
+Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
