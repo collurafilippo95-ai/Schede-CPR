@@ -80,3 +80,8 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 - Corretti i titoli tagliati nelle card; "Implanti" -> "Impianti" ovunque (anche nei personaggi gia' salvati).
 - Intestazione come nel riferimento; resta solo "Perdita umanita' totale".
 Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Commit.
+
+=== v14 ===
+- Ogni cyberware che fa perdere Umanità riduce di 2 anche l'Umanità massima (permanente, non retroattivo).
+- Pagina 3: gli oggetti montati in un arto/gamba di carne (es. Mano Attrezzo, Wolvers) compaiono nella scheda; la spunta resta solo per il cyberbraccio/gamba di base.
+- Nella finestra della perdita di Umanità c'è il pulsante "Tira" con animazione; il valore resta modificabile.

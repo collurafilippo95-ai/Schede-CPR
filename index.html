@@ -553,7 +553,7 @@ function calc(){
  const num=k=>{const e=$(`[data-k="${k}"]`);return e?parseInt(e.value):NaN};
  const setD=(k,v)=>{const e=$(`[data-k="${k}"]`);if(!e)return;e.readOnly=auto;e.classList.toggle('ro',auto);if(auto){const t=(v==null||isNaN(v))?'':String(v);e.value=t;cur.data[k]=t}};
  const vol=num('st.vol')+(MODS.st.vol||0),fis=num('st.fis')+(MODS.st.fis||0),emM=num('st.empM'),hp=(isNaN(vol)||isNaN(fis))?null:10+5*Math.ceil((vol+fis)/2);
- setD('pfM',hp);setD('fg',hp==null?null:Math.ceil(hp/2));setD('tm',isNaN(fis)?null:fis);setD('umM',isNaN(emM)?null:emM*10);
+ setD('pfM',hp);setD('fg',hp==null?null:Math.ceil(hp/2));setD('tm',isNaN(fis)?null:fis);setD('umM',isNaN(emM)?null:Math.max(0,emM*10-(cur.data.__umRed||0)));
 }
 function portrait(){const b=$('.portrait');if(!b)return;const s=cur.data.__portrait,i=$('img',b);if(s){i.src=s;b.classList.add('has')}else{i.removeAttribute('src');b.classList.remove('has')}}
 function gallery(){const g=$('.gal .grid');if(!g)return;const L=cur.data.__gallery||[];g.innerHTML=L.length?L.map((x,i)=>`<div class="gi"><img src="${x.src}" data-act="lb" data-i="${i}" alt=""><div class="gc"><input value="${esc(x.cap)}" data-cap="${i}" placeholder="Didascalia"><button class="d" data-act="gdel" data-i="${i}">×</button></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Nessuna immagine. Aggiungine quante ne vuoi.</div>'}
@@ -595,9 +595,15 @@ function modal(html,id){const el=document.createElement('div');el.className='md'
  el.addEventListener('input',e=>{if(el._I)el._I(e)});
  document.body.appendChild(el);if(id==='main'){if(md)md.remove();md=el}else if(id==='sub')el.style.zIndex=120;return el}
 function askDice(msg,dice){return new Promise(res=>{const m=/(\d+)d(\d+)/.exec(dice)||[0,1,6],n=+m[1],f=+m[2],half=/\/2/.test(dice);
- const el=modal(`<h2>Tiro di dado</h2><p>${msg}</p><p>Tira <b>${n}d${f}</b>${half?' e dividi per 2 arrotondando per eccesso':''} e scrivi qui il risultato${half?' del dado (non dimezzato)':''}:</p><input class="t" id="dv" type="number" inputmode="numeric" min="${n}" max="${n*f}" placeholder="${n}–${n*f}"><div class="r2"><button data-m="ok">Conferma</button><button class="g" data-m="no">Annulla</button></div>`);
- el.style.zIndex=140;const inp=$('#dv',el);inp.focus();
+ const el=modal(`<h2>Tiro di dado</h2><p>${msg}</p><p>Tira <b>${n}d${f}</b>${half?' e dividi per 2 arrotondando per eccesso':''}: premi il pulsante per lanciare i dadi, oppure scrivi tu il risultato${half?' del dado (non dimezzato)':''}.</p><button data-m="roll" style="width:100%">🎲 Tira ${n}d${f}</button><div class="dtray" id="dtr" style="min-height:0;margin:8px 0"></div><div class="muted" id="dnote" style="text-align:center"></div><label class="muted">Risultato (modificabile):</label><input class="t" id="dv" type="number" inputmode="numeric" min="${n}" max="${n*f}" placeholder="${n}–${n*f}"><div class="r2"><button data-m="ok">Conferma</button><button class="g" data-m="no">Annulla</button></div>`);
+ el.style.zIndex=140;const inp=$('#dv',el);let busy=false;
  const done=v=>{el.remove();res(v)};
+ const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%f+1};
+ el._H.roll=()=>{if(busy)return;busy=true;const r=Array.from({length:n},rnd),tr=$('#dtr',el);tr.style.minHeight='74px';
+  tr.innerHTML=r.map(()=>`<div class="dd s${f===10?10:6} roll"><span>?</span></div>`).join('');
+  const ds=[...tr.children],iv=setInterval(()=>ds.forEach(d=>{if(d.classList.contains('roll'))d.firstChild.textContent=rnd()}),70);
+  ds.forEach((d,i)=>setTimeout(()=>{d.classList.remove('roll');d.classList.add('land');d.firstChild.textContent=r[i]},700+Math.min(i,12)*120));
+  setTimeout(()=>{clearInterval(iv);const t=r.reduce((a,b)=>a+b,0);inp.value=t;busy=false;$('#dnote',el).textContent=`Tirato: ${r.join(' + ')} = ${t}${half?` → dimezzato: ${Math.ceil(t/2)}`:''} · puoi correggere il valore qui sotto`},700+Math.min(n-1,12)*120+250)};
  el._H.ok=()=>{const v=parseInt(inp.value);if(!(v>=n&&v<=n*f)){alert(`Il risultato deve essere tra ${n} e ${n*f}.`);return}done(half?Math.ceil(v/2):v)};
  el._H.no=()=>done(null);
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')el._H.ok()});
@@ -965,8 +971,10 @@ async function buyCw1(c,zone){
  const when=gd(),keys=targets.map(z=>placeCw(c,z,when,sk,skl));
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
- keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0)}
- fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
+ keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0);
+  cur.data.__umRed=(cur.data.__umRed||0)+2;if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(Math.max(0,parseNum(cur.data.umM)-2));
+  logAdd(`Umanità massima −2 (${c.n})`,0);fill();calc();const mxu=parseNum(cur.data.umM);if(!isNaN(mxu)&&parseNum(cur.data.um)>mxu)cur.data.um=String(mxu)}
+ fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}, massima −2`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
 /* ----- negozio ----- */
 const SHOP={
  weapons:{t:'Armi',cats:['Pistole','Armi a Spalla','Armi Pesanti','Mischia','Insolite'],items:()=>GD.weapons.map(w=>({cat:w.c,n:w.n,p:w.p,st:`${w.s} · danno ${w.d||'—'} · ${w.m?'caricatore '+w.m+' · ':''}CF ${w.f}`,d:w.x,raw:w}))},
@@ -1142,7 +1150,7 @@ function cwZone(z){
 function cwTotals(){
  let hl=0,old=0,n=0,used=0,tot=0;
  Object.values(IT()).forEach(it=>{if(it.t==='cyberware'){n++;if(it.hl===undefined)old++;else hl+=it.hl}});
- CWD.forEach(([z])=>{const m=cwZone(z);if(!m.active||(m.hasBase&&!m.baseOn))return;used+=m.used;tot+=m.cap});
+ CWD.forEach(([z])=>{const m=cwZone(z);if(!m.active||(m.hasBase&&!m.baseOn&&!m.rows.length))return;used+=m.used;tot+=m.cap});
  return{hl,old,n,used,tot}}
 function cwCascade(n){
  if(!DEPN[n]||instCw().some(i=>i.n===n))return;
@@ -1155,21 +1163,21 @@ const cwKindOf=n=>/Digitolame|Wolvers|Rasoio|Scorticatori|Nocche|Artigliato|Misc
 const CWCOL={b:'#f2c230',g:'#ff8a3d',s:'#6cb4ff',m:'#f1f3f5'};
 function cwBodyHtml(m){
  let h='';
- if(m.hasBase)h+=`<div class="rw"><span class="nm" data-it="cw.${m.z}.base">${esc(m.base.n)}</span><input class="cn" data-k="cw.${m.z}.bd" placeholder="data / nota" autocomplete="off"></div>`;
+ if(m.hasBase&&m.base)h+=`<div class="rw"><span class="nm" data-it="cw.${m.z}.base">${esc(m.base.n)}</span><input class="cn" data-k="cw.${m.z}.bd" placeholder="data / nota" autocomplete="off"></div>`;
  m.rows.forEach(r=>{h+=`<div class="rw"><span class="nm" data-it="${r.k}">${esc(r.n)}${r.span>1?` <i>· ${r.span} slot</i>`:''}${r.hid?' <i>· senza slot</i>':''}</span>${r.hid?'':`<input class="cn" data-k="${r.k}.d" placeholder="data / nota" autocomplete="off"><span class="hk"><input data-k="${r.k}.n" tabindex="-1"></span>`}</div>`});
- if(m.free>0)h+=`<div class="rw add" data-act="shop" data-t="cyberware" data-z="${m.z}">[+] ${m.rows.length||m.hasBase?'Slot libero':'Aggiungi'}${m.free>1?' ×'+m.free:''}</div>`;
+ if(m.free>0)h+=`<div class="rw add" data-act="shop" data-t="cyberware" data-z="${m.z}">[+] ${m.hasBase&&!m.baseOn?'Aggiungi opzione (arto di carne)':m.rows.length||m.hasBase?'Slot libero':'Aggiungi'}${m.free>1?' ×'+m.free:''}</div>`;
  h+=`<div class="mt">${Array.from({length:Math.min(m.cap,8)},(_,i)=>`<b class="${i<m.used?'f':''}"></b>`).join('')}<span>slot ${m.used}/${m.cap}</span></div>`;
  return h}
 function cwCard(m,title,extra){
  const lk=!m.active,on=m.hasBase?m.baseOn:m.rows.length>0;
  const hd=m.hasBase&&!m.baseOn?`data-act="shop" data-t="cyberware" data-z="${m.z}"`:'';
  let h=`<div class="cc${on?' on':''}${lk?' lk':''}" data-cwc="${m.z}"><div class="chd" ${hd}><span>${esc(title||m.name)}</span>${m.hasBase?`<span class="bx ${m.baseOn?'y':''}">${m.baseOn?'✓':''}</span><span class="hk"><input type="checkbox" data-k="cw.${m.z}.chk" tabindex="-1"></span>`:''}</div>`;
- if(m.hasBase&&!m.baseOn)h+=`<div class="ni" ${hd}>Non installato · tocca per montare</div>`;
+ if(m.hasBase&&!m.baseOn&&!m.rows.length)h+=`<div class="ni" ${hd}>Non installato · tocca per montare</div>`;
  else h+=cwBodyHtml(m);
  return h+(extra||'')+'</div>'}
 function cwSub(m,title){
  const on=m.baseOn,hd=!on?`data-act="shop" data-t="cyberware" data-z="${m.z}"`:'';
- return `<div class="sb${on?' on':''}" data-cwc="${m.z}"><div class="sh" ${hd}><span>${esc(title)}</span>${m.hasBase?`<span class="bx ${on?'y':''}">${on?'✓':''}</span><span class="hk"><input type="checkbox" data-k="cw.${m.z}.chk" tabindex="-1"></span>`:''}</div>${m.hasBase&&!on?`<div class="ni" ${hd}>Non installato · tocca per montare</div>`:cwBodyHtml(m)}</div>`}
+ return `<div class="sb${on?' on':''}" data-cwc="${m.z}"><div class="sh" ${hd}><span>${esc(title)}</span>${m.hasBase?`<span class="bx ${on?'y':''}">${on?'✓':''}</span><span class="hk"><input type="checkbox" data-k="cw.${m.z}.chk" tabindex="-1"></span>`:''}</div>${m.hasBase&&!on&&!m.rows.length?`<div class="ni" ${hd}>Non installato · tocca per montare</div>`:cwBodyHtml(m)}</div>`}
 function cwMultiCard(){
  const ms=MULTI.map(cwZone);let first=true,h='',cnt=0;
  ms.forEach((m,i)=>{if(m.baseOn){cnt++;h+=cwSub(m,'Ottica '+(i+1))}else if(first){first=false;h+=cwSub(m,'Ottica '+(i+1)+' · libera')}});
