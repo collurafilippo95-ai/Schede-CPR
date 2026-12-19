@@ -289,6 +289,7 @@ input.itb,textarea.itb{background:rgba(20,48,122,.08)!important}
 .hs .bd{fill:#C81E1E}.hs .bt{font-size:16px}
 @keyframes cwp{50%{opacity:.55}}.glw{animation:cwp 2.4s infinite}
 @media print{.wrap.cwm .cwroot{transform:scale(.68)!important}}
+.fgh{font:700 9px/1.2 Arial,sans-serif;color:#333;margin:5px 0 2px}.fgh i{font-weight:400;color:#666}.fgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:3px;margin-bottom:3px}.fg{display:block;text-align:center;border:1px dashed #8b9298;border-radius:4px;padding:3px 2px;font:600 9px/1.15 Arial,sans-serif;color:#4b5258;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fg.on{border:1px solid #C81E1E;background:#fff;color:#181A1C}.fg:hover{background:#cbd0d5}
 </style>
 </head>
 <body>
@@ -415,7 +416,7 @@ const P2=PG(2,`
  ${[...Array(18).keys()].map(i=>{const y=62+i*16;return CL(426,y,118,14.5,T(`eq.${i}.n`))+CL(546.5,y,307.5,14.5,T(`eq.${i}.o`))}).join('')}
  <div class="bk m hot" data-act="ammo" style="${P(426,350,118,14.5)}">Munizioni</div>${CL(546.5,350,307.5,14.5,T('muni'))}
  ${BK(426,366,118,14.5,'Denaro','m')}${CL(546.5,366,307.5,14.5,T('denaro'))}
- ${RP(421,394,439,73.5)}${FT(426,398.5,428.5,64.5,'Moda','moda')}
+ ${RP(421,394,439,73.5)}${['Sotto','Sopra','Giacca','Scarpe','Gioielli','Occhiali a Specchio','Occhiali','Lenti a Contatto','Cappello','Altro / Note'].map((l,i)=>FT(426+(i%5)*85.7,398.5+Math.floor(i/5)*32.25,85.7,32.25,l,'moda.'+i,'padding-top:9px;font-size:8px;line-height:1.1')).join('')}
  ${RP(421,472.5,439,33)}
  ${CL(426,476,191.5,26.5,`<span class="lb">Alloggio</span>${A('alloggio','padding-top:10px;padding-right:44px')}<button class="mi w" data-act="shop" data-t="housing">Scegli</button>`)}${CL(621,476,87,26.5,`<span class="lb">Affitto</span>${A('affitto','padding-top:10px;padding-right:30px')}<button class="mi w" data-act="payrent" style="width:28px">Paga</button>`)}${CL(711.5,476,142.5,26.5,`<span class="lb">Stile<br>di Vita</span>${A('stile','padding-left:34px;padding-right:62px')}<button class="mi w" data-act="shop" data-t="life" style="right:30px;width:30px">Scegli</button><button class="mi w" data-act="paylife" style="width:28px">Paga</button>`)}
  ${RP(421,510.5,439,124.5)}${FT(426,514.5,428.5,116,'Background di Ruolo','bgruolo')}
@@ -530,7 +531,7 @@ async function viewList(){
 function viewSheet(){
  app.innerHTML=`<div id="bar"><button class="g" data-act="back">←</button><input class="nm" data-k="__name" placeholder="Nome personaggio" autocomplete="off"><div class="tabs">${[1,2,3].map(n=>`<button class="g tb" data-act="tab" data-n="${n}">${n}</button>`).join('')}<button class="g tb" data-act="tab" data-n="4">Immagini</button></div><div class="zm"><button class="g" data-act="zm" data-d="-1">−</button><button class="g" data-act="zm" data-d="0">Adatta</button><button class="g" data-act="zm" data-d="1">+</button></div><button class="g" id="autob" data-act="auto"></button><button class="g" data-act="print">Stampa</button><button class="g" data-act="expone">Esporta</button><span id="st"></span></div>
  <div id="pages">${P1}${P2}${P3}</div>
- <div class="mk"><div class="mkh">Mercato e cataloghi · Denaro: <b id="mkm"></b> <button class="g" data-act="money">Denaro e movimenti</button></div><div class="mkb">${[['drugs','Droghe'],['weapons','Armi'],['armor','Armature'],['housing','Alloggi'],['life','Stili di vita'],['veh','Veicoli'],['cyberware','Cyberware'],['gear','Equipaggiamento']].map(([t,l])=>`<button data-act="shop" data-t="${t}">${l}</button>`).join('')}<button data-act="ammo">Munizioni</button></div><div class="mkb"><button class="g" data-act="payrent">Paga affitto</button><button class="g" data-act="paylife">Paga stile di vita</button><span class="dib"><button class="g" data-act="dice" data-s="6" title="Lancia d6" aria-label="Lancia d6"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg> d6</button><button class="g" data-act="dice" data-s="10" title="Lancia d10" aria-label="Lancia d10"><svg viewBox="0 0 24 24" width="26" height="26"><polygon points="12,2 22,9 18,22 6,22 2,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg> d10</button></span></div><div class="mkb dtb"><label>Data di gioco</label><input class="t" data-dt="d" inputmode="numeric" maxlength="2" placeholder="gg"><span>/</span><input class="t" data-dt="m" inputmode="numeric" maxlength="2" placeholder="mm"><span>/</span><input class="t" data-dt="y" inputmode="numeric" maxlength="4" placeholder="aaaa" style="width:70px"><span class="muted">usata per acquisti di cyberware e movimenti</span></div><div class="fxp"><div class="mkh" style="margin:8px 0 4px">Effetti attivi e modificatori</div><div id="fxl"></div></div><div class="mkn">Dentro la scheda puoi anche toccare le intestazioni evidenziate (Arma, Armatura, nome di una zona cyberware) o il pulsante ? e i + per aprire la scelta corrispondente. Gli oggetti acquistati sono pulsanti: toccali per la scheda completa (uso, vendita, munizioni).</div></div>
+ <div class="mk"><div class="mkh">Mercato e cataloghi · Denaro: <b id="mkm"></b> <button class="g" data-act="money">Denaro e movimenti</button></div><div class="mkb">${[['drugs','Droghe'],['weapons','Armi'],['armor','Armature'],['housing','Alloggi'],['life','Stili di vita'],['veh','Veicoli'],['cyberware','Cyberware'],['gear','Equipaggiamento'],['moda','Moda']].map(([t,l])=>`<button data-act="shop" data-t="${t}">${l}</button>`).join('')}<button data-act="ammo">Munizioni</button></div><div class="mkb"><button class="g" data-act="payrent">Paga affitto</button><button class="g" data-act="paylife">Paga stile di vita</button><span class="dib"><button class="g" data-act="dice" data-s="6" title="Lancia d6" aria-label="Lancia d6"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg> d6</button><button class="g" data-act="dice" data-s="10" title="Lancia d10" aria-label="Lancia d10"><svg viewBox="0 0 24 24" width="26" height="26"><polygon points="12,2 22,9 18,22 6,22 2,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="12" y="16" font-size="8" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg> d10</button></span></div><div class="mkb dtb"><label>Data di gioco</label><input class="t" data-dt="d" inputmode="numeric" maxlength="2" placeholder="gg"><span>/</span><input class="t" data-dt="m" inputmode="numeric" maxlength="2" placeholder="mm"><span>/</span><input class="t" data-dt="y" inputmode="numeric" maxlength="4" placeholder="aaaa" style="width:70px"><span class="muted">usata per acquisti di cyberware e movimenti</span></div><div class="fxp"><div class="mkh" style="margin:8px 0 4px">Effetti attivi e modificatori</div><div id="fxl"></div></div><div class="mkn">Dentro la scheda puoi anche toccare le intestazioni evidenziate (Arma, Armatura, nome di una zona cyberware) o il pulsante ? e i + per aprire la scelta corrispondente. Gli oggetti acquistati sono pulsanti: toccali per la scheda completa (uso, vendita, munizioni).</div></div>
  <div class="gal" style="display:none"><button data-act="gadd">+ Aggiungi immagini</button><div class="grid"></div></div>`;
  fill();showPage(page);
 }
@@ -583,7 +584,7 @@ function logAdd(d,a,u){const L=cur.data.__log=cur.data.__log||[];L.unshift({t:Da
 function updMoney(){const e=$('#mkm');if(e)e.textContent=eur(money());const s=$('#smon');if(s)s.textContent=eur(money())}
 function setMoney(v){cur.data.denaro=String(v);const e=$('[data-k="denaro"]');if(e)e.value=cur.data.denaro;updMoney();touch()}
 function canPay(p){const m=money();if(p>m){alert(`Eddy insufficienti: servono ${eur(p)}, ne hai ${eur(m)}.\nControlla il campo Denaro (scheda pag. 2).`);return false}return true}
-function spend(p,why){if(!canPay(p))return false;if(p>0){setMoney(money()-p);logAdd(why,-p)}return true}
+function spend(p,why,u){if(!canPay(p))return false;if(p>0){setMoney(money()-p);logAdd(why,-p,u)}return true}
 const confirmBuy=(n,p)=>canPay(p)&&confirm(`Acquistare "${n}" per ${eur(p)}?\nDenaro: ${eur(money())} → ${eur(money()-p)}`);
 let tT;function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(tT);tT=setTimeout(()=>e.style.display='none',3200)}
 /* finestre */
@@ -709,6 +710,7 @@ function migrate(){let ch=false;const I=IT(),d=cur.data,RX=new RegExp('Impl'+'an
  for(const k of Object.keys(d)){const v=d[k];if(typeof v==='string'&&v.length<80&&RX.test(v)){d[k]=v.replace(RX,'Impianti');ch=true}RX.lastIndex=0}
  for(const x of Object.values(I)){if(x&&typeof x.n==='string'&&RX.test(x.n)){x.n=x.n.replace(RX,'Impianti');ch=true}RX.lastIndex=0}
  const add=(k,o)=>{if(!I[k]){I[k]=o;ch=true}};
+ if(d.moda&&!d['moda.9']){d['moda.9']=d.moda;delete d.moda;ch=true}
  for(let i=0;i<6;i++){const n=d[`w.${i}.n`],w=n&&GD.weapons.find(x=>x.n===n);if(w)add(`w.${i}`,newWeapon(w,parseInt(d[`w.${i}.c`])));}
  ['c','t','s'].forEach(l=>{const n=d[`ar.${l}.n`],a=n&&GD.armor.find(x=>x.n===n);if(a)add(`ar.${l}`,{t:'armor',n})});
  for(let i=0;i<18;i++){const v=d[`eq.${i}.n`];if(!v)continue;const m=/^(.*) ×(\d+)$/.exec(v),n=m?m[1]:v;
@@ -717,6 +719,7 @@ function migrate(){let ch=false;const I=IT(),d=cur.data,RX=new RegExp('Impl'+'an
  CWD.forEach(([z,,,,,n,ck])=>{for(let i=0;i<n;i++){const v=d[`cw.${z}.${i}.n`];if(v&&!I[`cw.${z}.${i}`]){const c=GD.cw.find(x=>x.n===v);if(c){I[`cw.${z}.${i}`]={t:'cyberware',n:c.n,z};ch=true}}}
   if(ck&&d[`cw.${z}.chk`]&&BASEZ[z]&&!I[`cw.${z}.base`]){I[`cw.${z}.base`]={t:'cyberware',n:BASEZ[z],z};ch=true}});
  for(const [k,x] of Object.entries(I)){if(x.t==='cyberware'&&!/\.base$/.test(k)&&CWW[x.n]){const c=GD.cw.find(q=>q.n===x.n);if(c&&addCwWeapon(k,c))ch=true}}
+ for(const [k,x] of Object.entries(I)){if(x.t==='cyberware'&&x.n==='Armatura Subdermale'&&!x.na&&!Object.values(I).some(y=>y.t==='cwarmor'&&y.of===k)&&cwArmorAdd(k,{n:x.n}))ch=true}
  if(d.alloggio){const h=GD.housing.find(x=>x.n===d.alloggio.replace(/ \(di proprietà\)$/,''));if(h)add('alloggio',{t:'housing',n:h.n,own:/proprietà/.test(d.alloggio)})}
  if(d.stile){const l=GD.life.find(x=>x.n===d.stile);if(l)add('stile',{t:'life',n:l.n})}
  return ch}
@@ -733,13 +736,14 @@ function newWeapon(w,loaded){const o=ammoOpts(w),def=(o.find(x=>x.v==='Base|')||
 function clearRows_v10(k){const it=IT()[k],d=cur.data;if(!it)return;
  const del=(...a)=>a.forEach(x=>delete d[x]);
  if(it.t==='weapons'||it.t==='cwweapon'){const p=k;del(p+'.n',p+'.d',p+'.c',p+'.f',p+'.o');if(it.t==='cwweapon'&&IT()[it.of])IT()[it.of].nw=1}
+ else if(it.t==='cwarmor'){if(IT()[it.of])IT()[it.of].na=1;cwArmorDrop(k);return}
  else if(it.t==='armor'){del(k+'.n',k+'.pa',k+'.pen')}
  else if(k.startsWith('eq.')){del(k+'.n',k+'.o')}
  else if(it.t==='housing'){del('alloggio','affitto')}
  else if(it.t==='life'){del('stile','__stilec')}
  else if(it.t==='cyberware'){
   if(/\.base$/.test(k)){d[`cw.${it.z}.chk`]=false}
-  else{del(k+'.n',k+'.d');for(const [kk,x] of Object.entries(IT())){if(x.t==='cwspan'&&x.of===k){del(kk+'.n',kk+'.d');delete IT()[kk]}else if(x.t==='cwweapon'&&x.of===k){const p=kk;del(p+'.n',p+'.d',p+'.c',p+'.f',p+'.o');delete IT()[kk]}}}}
+  else{del(k+'.n',k+'.d');for(const [kk,x] of Object.entries(IT())){if(x.t==='cwspan'&&x.of===k){del(kk+'.n',kk+'.d');delete IT()[kk]}else if(x.t==='cwarmor'&&x.of===k){cwArmorDrop(kk)}else if(x.t==='cwweapon'&&x.of===k){const p=kk;del(p+'.n',p+'.d',p+'.c',p+'.f',p+'.o');delete IT()[kk]}}}}
  delete IT()[k]}
 function removeItem(k){const it=IT()[k];if(!it)return;
  if(it.t==='cyberware'){if(it.pair&&IT()[it.pair]){const o=it.pair;delete IT()[k].pair;clearRows(o)}}
@@ -768,11 +772,53 @@ async function sellItem(k,unit){const it=IT()[k];if(!it)return false;const sug=M
  const v=await askSell(it.n+(unit?' (1 dose)':''),sug);if(v===null)return false;
  setMoney(money()+v);logAdd('Vendita: '+it.n,v);toast(`${it.n} venduto per ${eur(v)}`);return true}
 /* ----- carta oggetto ----- */
+
+/* ===== accessori armi ===== */
+const WACC=[
+ {n:'Baionetta',p:100,s:1,z:'Canna',ab:'Armi a Spalla',nc:1,b:'Usabile come Arma da Mischia Leggera. L’arma non è occultabile.',sh:'usabile in mischia'},
+ {n:'Doppietta',p:500,s:2,z:'Canna',ab:'Armi a Spalla',nc:1,b:'Impugnata a due mani può sparare come uno Shotgun a due colpi. L’arma non è occultabile.',sh:'Shotgun 2 colpi'},
+ {n:'Lanciagranate',p:500,s:2,z:'Canna',ab:'Armi a Spalla',nc:1,b:'Impugnata a due mani può sparare come un Lanciagranate a un colpo. L’arma non è occultabile.',sh:'Lanciagranate 1 colpo'},
+ {n:'Caricatore Esteso',p:100,s:1,z:'Caricatore',mag:0,nc:1,b:'Aumenta la capienza (colonna “Esteso” della Tabella dei Caricatori). Un solo caricatore alla volta. L’arma non è occultabile.',sh:'caricatore esteso'},
+ {n:'Caricatore a Tamburo',p:500,s:1,z:'Caricatore',mag:1,nc:1,b:'Aumenta la capienza (colonna “Tamburo” della Tabella dei Caricatori). Un solo caricatore alla volta. L’arma non è occultabile.',sh:'caricatore a tamburo'},
+ {n:'Mirino di Precisione',p:100,s:1,z:'Mirino',b:'+1 alle Prove in Colpo Singolo o Colpo Mirato contro bersagli oltre 51 m; distingui dettagli fino a 800 m. Non cumulativo con il cyberware TeleOttica.',sh:'+1 oltre 51 m'},
+ {n:'Mirino a Infrarossi',p:500,s:1,z:'Mirino',b:'Azzera le penalità contro bersagli occultati da oscurità, fumo, nebbia ecc.; distingui carne (calda) da metallo (freddo).',sh:'visione infrarossi'},
+ {n:'Collegamento Smartgun',p:500,s:2,z:'Elettronica',b:'+1 alle Prove d’Attacco. Per sfruttarlo servono Connettore d’Interfaccia o Presa Sottocutanea (con Collegamento Neurale). Installazione: 1 ora.',sh:'+1 attacco'}];
+const WACZ=['Canna','Caricatore','Mirino','Elettronica'];
+const MAGT={'Pistola|12':[18,36],'Pistola|8':[14,28],'Mitra|30':[40,50],'Mitra|40':[50,60],'Shotgun (Slug)|4':[8,16],'Fucile d’Assalto|25':[35,45],'Fucile da Cecchino|4':[8,12],'Lanciagranate|2':[4,6],'Lanciarazzi|1':[2,3]};
+const magRow=c=>MAGT[(c.rg||'')+'|'+(c.m||'')]||null;
+const accOk=c=>c&&c.c!=='Insolite'&&c.c!=='Mischia'&&c.rg&&!/Arco/.test(c.rg);
+function accWhy(c,a){if(!accOk(c))return'non applicabile a questa arma';if(a.ab&&c.s!==a.ab)return'solo armi con abilità '+a.ab;return''}
+function wO(key){const w=IT()[key],c=catOf(w)||{},acc=(w.acc||[]).map(n=>WACC.find(x=>x.n===n)).filter(Boolean),nc=acc.some(a=>a.nc);
+ return [c.s,handTxt(c.h),(c.o==='SÌ'&&!nc)?'occultabile':'',w.q?(w.q==='B'?'Bassa Qualità':'Alta Qualità'):'',c.x,w.am?'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,''):'',acc.length?'Accessori: '+acc.map(a=>a.n+' ('+a.sh+')').join(', '):''].filter(Boolean).join(' · ')}
+function accApply(key){const w=IT()[key],c=catOf(w)||{},acc=(w.acc||[]).map(n=>WACC.find(x=>x.n===n)).filter(Boolean);
+ let mx=parseInt(c.m)||0;const mg=acc.find(a=>a.mag!==undefined),row=magRow(c);if(mg&&row)mx=row[mg.mag];
+ if(w.max!==mx){w.max=mx;if(w.ld>mx){const ex=w.ld-mx,a=AM_();a[w.am||'Base|']=(a[w.am||'Base|']||0)+ex;syncMuni();w.ld=mx;cur.data[key+'.c']=String(mx)}}
+ cur.data[key+'.o']=wO(key)}
+function accRemove(key,n){const w=IT()[key];if(!w||!w.acc)return false;const i=w.acc.indexOf(n);if(i<0)return false;w.acc.splice(i,1);accApply(key);return true}
+function accHtml(it,c){if(!accOk(c))return c.c==='Mischia'||!c.rg?'':'<h3>Accessori</h3><div class="id muted">Le armi Insolite non hanno Slot Accessori.</div>';
+ const inst=(it.acc||[]).map(n=>WACC.find(x=>x.n===n)).filter(Boolean),used=inst.reduce((a,x)=>a+x.s,0),row=magRow(c);
+ let h=`<h3>Accessori · slot ${used}/3</h3><div class="muted">Ogni arma a distanza non Insolita ha 3 Slot Accessori. Non si può montare due volte lo stesso accessorio. Rimuovere un accessorio non dà rimborso.</div>`;
+ WACZ.forEach(z=>{h+=`<div class="id" style="margin-top:6px"><b>${z}</b>`;
+  WACC.filter(a=>a.z===z).forEach(a=>{const on=inst.includes(a),why=on?'':accWhy(c,a),sl=a.s>3-used,mg=a.mag!==undefined?inst.some(x=>x.mag!==undefined&&x!==a):false;
+   const cap=a.mag!==undefined&&row?` · capienza ${row[a.mag]} (invece di ${c.m})`:'';
+   h+=`<div class="rw" style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin:3px 0;flex-wrap:wrap"><div style="flex:1;min-width:170px"><b>${a.n}</b> <span class="muted">${eur(a.p)} · ${a.s} slot${cap}</span><br><span class="muted">${a.b}</span></div>`+
+    (on?`<button class="d" data-m="accrm" data-a="${a.n}">Rimuovi</button>`:why?`<span class="muted">${why}</span>`:mg?`<span class="muted">già montato un caricatore</span>`:sl?`<span class="muted">slot insufficienti</span>`:`<button data-m="accbuy" data-a="${a.n}">Acquista e monta</button>`)+`</div>`});h+='</div>'});
+ return h}
+/* ===== armatura subdermale -> sezione armature ===== */
+function cwArmorAdd(key,c){const I=IT(),d=cur.data;let n=0;
+ ['t','c'].forEach(l=>{if(I['ar.'+l]&&I['ar.'+l].t==='cwarmor')return;let prev=null;
+  if(d[`ar.${l}.n`]||d[`ar.${l}.pa`]){if(parseNum(d[`ar.${l}.pa`])>=11)return;prev={n:d[`ar.${l}.n`]||'',pa:d[`ar.${l}.pa`]||'',pen:d[`ar.${l}.pen`]||'',it:I['ar.'+l]||null}}
+  Object.assign(d,{[`ar.${l}.n`]:'Armatura Subdermale',[`ar.${l}.pa`]:'11',[`ar.${l}.pen`]:''});I['ar.'+l]={t:'cwarmor',n:c.n,of:key,prev};n++});return n}
+function cwArmorDrop(kk){const I=IT(),d=cur.data,x=I[kk];if(!x)return;d[kk+'.n']='';d[kk+'.pa']='';d[kk+'.pen']='';
+ if(x.prev){Object.assign(d,{[kk+'.n']:x.prev.n,[kk+'.pa']:x.prev.pa,[kk+'.pen']:x.prev.pen});if(x.prev.it)I[kk]=x.prev.it;else delete I[kk]}else delete I[kk]}
 function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return openItem(it.of);
  const el=modal('','sub');
  const draw=()=>{it=IT()[key];if(!it){el.remove();return}if(it.t==='weapons')it.ld=Math.max(0,parseNum(cur.data[key+'.c']));const c=catOf(it)||{};let h='';
   if(it.t==='cwweapon'){const cc=GD.cw.find(q=>q.n===it.n)||{},W=CWW[it.n]||[],r=IT()[it.of];
    h=`<h2>${esc(it.n)}</h2><div class="muted">Arma integrata nel cyberware${r?'':' (rimosso)'}</div><div class="is">${esc(W[2]||'')} · danno ${esc(W[0]||'—')} · CF ${W[1]||'—'} · occultabile</div><div class="id">${TXH(it.n,cc.d)}</div><div class="id">Questa riga è collegata al cyberware installato: se lo vendi o lo rimuovi, sparisce anche da qui. “Rimuovi dalla sezione armi” toglie solo la riga (il cyberware resta installato).</div><div class="ia" style="margin-top:12px">${r?'<button data-m="opencw">Apri il cyberware</button>':''}<button class="d" data-m="drop">Rimuovi dalla sezione armi</button></div>`;
+   el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button>${h}`;return}
+  if(it.t==='cwarmor'){const cc=GD.cw.find(q=>q.n===it.n)||{},r=IT()[it.of];
+   h=`<h2>${esc(it.n)}</h2><div class="muted">Armatura integrata nel cyberware${r?'':' (rimosso)'}</div><div class="is">PA ${esc(cur.data[key+'.pa']||'—')} · nessuna penalità</div><div class="id">${TXH(it.n,cc.d)}</div><div class="id">Questa riga è collegata al cyberware installato: se lo vendi o lo rimuovi, sparisce anche da qui${it.prev?` e torna l’armatura che indossavi prima (${esc(it.prev.n||'PA '+it.prev.pa)})`:''}. “Rimuovi dalla sezione armature” toglie solo la riga (il cyberware resta installato).</div><div class="ia" style="margin-top:12px">${r?'<button data-m="opencw">Apri il cyberware</button>':''}<button class="d" data-m="drop">Rimuovi dalla sezione armature</button></div>`;
    el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button>${h}`;return}
   const P=priceOf(it);
   h+=`<h2>${esc(it.n)}</h2><div class="muted">${P?eur(P)+(pcat(P)?' · '+pcat(P):''):''}</div>`;
@@ -785,6 +831,7 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
    if(c.k==='Frecce')h+=`<div class="id">${MODES.fre}</div>`;
    if(c.k==='Granate'||c.k==='Razzi')h+=`<div class="id">${MODES.esp}</div>`;
    const rg=rangeHtml(c,/auto/.test(c.md||''));if(rg)h+=`<h3>VD per distanza</h3>${rg}`;
+   h+=accHtml(it,c);
   }
   else if(it.t==='armor'){h+=`<div class="is">PA ${c.pa} · ${c.pen==='0'?'nessuna penalità':'penalità '+c.pen+' a RIF, DES e VEL'}</div><div class="id">${TXH(c.n,c.d)}</div><div class="id">Ogni volta che il danno supera il PA, l’armatura perde 1 PA (ablazione). Se indossi più pezzi, conta la penalità più alta (non si sommano) e i PA non si sommano.</div>`}
   else if(it.t==='drugs'){h+=`<div class="is">${c.cat||''} · ${c.dur} · effetto secondario VD ${c.vd}</div><div class="id"><b>Effetto primario:</b> ${esc(c.pri)}</div><div class="id"><b>Effetto secondario:</b> ${esc(c.sec)}</div><div class="id">Chi riceve una dose subisce subito l’effetto primario. Quando finisce si tira VOL + Resistere a Tortura/Droghe + 1d10 contro il VD; se fallisci l’effetto secondario è permanente e crea dipendenza.</div><h3>Dosi disponibili: <b>${it.q}</b></h3>`}
@@ -813,13 +860,19 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
  el._H.reload=()=>{const w=IT()[key],need=w.max-w.ld;if(takeAmmo(w.am||'Base|',need)<0)return;w.ld=w.max;wf();draw()};
  el._H.am0=()=>{const w=IT()[key];if(w.ld>0){const a=AM_();a[w.am||'Base|']=(a[w.am||'Base|']||0)+w.ld;syncMuni()}w.ld=0;wf();draw()};
  el._I=e=>{if(e.target.id==='amt'){const w=IT()[key],c=catOf(w),old=w.am||'Base|';const a=AM_();a[old]=(a[old]||0)+(w.ld||0);if(takeAmmo(e.target.value,w.max)<0){a[old]=Math.max(0,a[old]-(w.ld||0));draw();return}w.am=e.target.value;w.ld=w.max;cur.data[key+'.c']=String(w.max);cur.data[key+'.d']=dmgFor(c,w.am);
-   cur.data[key+'.o']=[c.s,handTxt(c.h),c.o==='SÌ'?'occultabile':'',c.x,'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,'')].filter(Boolean).join(' · ');fill();touch();draw()}};
+   cur.data[key+'.o']=wO(key);fill();touch();draw()}};
  el._H.sell=async()=>{const it0=IT()[key];
   if(it0.t==='drugs'||it0.t==='gear'){if(!await sellItem(key,true))return;it0.q--;if(it0.q<=0){clearRows(key);el.remove()}else cur.data[key+'.n']=(it0.q>1||it0.t==='drugs')?`${it0.n} ×${it0.q}`:it0.n;fill();touch();if(IT()[key])draw();return}
   if(it0.t==='cyberware'&&/\.base$/.test(key)&&zoneBusy(it0.z)){alert(`Prima rimuovi o vendi il cyberware installato su "${zn(it0.z)}": dipende da ${it0.n}.`);return}
   if(!await sellItem(key))return;removeItem(key);el.remove()};
+ el._H.accbuy=b=>{const w=IT()[key],c=catOf(w),a=WACC.find(x=>x.n===b.dataset.a);if(!w||!a)return;w.acc=w.acc||[];
+  const used=w.acc.reduce((t,n)=>t+(WACC.find(x=>x.n===n)||{s:0}).s,0);if(a.s>3-used){alert('Slot insufficienti.');return}
+  if(!confirmBuy(`${a.n} per ${w.n}`,a.p))return;if(!spend(a.p,`Accessorio: ${a.n} (${w.n})`,{k:'acc',key,wn:w.n,n:a.n}))return;
+  w.acc.push(a.n);accApply(key);fill();touch();toast(`${a.n} montato`);draw()};
+ el._H.accrm=b=>{if(!confirm(`Rimuovere “${b.dataset.a}” da ${IT()[key].n}? Non c’è rimborso.`))return;accRemove(key,b.dataset.a);fill();touch();draw()};
  el._H.opencw=()=>{const o=IT()[key];if(o&&IT()[o.of]){el.remove();openItem(o.of)}};
  el._H.drop=()=>{const it0=IT()[key];
+  if(it0.t==='cwarmor'){if(confirm(`Togliere “${it0.n}” dalla sezione armature? Il cyberware resta installato.`)){removeItem(key);el.remove()}return}
   if(it0.t==='cwweapon'){if(confirm(`Togliere "${it0.n}" dalla sezione armi? Il cyberware resta installato.`)){removeItem(key);el.remove()}return}
   if(it0.t==='cyberware'&&/\.base$/.test(key)&&zoneBusy(it0.z)){alert(`Prima rimuovi il cyberware installato su "${zn(it0.z)}": dipende da ${it0.n}.`);return}
   if(!confirm(`Rimuovere "${it0.n}" dalla scheda senza incassare nulla?`))return;removeItem(key);el.remove()};
@@ -920,8 +973,14 @@ function addCwWeapon(key,c){const I=IT(),d=cur.data,W=CWW[c.n];if(!W||!I[key]||I
  const i=[0,1,2,3,4,5].find(k=>!d[`w.${k}.n`]&&!I['w.'+k]);if(i===undefined)return false;
  I['w.'+i]={t:'cwweapon',n:c.n,of:key};
  Object.assign(d,{[`w.${i}.n`]:c.n,[`w.${i}.d`]:W[0],[`w.${i}.c`]:W[3]||'',[`w.${i}.f`]:String(W[1]),[`w.${i}.o`]:`Cyberware · ${W[2]} · occultabile`});return true}
+
+const FGH=/^Cybermano (Dynalar )?Modulare/;
+const fgHand=z=>Object.values(IT()).find(x=>x.t==='cyberware'&&x.z===z&&FGH.test(x.n));
+const fgCap=h=>/Dynalar/.test(h.n)?8:5;
+const fgList=z=>Object.entries(IT()).filter(([k,x])=>x.t==='cyberware'&&x.z===z&&x.fg);
 function placeCw(c,z,when,sk,skl){const I=IT(),d=cur.data,zz=CWD.find(x=>x[0]===z),isBase=BASE.includes(c.n)&&zz[6]===1;
  if(isBase){d[`cw.${z}.chk`]=true;d[`cw.${z}.bd`]=when;I[`cw.${z}.base`]={t:'cyberware',n:c.n,z};return `cw.${z}.base`}
+ if(/^Cyberdit/.test(c.n)){const k=`cw.${z}.x${Date.now()%100000}${Math.floor(Math.random()*1000)}`;I[k]={t:'cyberware',n:c.n,z,hid:1,fg:1};return k}
  const n=Math.max(1,c.s||0),i=freeRun(z,n);const key=`cw.${z}.${i<0?'x'+Date.now()%100000:i}`;
  if(i<0){I[key]={t:'cyberware',n:c.n,z,hid:1};return key}
  const it={t:'cyberware',n:c.n,z};if(sk){it.sk=sk;it.skl=skl}I[key]=it;
@@ -972,12 +1031,27 @@ async function buyCw1(c,zone){
  const when=gd(),keys=targets.map(z=>placeCw(c,z,when,sk,skl));
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
+ let aadd=0;if(c.n==='Armatura Subdermale')aadd=cwArmorAdd(keys[0],c);
  keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});LE.u={k:'cw',keys:keys.slice(),loss};if(loss>0){LE.h=loss;cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));
   cur.data.__umRed=(cur.data.__umRed||0)+2;if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(Math.max(0,parseNum(cur.data.umM)-2));
   fill();calc();const mxu=parseNum(cur.data.umM);if(!isNaN(mxu)&&parseNum(cur.data.um)>mxu)cur.data.um=String(mxu)}
- fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}, massima −2`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
+ fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}, massima −2`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}${aadd?' · aggiunta alla sezione armature':''}`);return true}
 /* ----- negozio ----- */
+
+/* ===== moda ===== */
+const MODA_P=['Sotto','Sopra','Giacca','Scarpe','Gioielli','Occhiali a Specchio','Occhiali','Lenti a Contatto','Cappello'];
+const MODA=[['Trasandato',['Senzatetto','Malridotto','Vagabondo'],[20,10,20,20,20,20,10,10,10]],['Gang',['Pericoloso','Violento','Ribelle'],[50,20,50,20,50,20,20,10,10]],
+ ['Chic',['Standard','Colorato','Modulare'],[50,20,50,20,50,20,20,10,10]],['Bohémien',['Popolare','Retrò','Spirito libero'],[50,20,50,50,100,50,50,10,10]],
+ ['Casual',['Comfort','Agile','Atletico'],[100,20,100,50,100,50,50,20,50]],['Cuoio da Nomade',['Western','Solido','Tribale'],[100,20,100,100,100,50,50,20,100]],
+ ['Asia Pop',['Sgargiante','Cosplayer','Giovane'],[100,20,100,100,100,100,100,100,100]],['Urban Flash',['Vistoso','Tecnologico','Da Strada'],[100,20,100,100,100,100,100,100,100]],
+ ['Business',['Comando','Presenza','Autorità'],[500,50,500,500,5000,500,500,100,500]],['Alta Moda',['Esclusivo','Design','Couture'],[1000,500,1000,5000,5000,1000,1000,1000,5000]]];
+const MODA_D={'Trasandato':'Abiti logori e recuperati: dicono che sei un Senzatetto, un Malridotto o un Vagabondo.','Gang':'Colori e simboli da banda: Pericoloso, Violento o Ribelle.','Chic':'Eleganza di tutti i giorni: Standard, Colorato o Modulare.','Bohémien':'Stile libero e d’altri tempi: Popolare, Retrò o Spirito libero.','Casual':'Capi pratici: Comfort, Agile o Atletico.','Cuoio da Nomade':'Cuoio, jeans rinforzati e frange: Western, Solido o Tribale.','Asia Pop':'Sgargiante, Cosplayer o Giovane.','Urban Flash':'Vistoso, Tecnologico o Da Strada: luci e tessuti high-tech.','Business':'Abbigliamento da Corporativo: Comando, Presenza o Autorità.','Alta Moda':'Esclusivo, Design o Couture: capi da passerella.'};
+function modaParse(t){return(t||'').split(/\s*,\s*|\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=/^(.*?)(?: ×(\d+))?$/.exec(x);return{n:m[1],q:+(m[2]||1)}})}
+const modaFmt=a=>a.map(x=>x.n+(x.q>1?' ×'+x.q:'')).join(', ');
+function modaAdd(i,n,q){const k='moda.'+i,a=modaParse(cur.data[k]),f=a.find(x=>x.n===n);if(f)f.q+=q;else a.push({n,q});cur.data[k]=modaFmt(a)}
+function modaSub(i,n,q){const k='moda.'+i,a=modaParse(cur.data[k]),f=a.find(x=>x.n===n);if(!f)return false;f.q-=q;cur.data[k]=modaFmt(a.filter(x=>x.q>0));return true}
 const SHOP={
+ moda:{t:'Moda',cats:MODA.map(m=>m[0]),items:()=>MODA.flatMap(([st,subs,pr])=>subs.map(u=>({cat:st,n:st+' · '+u,p:0,st:'da '+eur(Math.min(...pr))+' a '+eur(Math.max(...pr)),d:MODA_D[st]+'\nI capi comprati vengono scritti nella sezione Moda della scheda (pag. 2), divisa per parti.',raw:{n:st+' · '+u,s:st,u,pr}})))},
  weapons:{t:'Armi',cats:['Pistole','Armi a Spalla','Armi Pesanti','Mischia','Insolite'],items:()=>GD.weapons.map(w=>({cat:w.c,n:w.n,p:w.p,st:`${w.s} · danno ${w.d||'—'} · ${w.m?'caricatore '+w.m+' · ':''}CF ${w.f}`,d:w.x,raw:w}))},
  armor:{t:'Armature',cats:['Armature','Scudo'],items:()=>GD.armor.map(a=>({cat:a.scudo?'Scudo':'Armature',n:a.n,p:a.p,st:`PA ${a.pa} · ${a.pen==='0'?'nessuna penalità':'penalità '+a.pen}`,d:a.d,raw:a}))},
  housing:{t:'Alloggi',cats:[],items:()=>GD.housing.map(h=>({cat:'',n:h.n,p:0,st:`Affitto: ${h.r===null?'—':h.free?'fornito':eur(h.r)+'/mese'} · Acquisto: ${h.b?eur(h.b):'—'}`,d:h.d,raw:h}))},
@@ -992,7 +1066,7 @@ function addEq(n,q,note,dry,t){const d=cur.data,I=IT();
 function openShop(type,ctx={}){
  const S0=SHOP[type],all=S0.items().map(x=>{const t=TXT(x.raw.n);return t?Object.assign({},x,{d:t}):x});let cat='',q='',sr='';const srcs=[...new Set(all.map(x=>srcOf(x.raw)))];
  const el=modal('','main');
- const list=()=>{const f=all.map((x,i)=>({x,i})).filter(({x})=>(!cat||x.cat===cat)&&(!sr||srcOf(x.raw)===sr)&&(!q||(x.n+' '+(x.d||'')).toLowerCase().includes(q))&&(!(type==='cyberware'&&ctx.zone)||(zonesFor(x.raw).includes(ctx.zone)&&!cwConflict(x.raw,ctx.zone).length)));
+ const list=()=>{const f=all.map((x,i)=>({x,i})).filter(({x})=>(!cat||x.cat===cat)&&(!sr||srcOf(x.raw)===sr)&&(!q||(x.n+' '+(x.d||'')).toLowerCase().includes(q))&&(!(type==='cyberware'&&ctx.fg)||/^Cyberdit/.test(x.n))&&(!(type==='cyberware'&&ctx.zone)||(zonesFor(x.raw).includes(ctx.zone)&&!cwConflict(x.raw,ctx.zone).length)));
   $('#sl',el).innerHTML=f.length?f.map(({x,i})=>{const nm=(type==='cyberware'&&ctx.zone)?cwCheck(x.raw,ctx.zone):[];return `<div class="it cp${nm.length?' dis':''}" data-m="det" data-i="${i}"><div class="ih"><b>${esc(x.n)}</b><span class="pr">${type==='housing'?(x.raw.r?eur(x.raw.r)+'/mese':''):x.p?eur(x.p):''}</span></div><div class="is">${esc(x.st)}</div>${srcs.length>1?`<div class="src">${esc(srcOf(x.raw))}</div>`:''}${nm.length?`<div class="is red">Manca: ${esc(nm.join(', '))}</div>`:''}</div>`}).join(''):'<p class="muted">Nessun risultato.</p>'};
  el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button><h2>${S0.t}</h2><div class="mh">Denaro: <b id="smon"></b> · tocca un oggetto per la scheda completa</div>
   ${S0.cats.length?`<div class="chips"><button class="g on" data-m="cat" data-c="">Tutti</button>${S0.cats.map(c=>`<button class="g" data-m="cat" data-c="${c}">${c}</button>`).join('')}</div>`:''}
@@ -1008,6 +1082,8 @@ function openDetail(type,x,ctx){const r=x.raw,el=modal('','sub');let act='',extr
  else if(type==='armor')act=(r.scudo?'<span class="muted">Va nello slot Scudo</span>':`<label>Dove la indossi</label><select class="t" id="floc"><option value="c">Corpo</option><option value="t">Testa</option></select>`)+`<button data-m="buy">Acquista (${eur(r.p)})</button>`;
  else if(type==='drugs')act=`<input class="t qty" id="qty" type="number" min="1" value="1" inputmode="numeric"><button data-m="buy">Acquista dosi</button>`;
  else if(type==='gear')act=`<input class="t qty" id="qty" type="number" min="1" value="1" inputmode="numeric"><button data-m="buy">${r.p?'Acquista':'Aggiungi'}</button>`;
+ else if(type==='moda'){extra=`<div class="is">${MODA_P.map((p,i)=>p+' '+eur(r.pr[i])+(pcat(r.pr[i])?' ('+pcat(r.pr[i])+')':'')).join(' · ')}</div>`;
+  act=`<label>Capo</label><select class="t" id="mpart">${MODA_P.map((p,i)=>`<option value="${i}">${p} — ${eur(r.pr[i])}</option>`).join('')}</select><input class="t qty" id="qty" type="number" min="1" value="1" inputmode="numeric"><button data-m="buy">Acquista</button>`}
  else if(type==='veh')act=`<button data-m="buy">Acquista (${eur(r.p)})</button>`;
  else if(type==='housing')act=`<button data-m="rent">${r.r!==null?'Scegli in affitto':'Scegli'}</button>${r.b?`<button class="g" data-m="buyh">Acquista (${eur(r.b)})</button>`:''}`;
  else if(type==='life')act=`<button class="g" data-m="pick">Scegli</button><button data-m="pickpay">Scegli e paga il mese (${eur(r.p)})</button>`;
@@ -1024,6 +1100,10 @@ function openDetail(type,x,ctx){const r=x.raw,el=modal('','sub');let act='',extr
    if(IT()['w.'+i])clearRows('w.'+i);const w=newWeapon(r,NaN);if(qq){w.q=qq;if(!r.q)w.qc=1}IT()['w.'+i]=w;
    Object.assign(cur.data,{[`w.${i}.n`]:r.n,[`w.${i}.d`]:dmgFor(r,w.am||'Base|'),[`w.${i}.c`]:String(w.max||''),[`w.${i}.f`]:String(r.f),[`w.${i}.o`]:[r.s,handTxt(r.h),r.o==='SÌ'?'occultabile':'',qq?(qq==='B'?'Bassa Qualità':'Alta Qualità'):'',r.x,w.am?'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,''):''].filter(Boolean).join(' · ')});
    fill();touch();toast(`${r.n} → slot ${i+1}`);el.remove()}
+  else if(type==='moda'){const pi=+$('#mpart',el).value,qn=Math.max(1,parseInt($('#qty',el).value)||1),tot=r.pr[pi]*qn,txt=r.s+' '+r.u;
+   if(!confirmBuy(`${MODA_P[pi]}: ${txt}${qn>1?' ×'+qn:''}`,tot))return;
+   if(!spend(tot,`Moda: ${MODA_P[pi]} · ${txt}${qn>1?' ×'+qn:''}`,{k:'moda',i:pi,t:txt,q:qn}))return;
+   modaAdd(pi,txt,qn);fill();touch();toast(`${MODA_P[pi]}: ${txt}${qn>1?' ×'+qn:''} aggiunto alla Moda`);if(typeof updMoney==='function')updMoney();return}
   else if(type==='armor'){let l=r.scudo?'s':$('#floc',el).value;
    if(cur.data[`ar.${l}.pa`]&&!confirm(`Sostituire l’armatura attuale (${cur.data[`ar.${l}.n`]||'PA '+cur.data[`ar.${l}.pa`]})?`))return;
    if(!confirmBuy(r.n,r.p))return;if(!spend(r.p,'Armatura: '+r.n))return;
@@ -1060,10 +1140,14 @@ function openMoney(){
   let msg=`Annullare "${x.d}"?`;
   if(x.a)msg+=`\n${x.a<0?'Riavrai':'Restituirai'} ${eur(Math.abs(x.a))}.`;
   if(u&&u.k==='cw'){if(u.loss)msg+=`\nRecupererai ${u.loss} Umanità e l’Umanità massima +2.`;msg+=ex.length?`\nIl cyberware verrà rimosso dalla scheda.`:`\n(Il cyberware non è più installato.)`}
+  else if(u&&u.k==='moda')msg+=`\nIl capo verrà tolto dalla sezione Moda.`;
+  else if(u&&u.k==='acc')msg+=`\nL’accessorio verrà rimosso dall’arma.`;
   else if(x.a)msg+=`\nL’oggetto eventualmente acquistato NON viene rimosso: eliminalo tu dalla scheda.`;
   if(!confirm(msg))return;
   if(u&&u.k==='cw'){ex.forEach(k=>{if(IT()[k])removeItem(k)});
    if(u.loss){cur.data.um=String(parseNum(cur.data.um)+u.loss);cur.data.__umRed=Math.max(0,(cur.data.__umRed||0)-2);if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(parseNum(cur.data.umM)+2);fill();calc();const mx=parseNum(cur.data.umM);if(!isNaN(mx)&&parseNum(cur.data.um)>mx)cur.data.um=String(mx)}}
+  if(u&&u.k==='moda'){modaSub(u.i,u.t,u.q);fill()}
+  if(u&&u.k==='acc'&&IT()[u.key]&&IT()[u.key].n===u.wn&&accRemove(u.key,u.n)){fill()}
   if(x.a)setMoney(money()-x.a);
   const j=L.indexOf(x);if(j>=0)L.splice(j,1);
   fill();touch();toast('Movimento annullato');draw()}}
@@ -1073,7 +1157,7 @@ document.addEventListener('click',e=>{
  const itn=e.target.closest('[data-it]');if(itn&&!e.target.closest('[data-act]')){e.preventDefault();openItem(itn.dataset.it);return}
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
  if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='dip')openDeps();
- else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z}:{});
+ else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z,fg:!!t.dataset.fg}:{});
  else if(a==='dice')openDice(+t.dataset.s);else if(a==='cwfocus')cwFocus(t.dataset.z);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
  else if(a==='chip'){const i=+t.dataset.i;t.dataset.c==='fc'?openWoundCard(i):openDepCard(i)}
  else if(a==='fxend')endFx(+t.dataset.i)});
@@ -1170,14 +1254,16 @@ function cwCascade(n){
  DEPN[n].forEach(z=>{Object.entries(IT()).forEach(([k,x])=>{if(x.z===z&&IT()[k])clearRows0(k)});cur.data[`cw.${z}.chk`]=false;delete cur.data[`cw.${z}.bd`]})}
 function clearRows0(k){return clearRows_v10(k)}
 function clearRows(k){const it=IT()[k],n=it&&it.t==='cyberware'?it.n:null,base=/\.base$/.test(k)?it&&it.z:null;
- clearRows_v10(k);if(base)delete cur.data[`cw.${base}.bd`];if(n)cwCascade(n)}
+ const hz=it&&it.t==='cyberware'&&FGH.test(it.n)?it.z:null;
+ clearRows_v10(k);if(hz)fgList(hz).forEach(([kk])=>{if(IT()[kk])clearRows_v10(kk)});if(base)delete cur.data[`cw.${base}.bd`];if(n)cwCascade(n)}
 /* === 2. INTERFACCIA: card, diagramma a layer, hotspot === */
 const cwKindOf=n=>/Digitolame|Wolvers|Rasoio|Scorticatori|Nocche|Artigliato|Mischia|Zanne|Tagliafili|Serpente/.test(n)?'b':/Popup|Lanciagranate|Shotgun|Lanciarete|Dardi|Colpo Singolo|Gas Jet|Distanza/.test(n)?'g':/Scudo|Rinforzo|Schermatura|Armatura/.test(n)?'s':'m';
 const CWCOL={b:'#f2c230',g:'#ff8a3d',s:'#6cb4ff',m:'#f1f3f5'};
 function cwBodyHtml(m){
  let h='';
  if(m.hasBase&&m.base)h+=`<div class="rw"><span class="nm" data-it="cw.${m.z}.base">${esc(m.base.n)}</span><input class="cn" data-k="cw.${m.z}.bd" placeholder="data / nota" autocomplete="off"></div>`;
- m.rows.forEach(r=>{h+=`<div class="rw"><span class="nm" data-it="${r.k}">${esc(r.n)}${r.span>1?` <i>· ${r.span} slot</i>`:''}${r.hid?' <i>· senza slot</i>':''}</span>${r.hid?'':`<input class="cn" data-k="${r.k}.d" placeholder="data / nota" autocomplete="off"><span class="hk"><input data-k="${r.k}.n" tabindex="-1"></span>`}</div>`});
+ m.rows.filter(r=>!r.it.fg).forEach(r=>{h+=`<div class="rw"><span class="nm" data-it="${r.k}">${esc(r.n)}${r.span>1?` <i>· ${r.span} slot</i>`:''}${r.hid?' <i>· senza slot</i>':''}</span>${r.hid?'':`<input class="cn" data-k="${r.k}.d" placeholder="data / nota" autocomplete="off"><span class="hk"><input data-k="${r.k}.n" tabindex="-1"></span>`}</div>`});
+ {const hd=fgHand(m.z);if(hd){const L=fgList(m.z),cp=fgCap(hd);h+=`<div class="fgh">Dita · ${L.length}/${cp} <i>(tocca uno slot per montare un Cyberdito)</i></div><div class="fgl">`+L.map(([k,x])=>`<b class="fg on" data-it="${k}" title="${esc(x.n)}">${esc(x.n.replace(/^Cyberdit[oa] /,''))}</b>`).join('')+Array.from({length:Math.max(0,cp-L.length)},()=>`<b class="fg" data-act="shop" data-t="cyberware" data-z="${m.z}" data-fg="1">+</b>`).join('')+'</div>'}}
  if(m.free>0)h+=`<div class="rw add" data-act="shop" data-t="cyberware" data-z="${m.z}">[+] ${m.hasBase&&!m.baseOn?'Aggiungi opzione (arto di carne)':m.rows.length||m.hasBase?'Slot libero':'Aggiungi'}${m.free>1?' ×'+m.free:''}</div>`;
  h+=`<div class="mt">${Array.from({length:Math.min(m.cap,8)},(_,i)=>`<b class="${i<m.used?'f':''}"></b>`).join('')}<span>slot ${m.used}/${m.cap}</span></div>`;
  return h}
@@ -1332,7 +1418,7 @@ function zonesFor(c){const z=zonesFor_v10(c).slice(),add=a=>a.forEach(x=>{if(cwA
  if(isPaired(c))return z;
  if(c.g==='Cyberottiche')add(MULTI);else if(c.g==='Cyberudito'&&!BASE.includes(c.n))add(['mos']);else if(z.includes('brd'))add(['bid','bis']);
  return z}
-const CUM=n=>/^(Laccio OsseoMuscolare|Tatuaggio Luminoso|Contatore di Uccisioni|Unghie Turn-On|Chip )/.test(n);
+const CUM=n=>/^(Cyberdit|Laccio OsseoMuscolare|Tatuaggio Luminoso|Contatore di Uccisioni|Unghie Turn-On|Chip )/.test(n);
 const isUni=c=>/(installabil[ei]|può essere installat[oa]) come unico/i.test(c.d||'');
 function cwCheck(c,zone){let m=cwCheck_old(c,zone);const k=cwKind(c),zc=z=>!!cur.data[`cw.${z}.chk`],ins=instCw(),uni=isUni(c),empty=!ins.some(x=>x.z===zone);
  if(!BASE.includes(c.n)&&(k==='arm'||k==='leg')&&!/^(Mano|Piede) Standard$/.test(c.n)&&!zc(zone)&&!(uni&&empty)){const need=k==='arm'?'Cyberbraccio':'Cybergamba';if(!m.some(x=>x.startsWith(need)))m.push(`${need} (${zn(zone)})`)}
@@ -1344,6 +1430,7 @@ function cwCheck(c,zone){let m=cwCheck_old(c,zone);const k=cwKind(c),zc=z=>!!cur
  return m}
 function cwConflict(c,zone){const ins=instCw(),m=[],n=c.n,zc=z=>!!cur.data[`cw.${z}.chk`],inz=ins.filter(x=>x.z===zone&&!BASE.includes(x.n)),k=cwKind(c);
  if(!BASE.includes(n)&&!CUM(n)&&ins.some(x=>x.n===n&&x.z===zone))m.push(`${n} è già installato in ${zn(zone)} (più copie non servono)`);
+ if(/^Cyberdit/.test(n)){const h=fgHand(zone);if(h&&fgList(zone).length>=fgCap(h))m.push('tutte le dita della cybermano sono già occupate')}
  if(/^(Kerenzikov|Sandevistan)$/.test(n)&&ins.some(x=>/^(Kerenzikov|Sandevistan)$/.test(x.n)))m.push('si può avere un solo Speedware (Kerenzikov o Sandevistan)');
  if(/^Telaio Lineare/.test(n)&&ins.some(x=>/^Telaio Lineare/.test(x.n)))m.push('hai già un Telaio Lineare');
  if(/^Mano /.test(n)&&inz.some(x=>/^Mano /.test(x.n)))m.push('questo braccio ha già una mano');

@@ -89,3 +89,14 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 === v15 ===
 - Denaro e movimenti: ogni movimento ha il pulsante "Annulla". Per un cyberware restituisce i soldi, l'Umanità persa e l'Umanità massima (+2) e lo rimuove dalla scheda.
 - La perdita di Umanità fa ora parte della voce di acquisto del cyberware (nessuna riga separata).
+
+=== v16 ===
+- Armi: nella scheda di ogni arma a distanza non Insolita ci sono i 3 slot accessori divisi per zona (Canna, Caricatore, Mirino, Elettronica) con costo, slot e bonus; acquisto e rimozione. Il caricatore cambia la capienza, gli accessori compaiono nella riga arma. L'acquisto si può annullare da Denaro e movimenti.
+- Armatura Subdermale: montandola compare in Testa e Corpo con PA 11; se rimossa torna l'armatura precedente.
+
+=== v17 ===
+- Nuovo catalogo "Moda" (manuale base): 10 stili x 3 varianti, con prezzi per Sotto, Sopra, Giacca, Scarpe, Gioielli, Occhiali a Specchio, Occhiali, Lenti a Contatto, Cappello.
+- La sezione Moda della scheda e' divisa in 10 caselle (una per parte + Altro/Note) e si compila comprando i capi; l'acquisto si puo' annullare da Denaro e movimenti. Il vecchio testo libero finisce in "Altro / Note".
+
+=== v18 ===
+- Cybermano Modulare (5 dita) e Cybermano Dynalar Modulare (8 dita): nella scheda cyberware compaiono gli slot dita accanto alla cybermano. Toccando uno slot libero si sceglie quale Cyberdito montare (stesso cyberdito ripetibile). I Cyberdita non occupano slot del braccio. Rimuovendo la cybermano si rimuovono anche i cyberdita.
