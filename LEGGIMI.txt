@@ -85,3 +85,7 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 - Ogni cyberware che fa perdere Umanità riduce di 2 anche l'Umanità massima (permanente, non retroattivo).
 - Pagina 3: gli oggetti montati in un arto/gamba di carne (es. Mano Attrezzo, Wolvers) compaiono nella scheda; la spunta resta solo per il cyberbraccio/gamba di base.
 - Nella finestra della perdita di Umanità c'è il pulsante "Tira" con animazione; il valore resta modificabile.
+
+=== v15 ===
+- Denaro e movimenti: ogni movimento ha il pulsante "Annulla". Per un cyberware restituisce i soldi, l'Umanità persa e l'Umanità massima (+2) e lo rimuove dalla scheda.
+- La perdita di Umanità fa ora parte della voce di acquisto del cyberware (nessuna riga separata).

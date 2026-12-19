@@ -579,7 +579,7 @@ const eur=n=>n.toLocaleString('it-IT')+' E$';
 const money=()=>parseNum(cur.data.denaro);
 const p2=n=>String(n).padStart(2,'0');
 const gd=()=>{const g=cur.data.__date||{};return(g.d&&g.m&&g.y)?`${p2(g.d)}/${p2(g.m)}/${g.y}`:new Date().toLocaleDateString('it-IT')};
-function logAdd(d,a){const L=cur.data.__log=cur.data.__log||[];L.unshift({t:Date.now(),g:gd(),d,a});if(L.length>200)L.length=200}
+function logAdd(d,a,u){const L=cur.data.__log=cur.data.__log||[];L.unshift({t:Date.now(),g:gd(),d,a,u});if(L.length>200)L.length=200}
 function updMoney(){const e=$('#mkm');if(e)e.textContent=eur(money());const s=$('#smon');if(s)s.textContent=eur(money())}
 function setMoney(v){cur.data.denaro=String(v);const e=$('[data-k="denaro"]');if(e)e.value=cur.data.denaro;updMoney();touch()}
 function canPay(p){const m=money();if(p>m){alert(`Eddy insufficienti: servono ${eur(p)}, ne hai ${eur(m)}.\nControlla il campo Denaro (scheda pag. 2).`);return false}return true}
@@ -967,13 +967,14 @@ async function buyCw1(c,zone){
  if(c.n==='Chip Abilità'){const r=await chooseSkill();if(!r)return;sk=r.s;skl=r.l;price=r.mult===2?1000:500}
  if(!confirmBuy(c.n+(skl?': '+skl:''),price))return;
  let loss=0;if(c.u>0){loss=await askDice(`Perdita d’Umanità per <b>${esc(c.n)}</b>.`,c.ud||'1d6');if(loss===null)return}
- if(!spend(price,'Cyberware: '+c.n+(skl?' ('+skl+')':'')))return;
+ if(price>0){if(!spend(price,'Cyberware: '+c.n+(skl?' ('+skl+')':'')))return}else logAdd('Cyberware: '+c.n+(skl?' ('+skl+')':''),0);
+ const LE=cur.data.__log[0];
  const when=gd(),keys=targets.map(z=>placeCw(c,z,when,sk,skl));
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
- keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});if(loss>0){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (${c.n})`,0);
+ keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});LE.u={k:'cw',keys:keys.slice(),loss};if(loss>0){LE.h=loss;cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));
   cur.data.__umRed=(cur.data.__umRed||0)+2;if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(Math.max(0,parseNum(cur.data.umM)-2));
-  logAdd(`Umanità massima −2 (${c.n})`,0);fill();calc();const mxu=parseNum(cur.data.umM);if(!isNaN(mxu)&&parseNum(cur.data.um)>mxu)cur.data.um=String(mxu)}
+  fill();calc();const mxu=parseNum(cur.data.umM);if(!isNaN(mxu)&&parseNum(cur.data.um)>mxu)cur.data.um=String(mxu)}
  fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}, massima −2`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}`);return true}
 /* ----- negozio ----- */
 const SHOP={
@@ -1048,12 +1049,24 @@ function openMoney(){
  const draw=()=>{const L=cur.data.__log||[];el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Denaro</h2><div class="mh">Disponibile: <b>${eur(money())}</b> · Data di gioco: <b>${gd()}</b></div>
   <div class="r2"><input class="t" id="ma" type="number" inputmode="numeric" placeholder="Importo E$"><input class="t" id="md2" placeholder="Motivo (facoltativo)"></div>
   <div class="r2"><button data-m="inc">Incassa +</button><button class="d" data-m="out">Spendi −</button></div>
-  <h3>Ultimi movimenti</h3>${L.length?L.slice(0,40).map(x=>`<div class="lg"><span>${x.g||new Date(x.t).toLocaleDateString('it-IT')}</span><span>${esc(x.d)}</span><b class="${x.a<0?'neg':'pos'}">${x.a?(x.a>0?'+':'')+x.a.toLocaleString('it-IT'):''}</b></div>`).join(''):'<p class="muted">Nessun movimento registrato.</p>'}`};
+  <h3>Ultimi movimenti</h3>${L.length?L.slice(0,40).map((x,i)=>`<div class="lg"><span>${x.g||new Date(x.t).toLocaleDateString('it-IT')}</span><span>${esc(x.d)}${x.h?`<br><small class="muted">Umanità −${x.h} · massima −2</small>`:''}</span><b class="${x.a<0?'neg':'pos'}">${x.a?(x.a>0?'+':'')+x.a.toLocaleString('it-IT'):''}</b>${x.a||x.u?`<button class="g" data-m="undo" data-i="${i}" style="padding:2px 8px;margin-left:6px" title="Annulla questo movimento">↶ Annulla</button>`:''}</div>`).join(''):'<p class="muted">Nessun movimento registrato.</p>'}`};
  draw();
  const go=s=>{const a=Math.abs(parseInt($('#ma',el).value));if(!a){alert('Scrivi un importo.');return}const w=$('#md2',el).value.trim()||(s>0?'Incasso':'Spesa');
   if(!confirm(`${s>0?'Incassare':'Spendere'} ${eur(a)} (${w})?`))return;
   if(s>0){setMoney(money()+a);logAdd(w,a)}else if(!spend(a,w))return;draw()};
- el._H.inc=()=>go(1);el._H.out=()=>go(-1)}
+ el._H.inc=()=>go(1);el._H.out=()=>go(-1);
+ el._H.undo=b=>{const L=cur.data.__log||[],x=L[+b.dataset.i];if(!x)return;const u=x.u;
+  const ex=u&&u.k==='cw'?u.keys.filter(k=>IT()[k]&&IT()[k].t==='cyberware'):[];
+  let msg=`Annullare "${x.d}"?`;
+  if(x.a)msg+=`\n${x.a<0?'Riavrai':'Restituirai'} ${eur(Math.abs(x.a))}.`;
+  if(u&&u.k==='cw'){if(u.loss)msg+=`\nRecupererai ${u.loss} Umanità e l’Umanità massima +2.`;msg+=ex.length?`\nIl cyberware verrà rimosso dalla scheda.`:`\n(Il cyberware non è più installato.)`}
+  else if(x.a)msg+=`\nL’oggetto eventualmente acquistato NON viene rimosso: eliminalo tu dalla scheda.`;
+  if(!confirm(msg))return;
+  if(u&&u.k==='cw'){ex.forEach(k=>{if(IT()[k])removeItem(k)});
+   if(u.loss){cur.data.um=String(parseNum(cur.data.um)+u.loss);cur.data.__umRed=Math.max(0,(cur.data.__umRed||0)-2);if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(parseNum(cur.data.umM)+2);fill();calc();const mx=parseNum(cur.data.umM);if(!isNaN(mx)&&parseNum(cur.data.um)>mx)cur.data.um=String(mx)}}
+  if(x.a)setMoney(money()-x.a);
+  const j=L.indexOf(x);if(j>=0)L.splice(j,1);
+  fill();touch();toast('Movimento annullato');draw()}}
 /* ----- click sulla scheda ----- */
 document.addEventListener('click',e=>{
  if(!cur||cur.draft)return;
