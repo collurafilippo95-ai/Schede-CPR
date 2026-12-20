@@ -107,3 +107,8 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 === v20 ===
 - Il Borgware (es. Multi-Ottica) non cambia piu' il torace: tolta la vecchia immagine del busto.
 - Nuove immagini per Cyberbraccio (Dx/Sx) e Braccia aggiuntive Borgware: compaiono appena nel braccio c'e' qualunque cyberware installato (anche senza cyberbraccio di base). Le lame sono incluse nell'immagine; tolti i segnaposto colorati sulle braccia.
+
+=== v21 ===
+- Il contorno del corpo resta visibile con cyberbraccio e cybergamba montati.
+- Integrazione 2077: Collegamento Neurale, Alveolo e Connettore d'Interfaccia sono gia' montati (senza perdita di umanita'); restano 3 slot liberi.
+- Nuova immagine Cybergamba (mostrata quando c'e' qualcosa montato nella gamba).
