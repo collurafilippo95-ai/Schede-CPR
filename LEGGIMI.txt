@@ -100,3 +100,6 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 
 === v18 ===
 - Cybermano Modulare (5 dita) e Cybermano Dynalar Modulare (8 dita): nella scheda cyberware compaiono gli slot dita accanto alla cybermano. Toccando uno slot libero si sceglie quale Cyberdito montare (stesso cyberdito ripetibile). I Cyberdita non occupano slot del braccio. Rimuovendo la cybermano si rimuovono anche i cyberdita.
+
+=== v19 ===
+- Immagini della testa sostituite con le nuove: Cyberocchio (Dx/Sx), Multi-Ottica (5 zone: occhi alti Dx/Sx, cluster Dx/Sx, steli+placche), Cyberudito (moduli auricolari con microfono) e antenne del Modulo Sensori. Ogni pezzo compare solo quando il relativo cyberware e' montato.
