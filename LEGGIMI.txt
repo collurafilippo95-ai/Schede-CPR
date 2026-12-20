@@ -122,3 +122,6 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 
 === v23 ===
 - Cyberbraccio: resta solo il contorno del corpo attorno al braccio (tolto il riempimento scuro).
+
+=== v24 ===
+- Cyberbraccio e Cybergamba riallineati allo scheletro e ritagliati con il loro contorno originale (nessuna sagoma di carne sotto).
