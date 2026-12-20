@@ -103,3 +103,7 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 
 === v19 ===
 - Immagini della testa sostituite con le nuove: Cyberocchio (Dx/Sx), Multi-Ottica (5 zone: occhi alti Dx/Sx, cluster Dx/Sx, steli+placche), Cyberudito (moduli auricolari con microfono) e antenne del Modulo Sensori. Ogni pezzo compare solo quando il relativo cyberware e' montato.
+
+=== v20 ===
+- Il Borgware (es. Multi-Ottica) non cambia piu' il torace: tolta la vecchia immagine del busto.
+- Nuove immagini per Cyberbraccio (Dx/Sx) e Braccia aggiuntive Borgware: compaiono appena nel braccio c'e' qualunque cyberware installato (anche senza cyberbraccio di base). Le lame sono incluse nell'immagine; tolti i segnaposto colorati sulle braccia.
