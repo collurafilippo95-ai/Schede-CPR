@@ -119,3 +119,6 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 - Tocca il riquadro rosso sotto "Ferito Gravemente" per tabella soglie e Tiro della Morte con dado.
 - Pulsante "Cyberpsicosi · soglie" sotto le Dipendenze.
 - Nuove immagini: Collegamento Neurale, Impianti Interni, Impianti Esterni (corazza).
+
+=== v23 ===
+- Cyberbraccio: resta solo il contorno del corpo attorno al braccio (tolto il riempimento scuro).
