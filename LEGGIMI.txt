@@ -125,3 +125,7 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 
 === v24 ===
 - Cyberbraccio e Cybergamba riallineati allo scheletro e ritagliati con il loro contorno originale (nessuna sagoma di carne sotto).
+
+v25 - Cybergambe: piede con tutte le dita; bacino completo (ali iliache) visibile sotto la placchetta e le luci dell'anca; rimossa la macchia scura dietro la placchetta.
+
+v26 - Munizioni: quantità a scelta all acquisto (prezzo proporzionale); annullando il movimento si tolgono le munizioni comprate; arco e balestra mostrano in scheda il totale delle frecce in scorta (modificabile).
