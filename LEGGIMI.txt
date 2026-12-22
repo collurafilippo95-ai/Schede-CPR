@@ -129,3 +129,12 @@ Aggiornamento: carica i 5 file nel repository (Add file > Upload files) e fai Co
 v25 - Cybergambe: piede con tutte le dita; bacino completo (ali iliache) visibile sotto la placchetta e le luci dell'anca; rimossa la macchia scura dietro la placchetta.
 
 v26 - Munizioni: quantità a scelta all acquisto (prezzo proporzionale); annullando il movimento si tolgono le munizioni comprate; arco e balestra mostrano in scheda il totale delle frecce in scorta (modificabile).
+
+=== v27 ===
+- Pagina 1, sotto "Armi e Armature": nuovo pulsante "Arti Marziali" con accanto i nomi degli stili appresi (e il livello).
+  Il pulsante apre la scheda con regole, danno in base al FIS attuale, elenco stili (livello modificabile, totale DES + Stile),
+  Recupero + 2 mosse per stile con requisiti, VD ed effetto. Le mosse con requisiti di caratteristica (FIS, VEL, VOL, FOR, CAR)
+  sono segnate soddisfatte/non soddisfatte in base ai valori della scheda.
+  Catalogo: 4 stili del manuale base + 23 di Interface RED Vol. 4. Nessun tiro di dado.
+- Pulsante "Cyberpsicosi": mostra subito la soglia attuale e cambia colore (verde EMP 3+, giallo-verde EMP 2, arancio EMP 1, rosso EMP 0, rosso scuro con Umanita negativa).
+- Nota: i nomi italiani di stili e mosse di Vol. 4 sono traduzioni mie, potrebbero non coincidere con l'edizione ufficiale.

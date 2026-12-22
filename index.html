@@ -294,9 +294,9 @@ input.itb,textarea.itb{background:rgba(20,48,122,.08)!important}
 .wst.s2{background:#1d1d1b;color:#ffb35c}.wst.s3{background:#5a0000;color:#fff;animation:wp 1.2s infinite}
 @keyframes wp{50%{opacity:.55}}
 .cpb{position:absolute;background:#1d1d1b;color:#fff;border:0;border-radius:2px;font:700 8.4px/1 "Century Gothic","Trebuchet MS",Arial,sans-serif;font-variant:small-caps;cursor:pointer;padding:0}
-.cpb:hover{background:#c8372d}
+.cpb:hover{filter:brightness(1.3)}.mast{position:absolute;font:700 9px/12px "Century Gothic","Trebuchet MS",Arial,sans-serif;color:#1d1d1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mast.none{font-weight:400;color:#777}.md .ok{color:#6fcf7f;font-size:11px}.md .no{color:#ff7b7b;font-size:11px}
 .wt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.wt td,.wt th{border:1px solid #444;padding:5px 6px;vertical-align:top;text-align:left}.wt tr.cur td{background:#4a1d1d;outline:2px solid #ff4d4d}.wt th{background:#222}
-@media print{.cpb{display:none!important}}
+@media print{.cpb{display:none!important}.mast.none{display:none}}
 </style>
 </head>
 <body>
@@ -390,7 +390,7 @@ const P1=PG(1,`
  ${FR(45,609,105,25,'Tiro della Morte','tm','padding-top:10px')}
  ${CL(157,518,105,61,`<span class="lb r">Ferite Critiche</span><div class="chp" data-chips="fc"></div><button class="mi s" data-act="fc" title="Aggiungi o gestisci ferite">+</button>`)}
  ${CL(157,581.5,105,52.5,`<span class="lb r">Dipendenze</span><div class="chp" data-chips="dip"></div><button class="mi s" data-act="dip" title="Aggiungi o gestisci dipendenze">+</button>`)}
- <button class="cpb" data-act="cpsy" title="Soglie della cyberpsicosi (dal manuale)" style="${P(157,636,105,12)}">Cyberpsicosi · soglie</button>
+ <button class="cpb" id="cpsyb" data-act="cpsy" title="Soglie della cyberpsicosi (dal manuale)" style="${P(157,636,105,12)}">Cyberpsicosi · soglie</button><button class="cpb" data-act="mart" title="Stili di Arti Marziali e Mosse Speciali" style="${P(272.5,636,105,12)}">Arti Marziali</button><span class="mast" id="mast" style="${P(383,636,470,12)}"></span>
  <div class="h1" style="left:278px;top:519px">ARMI <small>e</small> ARMATURE</div>
  <div class="rp" style="left:272.5px;top:515px;width:590px;height:121.5px;clip-path:polygon(0 26px,184px 26px,199.5px 0,100% 0,100% 100%,0 100%)"></div>
  <div class="bk pl sc hot" data-act="shop" data-t="armor" style="${P(278.5,554,121.5,14.5)}">Armatura</div>${BK(403,554,33,14.5,'PA','m')}${BK(439,554,43.5,14.5,'Penalità','m sc')}
@@ -655,7 +655,7 @@ function openWoundCard(i){const x=cur.data.__fc[i],w=x&&wd(x);if(!w)return;
  el._H.del=()=>{if(!confirm(`Rimuovere la ferita "${w.n}"?`))return;cur.data.__fc.splice(i,1);syncList();el.remove()}}
 const WST=[['Illeso','Nessun effetto.'],['Ferito Lievemente','Meno dei PF massimi · nessun malus · VD 10 per Stabilizzare.'],['Ferito Gravemente','Meno di metà dei PF massimi · −2 a tutte le Azioni · VD 13 per Stabilizzare.'],['Moribondo','Meno di 1 PF · −4 a tutte le Azioni · −6 alla VEL (minimo 1) · Tiro della Morte a ogni tuo Turno · VD 15 per Stabilizzare.']];
 const tmPen=()=>{const fc=(cur.data.__fc||[]).map(wd).filter(Boolean).reduce((a,x)=>a+(x.m||0),0);const dip=(cur.data.__dip||[]).filter(n=>{const g=GD.drugs.find(x=>x.n===n);return g&&/Tiro della Morte aumenta di 1/.test(g.sec||'')}).length;return{fc,dip,tot:fc+dip}};
-function updWst(){const b=$('#wst');if(!b)return;const st=MODS.wst||0,a=-(MODS.act||0);b.className='redtxt wst'+(st?' s'+st:'');
+function updWst(){try{updCpb();updMa()}catch(e){}const b=$('#wst');if(!b)return;const st=MODS.wst||0,a=-(MODS.act||0);b.className='redtxt wst'+(st?' s'+st:'');
  b.innerHTML=st===3?`MORIBONDO · −${a} Azioni<br>Tiro della Morte!`:st===2?`FERITO GRAVEMENTE<br>−${a} alle Azioni`:st===1?`Ferito Lievemente<br>${a?'−'+a+' Azioni (ferite crit.)':'nessun malus'}`:(a?`Ferite critiche<br>−${a} alle Azioni`:'−2 alle Azioni Quando<br>Ferito Gravemente')}
 const bers=()=>(cur.data.__fx||[]).some(f=>f.n==='Berserker');
 function openWoundState(){const el=modal('','main'),pen=()=>tmPen();
@@ -682,6 +682,123 @@ function openWoundState(){const el=modal('','main'),pen=()=>tmPen();
   const ok=r<tgt&&r!==10;cur.data.__ds=ds+1;touch();draw();const o=$('#dsres',el);if(o)o.innerHTML=ok?`<b style="color:#7bd88f">Risultato ${r}: SOPRAVVIVI.</b> La penalità sale a +${p.tot+ds+1}.`:`<b style="color:#ff6b6b">Risultato ${r}: FALLITO${r===10?' (10 automatico)':''}. Il Personaggio è MORTO.</b>`}
  draw()}
 const CPSY=[['EMP 3 o superiore','Nessuna cyberpsicosi né disturbo dissociativo.'],['EMP 2','Disturbo dissociativo borderline. Devi sforzarti di interpretare il Personaggio di conseguenza.'],['EMP 1','Disturbo dissociativo e cyberpsicosi borderline. Il Personaggio manifesta almeno 3 tratti della Hare Psychopathy Checklist, da interpretare.'],['EMP 0','Cyberpsicosi. Il Personaggio manifesta almeno 5 tratti della Hare Psychopathy Checklist, da interpretare.'],['EMP 0 e Umanità negativa','Cyberpsicosi estrema. Il Personaggio viene consegnato al GM, che ne esaspera i tratti peggiori. Lo riprendi solo se l’Umanità torna positiva.']];
+const MA_STYLES=[
+['Aikido','Stile interno: rapidi movimenti di corpo e mani per bloccare e disarmare, usando la forza dell’avversario.','Manuale base',[
+['Combinazione Disarmante','Colpire un avversario con un Attacco di Rissa e un Attacco di Arti Marziali nello stesso Turno.','1 volta per Turno · VD 15: il bersaglio lascia cadere un oggetto che ha in mano.'],
+['Presa Ferrea','Afferrare un avversario che non sia già vittima di una Presa Ferrea.','1 volta per Turno, usa un’Azione · VD 15: il bersaglio subisce −2 addizionale alle Prove per sfuggire alla Lotta e non può fare Attacchi a Distanza finché non si libera.']]],
+['Karate','Stile esterno: colpi ideati per rompere ossa e armature.','Manuale base',[
+['Combinazione Spezza Armature','Colpire un avversario con un’Arma da Mischia e un Attacco di Arti Marziali nello stesso Turno.','1 volta per Turno · VD 15: l’armatura del bersaglio è ablata di 2 PA.'],
+['Colpo Spezzaossa','VOL 8 o più.','Al posto dei 2 Attacchi, usa l’Azione: Risoluzione contro un bersaglio in mischia. Se colpisce: danno normale + Ferita Critica Costole Rotte (non si cumula). Prima del tiro puoi prendere −8 per mirare alla Testa: se colpisce, Teschio Incrinato.',{vol:8}]]],
+['Judo','Stile interno: prese, proiezioni ed evasioni.','Manuale base',[
+['Controproiezione','Schivare tutti gli Attacchi in Mischia subiti dalla fine del tuo ultimo Turno.','1 volta per Turno · VD 15: puoi usare l’Azione Lanciare contro un avversario in mischia di cui hai schivato gli attacchi. Il Lancio non può essere evitato e non richiede di afferrare.'],
+['Sfuggire alla Presa','In un Turno, colpire con due Attacchi in Mischia un avversario che ti trattiene in Lotta.','1 volta per Turno · VD 15: ti liberi dalla presa; l’avversario subisce la Ferita Critica Braccio Rotto (a tua scelta quale braccio) se non l’aveva già.']]],
+['Taekwondo','Stile esterno: calci alti e colpi precisi ai punti di pressione.','Manuale base',[
+['Punto di Pressione','VOL 8 o più.','Al posto dei 2 Attacchi, usa l’Azione: Risoluzione contro un bersaglio in mischia. Se colpisce: danno normale + Lesione Spinale (non si cumula). Prima del tiro puoi prendere −8 per mirare alla Testa: se colpisce, Trauma Cranico.',{vol:8}],
+['Calcio Volante','VEL 8 o più. Aver percorso almeno 4 m nel Turno.','Al posto dei 2 Attacchi: Azione + tutto il Movimento rimasto per lanciarti in linea retta su un bersaglio entro 4 m. Se colpisce: danno al Corpo come un normale Attacco di Arti Marziali, il bersaglio cade Prono e viene sbalzato da veicoli non chiusi.',{vel:8}]]],
+['Arasaka-te','Arte sviluppata dalla Arasaka prima della 4ª Guerra Corporativa; mosse facili, insegnabili a chiunque.','Interface Vol. 4',[
+['Contrattacco','È il tuo Turno. Hai subito danno da un Attacco di Rissa, Arti Marziali o Arma da Mischia dal tuo ultimo Turno.','1 volta per Turno · VD 15: per il resto del Turno la penalità del Colpo Mirato con Arti Marziali o Arma da Mischia contro chi ti ha danneggiato passa da −8 a −5.'],
+['Sfuggire alla Presa','È il tuo Turno. Sei il difensore in una Lotta.','1 volta per Turno · VD 15: non sei più afferrato.']]],
+['Arnis','Arte filippina focalizzata sulle armi.','Interface Vol. 4',[
+['Combinazione Coordinata','Colpisci lo stesso bersaglio con due Attacchi di Arti Marziali (Arnis) o due Attacchi con Armi da Mischia Leggere/Medie (o Arma da Mischia cyberware / installata in cyberware / in un Guanto da Battaglia) in questo Turno.','1 volta per Turno · VD 15: il bersaglio colpito due volte subisce la Ferita Critica Strappo Muscolare senza il Danno Bonus.'],
+['Tecnica Disarmante','È il tuo Turno. Hai schivato almeno un Attacco con Arma da Mischia dal tuo ultimo Turno e tutti quelli rivolti a te. Impugni un’Arma da Mischia.','1 volta per Turno · VD 15: un’Arma da Mischia in mano a un bersaglio in mischia che ti ha attaccato dal tuo ultimo Turno finisce nelle tue mani o a terra.']]],
+['Boxe','Arte diretta, basata su pugni e parate. Versatile: può logorare o chiudere in fretta.','Interface Vol. 4',[
+['Pugno KO','FIS 8 o più.','Al posto dei 2 Attacchi, usi l’Azione: Risoluzione contro un singolo bersaglio in mischia con −5. Se colpisci, l’attacco colpisce la Testa come un Colpo Mirato e il bersaglio subisce Mascella Rotta oltre al danno (non si cumula).',{fis:8}],
+['Combinazione di Pugni','Colpisci lo stesso bersaglio con due Attacchi di Rissa in questo Turno.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro il bersaglio.']]],
+['Capoeira','Arte forse nata tra gli schiavi brasiliani; forme fluide simili a una danza.','Interface Vol. 4',[
+['Recupero Ritmico','Hai mancato un bersaglio con un Attacco di Arti Marziali (Capoeira) in questo Turno.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro un bersaglio in mischia.'],
+['Danza dei Fendenti','Hai inflitto una Ferita Critica con un’Arma da Mischia Leggera/Media, cyberware o in un Guanto da Battaglia in questo Turno, oppure hai usato più di 3 punti Fortuna su un Attacco con tali armi o su Recupero Ritmico.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Arti Marziali (Capoeira) contro un bersaglio in mischia.']]],
+['Choy Li Fut','Arte cinese veloce e versatile; i colpi spazzanti favoriscono contro più avversari.','Interface Vol. 4',[
+['Passo Shaolin','VEL 6 o più. È il tuo Turno. Hai schivato almeno un Attacco dal tuo ultimo Turno e tutti quelli rivolti a te. Non hai già usato Correre in questo Turno.','1 volta per Turno · VD 15: puoi usare Correre senza che costi un’Azione (poi non puoi riusarla in questo Turno).',{vel:6}],
+['Pugno Spazzante','VEL 6 o più. Colpisci lo stesso bersaglio con due Attacchi di Arti Marziali (Choy Li Fut) in questo Turno.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro un bersaglio in mischia che non hai colpito in questo Turno.',{vel:6}]]],
+['Pugno Ubriaco','Arte cinese che imita un ubriaco per colpire e difendersi in modo imprevedibile.','Interface Vol. 4',[
+['Improvvisazione Ambientale','FOR 4 o più (valore della caratteristica, non la riserva).','1 volta per Turno · VD 13: scegli un oggetto o riparo in mischia; se il GM ritiene doloroso usarlo come arma o esserci sbattuto contro, i tuoi Attacchi di Rissa in questo Turno ignorano metà armatura. Il GM può alzare il danno di Rissa fino a 4d6.',{for:4}],
+['Inciampo Fortunato','FOR 4 o più (caratteristica). Sei bersaglio di un Attacco di cui il tuo Personaggio non è consapevole.','Ogni volta che soddisfi il requisito, VD 15, anche se incosciente o incapacitato: se riesci puoi schivare normalmente come se potessi schivare i proiettili. La prima volta in sessione che riesce, puoi recuperare 2 punti Fortuna spesi (subito o all’inizio del tuo prossimo Turno, mai oltre la FOR).',{for:4}]]],
+['Gun Fu','Metà corpo a corpo, metà pistole: la pistola è un’estensione del corpo. Letale al chiuso.','Interface Vol. 4',[
+['Ricarica da Combattimento','Colpisci un bersaglio con un Attacco di Arti Marziali (Gun Fu). Non hai già usato Ricaricare in questo Turno.','1 volta per Turno · VD 15: puoi usare Ricaricare su un’arma che impugni senza spendere un’Azione.'],
+['Tecnica Woo','Abilità Pistole Livello 4+ o Consapevolezza di Combattimento Rango 1. È il tuo Turno. Impugni un’arma a distanza ROF2 a una mano che usa Pistole.','1 volta per Turno · VD 15: la gittata dei tuoi Attacchi Gun Fu sale a 25 m (sono Attacchi in Mischia, ignorano metà armatura e chiunque può schivarli); il danno è almeno quello dell’arma usata; la tua Abilità Gun Fu è limitata al livello di Pistole; ogni Attacco consuma munizioni normalmente e ne aggiunge gli effetti (se non puoi, l’Attacco fallisce).']]],
+['Jujutsu','Arte giapponese che asseconda la forza dell’avversario per ritorcergliela contro.','Interface Vol. 4',[
+['Aiki','Colpisci un bersaglio con un Attacco di Arti Marziali non Gun Fu e stai per infliggergli danno.','1 volta per Turno · VD 15: per il resto del Turno usi il FIS del bersaglio al posto del tuo per il danno di Rissa e Arti Marziali contro di lui.'],
+['Tecnica di Proiezione','VOL 6 o più. Colpisci lo stesso bersaglio con due Attacchi di Arti Marziali (Jujutsu) in questo Turno.','1 volta per Turno · VD 15: usi l’Azione Lanciare contro un bersaglio in mischia che hai attaccato, anche senza afferrarlo; puoi usare il FIS del bersaglio per il danno del lancio.',{vol:6}]]],
+['Kendo','La “Via della Spada” giapponese, discendente dall’arte dei samurai.','Interface Vol. 4',[
+['Fermare il Proiettile','VOL 8 o più. Armi da Mischia Livello 6+. Devi essere consapevole dell’attaccante. Impugni un’arma da mischia mentre sei bersaglio di un’arma a distanza in Colpo Singolo standard, o compreso nel raggio di un’arma esplosiva.','Ogni volta: Risoluzione contro la Prova di Attacco avversaria. Se riesce, l’Attacco non fa danno; se fallisce ti colpisce (e se esplosivo sei al centro dell’esplosione). Puoi estrarre un’Arma da Mischia facilmente accessibile come parte del requisito e riporla subito senza Azione.',{vol:8}],
+['Ki Ken Tai No Ichi','Sei in combattimento.','1 volta per Turno, come Azione · VD 15: la penalità del Colpo Mirato sul tuo primo Attacco con Arma da Mischia del prossimo Turno scende a −2.']]],
+['Krav Maga','Arte israeliana che combina Aikido, Boxe, Judo, Karate e Wrestling, adattata all’autodifesa reale.','Interface Vol. 4',[
+['Combattimento a Contatto','Hai inflitto una Ferita Critica con un Attacco di Arti Marziali (Aikido, Boxe, Judo, Karate, Krav Maga o Wrestling) o una Risoluzione in questo Turno.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro un bersaglio a cui hai inflitto una Ferita Critica in questo Turno.'],
+['Colpo Punitivo','Hai schivato almeno un Attacco in Mischia dal tuo ultimo Turno e tutti quelli rivolti a te.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro un bersaglio che ti ha attaccato in mischia dal tuo ultimo Turno.']]],
+['Kung Fu','L’arte marziale cinese originale, antenata di molti stili; ben usata è quasi invincibile.','Interface Vol. 4',[
+['Cinque Forme','Kung Fu Livello 4 o più.','Al posto dei 2 Attacchi, usi l’Azione: Risoluzione contro un bersaglio in mischia, scegliendo due tra Gru, Drago, Leopardo, Serpente, Tigre. Se colpisci, oltre al danno ottieni l’effetto del primo animale; il prossimo Attacco in Mischia di un Turno futuro in questo combattimento ottiene l’effetto del secondo. Gru: Occhio Danneggiato senza Danno Bonus. Drago: +1 alla prossima Prova di Attacco contro il bersaglio. Leopardo: VEL +2 fino a fine Turno. Serpente: recuperi 1 punto Fortuna speso. Tigre: l’armatura indossata del bersaglio è ablata di 1 PA extra.'],
+['Posizione Superiore','È il tuo Turno. Hai colpito un bersaglio con un Attacco di Arti Marziali in questo Turno.','1 volta per Turno · VD 17: vieni spostato in cima alla coda dell’Iniziativa.']]],
+['Kyudo','Arte giapponese del tiro con l’arco, anche sport e meditazione; mosse corpo a corpo per accompagnare l’arco.','Interface Vol. 4',[
+['Hassetsu','Non sei prono né in una Lotta. Impugni un’arma che usa Tiro con l’Arco (puoi estrarne una facilmente accessibile).','1 volta per Turno, come Azione · VD 15: assumi la Postura Kyudo. Finché la mantieni, il danno del primo Attacco con arma ROF1 di Tiro con l’Arco nel tuo Turno aumenta di 2d6. La perdi se ti muovi più di 6 m/yds, subisci danno da Attacco in Mischia, vieni afferrato o atterrato, sei disarmato dell’ultima arma o finisce il combattimento.'],
+['Zaiteki','Colpisci un bersaglio in questo Turno con un Colpo Mirato con un’arma di Tiro con l’Arco.','1 volta per Turno · VD 15: recuperi fino a 2 punti Fortuna spesi.']]],
+['Addestramento Commando Militech','Sistema Militech per insegnare ai soldati a usare i coltelli da combattimento.','Interface Vol. 4',[
+['Addestramento al Coltello da Combattimento','Attacchi con un’Arma da Mischia Leggera o Media come primo Attacco di questo Turno.','Ogni volta: VD 15. Se riesce, fino a fine Turno il danno della tua Arma da Mischia Leggera/Media sale a 4d6 ma il suo ROF scende a 1.'],
+['Disarmo Commando','Hai due o più mani libere.','Come Azione: Risoluzione con Prova di Rissa contro un bersaglio in mischia che impugna almeno un’arma. Se riesci, metti una delle sue armi nelle tue mani e puoi attaccare lo stesso bersaglio con quell’arma come se non avessi ancora usato l’Azione.']]],
+['Muay Thai','Arte thailandese di colpi; chi la pratica subisce un forte condizionamento corporeo e spesso molto cyberware.','Interface Vol. 4',[
+['Ferocia Condizionata','È il tuo Turno. Hai danneggiato almeno un bersaglio con un Attacco di Arti Marziali dall’inizio del tuo ultimo Turno.','1 volta per Turno · VD 15: fino a fine Turno il danno dei tuoi Attacchi di Rissa aumenta di 1d6 (fino a 4d6 totali) e tutti gli Attacchi di Rissa hanno +1.'],
+['Potenza Condizionata','È il tuo Turno. Hai danneggiato almeno un bersaglio con un Attacco di Rissa dall’inizio del tuo ultimo Turno.','1 volta per Turno · VD 15: il danno del tuo prossimo Attacco di Arti Marziali in questo Turno aumenta di 1d6.']]],
+['Multiarm Melee','Arte nata tra gli abitanti della Yukon Valley (Alaska) contro gli orsi potenziati della Biotechnica.','Interface Vol. 4',[
+['Armati e Pericolosi','È il tuo Turno. Hai più braccia del bersaglio che attacchi con Rissa.','1 volta per Attacco di Rissa con il requisito, prima del tiro · VD 15 (VD 17 se l’hai già usata in questo Turno): scegli uno tra: tira il d10 due volte e prendi il migliore; la penalità del Colpo Mirato con Rissa scende da −8 a −5; se sei Solitario, riassegni i punti Consapevolezza di Combattimento senza Azione.'],
+['Schiacciare Insieme','FIS 6 o più. Sei l’attaccante in due o più Lotte.','1 volta per Turno, come Azione · VD 15: infliggi il tuo FIS direttamente ai PF di tutti i difensori delle tue Lotte.',{fis:6}]]],
+['PanzerFaust','Arte sviluppata da FBC per FBC: tecniche per scatenare la potenza di un corpo metallico contro uno fragile.','Interface Vol. 4',[
+['Pugno Borg','FIS 10 o più.','Al posto dei 2 Attacchi, usi l’Azione: Risoluzione contro un singolo bersaglio in mischia con FIS inferiore al tuo. Se riesce, fai un Attacco di Arti Marziali (PanzerFaust) che infligge 5d6 invece del danno normale (6d6 se hai Umanità inferiore a 0).',{fis:10}],
+['Cromo Interiore','Sei un Full Body Conversion o hai Umanità inferiore a 0. Sei in combattimento. Almeno un pezzo di cyberware è danneggiato, disattivato o reso inoperante (es. da un EMP).','1 volta per Turno · VD 11, +2 per ogni pezzo danneggiato/disattivato/inoperante: se riesce, il cyberware danneggiato torna funzionante fino a fine combattimento. Fino al tuo prossimo Turno il cyberware è immune a danni/disattivazione. Con Umanità < 0 e Risoluzione contro un VD ≥ 15, le immunità durano fino a fine combattimento e valgono anche contro la distruzione.']]],
+['Silat','Fusione naturale di centinaia di arti marziali indigene del Sud-est asiatico, variabile come chi le pratica.','Interface Vol. 4',[
+['Potenza Interiore','VOL 6 o più. Colpisci lo stesso bersaglio con due Attacchi di Arti Marziali (Silat) o due Attacchi con Armi da Mischia Leggere/Medie.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Rissa contro un bersaglio in mischia.',{vol:6}],
+['Leva Violenta','È il tuo Turno. In questo Turno hai iniziato una Lotta con un bersaglio non ancora afferrato in questo combattimento.','1 volta per Turno · VD 15: puoi fare un singolo Attacco con Arma da Mischia contro un bersaglio in mischia.']]],
+['Sov-System','Successore diretto del Command Sambo; la SovOil lo ha plasmato per essere più popolare dell’Arasaka-te.','Interface Vol. 4',[
+['Colpo Sleale','FIS 4 o più.','Al posto dei 2 Attacchi, usi l’Azione: Risoluzione contro un singolo bersaglio in mischia. Se colpisci, il bersaglio subisce una Ferita Critica al Corpo tirata a caso oltre al danno (se esce Corpo Estraneo si ritira e vale quella nuova).',{fis:4}],
+['Colpo di Vendetta','FIS 4 o più. È il tuo Turno. Hai subito una Ferita Critica da un Attacco in Mischia o una Mossa Speciale dal tuo ultimo Turno.','1 volta per Turno · VD 15: puoi fare un singolo Attacco di Arti Marziali (Sov-System) contro un bersaglio che soddisfa la seconda frase del requisito. Se causa una Ferita Critica, recuperi fino a 2 punti Fortuna spesi.',{fis:4}]]],
+['Sumo','Lotta giapponese basata sul muovere l’avversario con tutta la forza del corpo.','Interface Vol. 4',[
+['Deashi','FIS 7 o più. Stai per essere afferrato o lanciato.','Ogni volta · VD 15: non vieni afferrato né lanciato e puoi spostare te stesso e il bersaglio che tenta di afferrarti o lanciarti fino a 6 m/yds (3 quadretti) in una direzione a scelta.',{fis:7}],
+['Niramiai','CAR 4 o più. Sei in un Faccia a Faccia.','Ogni volta · VD 15: il tuo Faccia a Faccia è fatto con +2.',{car:4}]]],
+['Tai Chi','Arte cinese che reindirizza o neutralizza gli attacchi mantenendo l’equilibrio interiore.','Interface Vol. 4',[
+['Manipolazione delle Articolazioni','Qualcuno in mischia ti ha mancato con un Attacco in Mischia.','Ogni volta · VD 15: scegli una mano dell’attaccante; non può usarla fino alla fine del suo prossimo Turno (senza fargli lasciare ciò che regge).'],
+['Lu','VOL 8 o più. Qualcuno in mischia ha appena superato con successo una Risoluzione di Mossa Speciale di Arti Marziali.','1 volta per Turno: Risoluzione contro un VD pari al risultato della sua Risoluzione. Se riesce, la sua Mossa fallisce a meno che non risponda subito con Lu e superi il VD del tuo Lu.',{vol:8}]]],
+['Thamoc','“L’Arte del Confronto Moderno”, creata per addestrare i poliziotti a trattenere l’arma e a lottare, riducendo la mortalità.','Interface Vol. 4',[
+['Posizione Vantaggiosa','È il tuo Turno. Sei l’attaccante in una Lotta.','1 volta per Turno · VD 15: per il resto del Turno la penalità del Colpo Mirato con Arti Marziali o Arma da Mischia contro il bersaglio che stai afferrando passa da −8 a −5.'],
+['Ritenzione dell’Arma','Stai per essere disarmato in qualsiasi modo.','Ogni volta · VD 15: l’arma non ti viene tolta di mano.']]],
+['Thrash Sambo','Fusione recente di Command Sambo e Thrash Boxing, nata nei locali dell’Europa orientale negli anni 2020.','Interface Vol. 4',[
+['Grinta','Stai per subire una Ferita Critica.','Ogni volta · VD 15: non subisci il Danno Bonus della Ferita Critica, ma ne subisci comunque l’effetto.'],
+['Pelle Dura','Subisci danno da un Attacco in Mischia.','Ogni volta · VD 15: il danno di quell’Attacco in Mischia è ridotto di 2 (di 4 se era un Attacco di Arti Marziali).']]],
+['Wrestling','Una delle arti più antiche, basata sul lottare e immobilizzare; ampiamente praticata.','Interface Vol. 4',[
+['Strangolamento','È il tuo Turno. Sei l’attaccante in una Lotta e non hai ancora usato Strangolare in questo Turno.','1 volta per Turno · VD 15: puoi usare l’azione Strangolare. Non puoi strangolare di nuovo lo stesso bersaglio in questo Turno.'],
+['Ribaltamento','È il tuo Turno. Sei il difensore in una Lotta.','1 volta per Turno · VD 15: diventi l’attaccante nella Lotta.']]]
+];
+function maSt(k){const e=$(`[data-k="st.${k}"]`),v=e?parseInt(e.value):NaN;return isNaN(v)?NaN:v+((MODS.st||{})[k]||0)}
+function maOk(r){if(!r)return null;return Object.keys(r).every(k=>{const v=maSt(k);return !isNaN(v)&&v>=r[k]})}
+const MA_L={fis:'FIS',vel:'VEL',vol:'VOL',for:'FOR',car:'CAR'};
+function maDmg(f){return isNaN(f)?'?':f<=4?'1d6':f<=6?'2d6':f<=10?'3d6':'4d6'}
+function updMa(){const s=$('#mast');if(!s)return;const L=(cur.data.__ma||[]);s.textContent=L.length?L.map(x=>x.n+(x.l?' '+x.l:'')).join(' · '):'nessuno stile appreso';s.classList.toggle('none',!L.length)}
+const CPCOL=['#2e8b3d','#8a9a1f','#d9822b','#c8372d','#7a0f0f'],CPSH=['OK','EMP 2','EMP 1','EMP 0','UM<0'];
+function updCpb(){const b=$('#cpsyb');if(!b)return;const um=parseInt(($('[data-k="um"]')||{}).value),emp=parseInt(($('[data-k="st.emp"]')||{}).value);
+ const idx=isNaN(emp)?-1:emp>=3?0:emp===2?1:emp===1?2:(!isNaN(um)&&um<0)?4:3;
+ if(idx<0){b.style.background='';b.textContent='Cyberpsicosi · soglie';b.title='Soglie della cyberpsicosi (dal manuale)';return}
+ b.style.background=CPCOL[idx];b.textContent='Cyberpsicosi · '+CPSH[idx];b.title=CPSY[idx][0]+': '+CPSY[idx][1]}
+function openMa(){
+ const el=modal('','main');
+ const draw=()=>{const L=cur.data.__ma=cur.data.__ma||[];const fis=maSt('fis'),des=maSt('des');
+  const have=new Set(L.map(x=>x.n));
+  const card=x=>{const S=MA_STYLES.find(s=>s[0]===x.n);if(!S)return '';const tot=isNaN(des)?'?':des+(+x.l||0);
+   return `<div class="it"><div class="id"><div class="r2"><b style="flex:1">${S[0]}</b><label>Livello <input type="number" class="t" min="0" max="10" style="width:56px;flex:none;min-width:56px" data-ml="${S[0]}" value="${x.l||0}"></label><span class="muted">DES + Stile = <b>${tot}</b> (+1d10)</span><button class="d" data-m="madel" data-n="${S[0]}">Rimuovi</button></div>
+   <p class="muted">${S[1]} <i>(${S[2]})</i></p>
+   <table class="wt"><tr><th>Mossa</th><th>Requisiti</th><th>Effetto</th></tr>
+   <tr><td><b>Recupero</b> <span class="muted">(comune)</span></td><td>Nessuno</td><td>Quando ti Alzi: Prova di Arti Marziali VD 13. Se riesce, Alzarsi non richiede un’Azione.</td></tr>
+   ${S[3].map(m=>{const ok=maOk(m[3]);const tag=ok===null?'':ok?' <span class="ok">✓ soddisfatto</span>':' <span class="no">✗ '+Object.keys(m[3]).map(k=>MA_L[k]+' '+m[3][k]+' (hai '+(isNaN(maSt(k))?'?':maSt(k))+')').join(', ')+'</span>';
+    return `<tr><td><b>${m[0]}</b>${tag}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`}).join('')}</table></div></div>`};
+  el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Arti Marziali</h2>
+  <p class="muted">Abilità DES ×2: ogni Stile è un’Abilità a sé, da imparare e salire separatamente. Serve almeno 1 Livello nello Stile per usarlo.</p>
+  <p><b>Attacco (CF 2):</b> DES + Stile + 1d10 contro DES + Elusione + 1d10. Ignora metà dell’armatura del difensore (arrotondata per eccesso). <b>Mossa Speciale:</b> DES + Stile + 1d10 contro DES + Elusione + 1d10 oppure il VD indicato dalla mossa. Le Mosse Speciali non possono fare Colpi Mirati salvo diversa indicazione; “1 volta per Turno” vale per il Turno del lottatore.</p>
+  <table class="wt"><tr><th>FIS</th><th>4 o meno</th><th>5–6</th><th>7–10</th><th>11+</th></tr><tr><td>Danno</td>${['1d6','2d6','3d6','4d6'].map((d,i)=>`<td class="${!isNaN(fis)&&maDmg(fis)===d?'cur':''}">${d}</td>`).join('')}</table>
+  <p><b>FIS attuale: ${isNaN(fis)?'?':fis} → danno ${maDmg(fis)}</b></p>
+  ${L.length?L.map(card).join(''):'<p class="muted">Nessuno stile appreso.</p>'}
+  <h3>Aggiungi uno stile</h3>
+  <div class="r2"><select class="t" id="mas"><option value="">— scegli —</option>${['Manuale base','Interface Vol. 4'].map(g=>`<optgroup label="${g}">${MA_STYLES.filter(s=>s[2]===g&&!have.has(s[0])).map(s=>`<option>${s[0]}</option>`).join('')}</optgroup>`).join('')}</select><button class="g" data-m="maadd">Aggiungi</button></div>`};
+ el._H.maadd=()=>{const n=($('#mas',el)||{}).value;if(!n)return;(cur.data.__ma=cur.data.__ma||[]).push({n,l:1});touch();updMa();draw()};
+ el._H.madel=b=>{cur.data.__ma=(cur.data.__ma||[]).filter(x=>x.n!==b.dataset.n);touch();updMa();draw()};
+ el._I=e=>{const t=e.target;if(t.dataset&&t.dataset.ml){const x=(cur.data.__ma||[]).find(x=>x.n===t.dataset.ml);if(x){x.l=Math.max(0,Math.min(10,parseInt(t.value)||0));touch();updMa();}}};
+ el.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ml)draw()});
+ draw()}
 function openCpsy(){const um=parseInt(($('[data-k="um"]')||{}).value),emp=parseInt(($('[data-k="st.emp"]')||{}).value);
  const idx=isNaN(emp)?-1:emp>=3?0:emp===2?1:emp===1?2:(!isNaN(um)&&um<0)?4:3;
  const el=modal(`<h2>Cyberpsicosi</h2><p class="muted">Ogni 10 punti di Umanità persi l’EMP scende di 1 (UM 44 = EMP 4, UM 39 = EMP 3). La scheda aggiorna l’EMP da sola in calcolo automatico. Sotto zero di Umanità si cade lentamente nella cyberpsicosi.</p>
@@ -1218,7 +1335,7 @@ document.addEventListener('click',e=>{
  if(!cur||cur.draft)return;
  const itn=e.target.closest('[data-it]');if(itn&&!e.target.closest('[data-act]')){e.preventDefault();openItem(itn.dataset.it);return}
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
- if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='wound')openWoundState();else if(a==='cpsy')openCpsy();else if(a==='dip')openDeps();
+ if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='wound')openWoundState();else if(a==='cpsy')openCpsy();else if(a==='mart')openMa();else if(a==='dip')openDeps();
  else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z,fg:!!t.dataset.fg}:{});
  else if(a==='dice')openDice(+t.dataset.s);else if(a==='cwfocus')cwFocus(t.dataset.z);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
  else if(a==='chip'){const i=+t.dataset.i;t.dataset.c==='fc'?openWoundCard(i):openDepCard(i)}
