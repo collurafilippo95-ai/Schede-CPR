@@ -138,3 +138,13 @@ v26 - Munizioni: quantità a scelta all acquisto (prezzo proporzionale); annulla
   Catalogo: 4 stili del manuale base + 23 di Interface RED Vol. 4. Nessun tiro di dado.
 - Pulsante "Cyberpsicosi": mostra subito la soglia attuale e cambia colore (verde EMP 3+, giallo-verde EMP 2, arancio EMP 1, rosso EMP 0, rosso scuro con Umanita negativa).
 - Nota: i nomi italiani di stili e mosse di Vol. 4 sono traduzioni mie, potrebbero non coincidere con l'edizione ufficiale.
+
+=== v28 ===
+Controllo totale del catalogo su tutti i documenti del progetto. Aggiunto quel che mancava:
+- Armi (13, Edgerunners Mission Kit): Arasaka HJKE-11 Yukimura, HJSH-18 Masamune, TKI-20 Shingen, Budget Arms Carnage, Constitutional Arms Unity, Kang Tao L-69 Zhuo, Militech Crusher, M-10AF Lexington, M-76e Omaha, Rostovic DB-2 Satara, Techtronika RT-46 Burya, SPT32 Grad, Tsunami Arms Nekomata.
+- Conversioni Potenziata / Smart / Tecnologica (Munizioni e accessori).
+- Droga: Immunosoppressori.
+- Cyberware (14): Neuroporta, Auto-ICE, Disco Ex, Impianto Berserk, Slot Cyberdeck per Neuroporta, Sandevistan Sperimentale di David, Braccio da Gorilla, Lama da Mantide, Monocavo, Sistema di Lancio Proiettili + 4 Agent Interni (EBM PiR2, Mediaware BrainGen, Raven Drake, Rocklin Neuron). Lama da Mantide, Braccio da Gorilla, Monocavo e Sistema di Lancio compaiono anche tra le armi della scheda.
+- Equipaggiamento: tutta la Lista Generale del Manuale Base (52 oggetti: Binocolo, Borsa da Meditech, Tecnoscanner, Cyberdeck Bassa/Standard/Alta Qualita', Criopompa, Visore Virtuality, ecc.), Telai Lineari esterni Beta/Sigma, farmaci Meditech (Antibiotico, Rapidetox, Speedheal, Stim, Surge), hardware per Cyberdeck base, 15 Programmi e 15 Black ICE/Demoni (categorie Programmi e Black ICE).
+- Da "Tutto sugli Agent": Breacher, Crunch Whistle, 4 Agent (Segotari Double Agent, Wyzard Merlyn, Zetatech Grade A e A-Plus) e 11 App.
+- Controllo requisiti: "Disco Ex" richiede lo Slot Cyberdeck per Neuroporta; un solo Speedware anche con il Sandevistan Sperimentale.
