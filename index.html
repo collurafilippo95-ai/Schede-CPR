@@ -390,7 +390,7 @@ const P1=PG(1,`
  ${FR(45,609,105,25,'Tiro della Morte','tm','padding-top:10px')}
  ${CL(157,518,105,61,`<span class="lb r">Ferite Critiche</span><div class="chp" data-chips="fc"></div><button class="mi s" data-act="fc" title="Aggiungi o gestisci ferite">+</button>`)}
  ${CL(157,581.5,105,52.5,`<span class="lb r">Dipendenze</span><div class="chp" data-chips="dip"></div><button class="mi s" data-act="dip" title="Aggiungi o gestisci dipendenze">+</button>`)}
- <button class="cpb" id="cpsyb" data-act="cpsy" title="Soglie della cyberpsicosi (dal manuale)" style="${P(157,636,105,12)}">Cyberpsicosi · soglie</button><button class="cpb" data-act="mart" title="Stili di Arti Marziali e Mosse Speciali" style="${P(272.5,636,105,12)}">Arti Marziali</button><span class="mast" id="mast" style="${P(383,636,470,12)}"></span>
+ <button class="cpb" id="cpsyb" data-act="cpsy" title="Soglie della cyberpsicosi (dal manuale)" style="${P(157,636,105,12)}">Cyberpsicosi · soglie</button><button class="cpb" data-act="mart" title="Stili di Arti Marziali e Mosse Speciali" style="${P(272.5,636,105,12)}">Arti Marziali</button><button class="cpb" data-act="rissa" title="Attacchi in Rissa: regole e danno" style="${P(383,636,60,12)}">Rissa</button><span class="mast" id="mast" style="${P(449,636,404,12)}"></span>
  <div class="h1" style="left:278px;top:519px">ARMI <small>e</small> ARMATURE</div>
  <div class="rp" style="left:272.5px;top:515px;width:590px;height:121.5px;clip-path:polygon(0 26px,184px 26px,199.5px 0,100% 0,100% 100%,0 100%)"></div>
  <div class="bk pl sc hot" data-act="shop" data-t="armor" style="${P(278.5,554,121.5,14.5)}">Armatura</div>${BK(403,554,33,14.5,'PA','m')}${BK(439,554,43.5,14.5,'Penalità','m sc')}
@@ -655,7 +655,7 @@ function openWoundCard(i){const x=cur.data.__fc[i],w=x&&wd(x);if(!w)return;
  el._H.del=()=>{if(!confirm(`Rimuovere la ferita "${w.n}"?`))return;cur.data.__fc.splice(i,1);syncList();el.remove()}}
 const WST=[['Illeso','Nessun effetto.'],['Ferito Lievemente','Meno dei PF massimi · nessun malus · VD 10 per Stabilizzare.'],['Ferito Gravemente','Meno di metà dei PF massimi · −2 a tutte le Azioni · VD 13 per Stabilizzare.'],['Moribondo','Meno di 1 PF · −4 a tutte le Azioni · −6 alla VEL (minimo 1) · Tiro della Morte a ogni tuo Turno · VD 15 per Stabilizzare.']];
 const tmPen=()=>{const fc=(cur.data.__fc||[]).map(wd).filter(Boolean).reduce((a,x)=>a+(x.m||0),0);const dip=(cur.data.__dip||[]).filter(n=>{const g=GD.drugs.find(x=>x.n===n);return g&&/Tiro della Morte aumenta di 1/.test(g.sec||'')}).length;return{fc,dip,tot:fc+dip}};
-function updWst(){try{updCpb();updMa()}catch(e){}const b=$('#wst');if(!b)return;const st=MODS.wst||0,a=-(MODS.act||0);b.className='redtxt wst'+(st?' s'+st:'');
+function updWst(){try{updCpb();updMa();updRissa()}catch(e){}const b=$('#wst');if(!b)return;const st=MODS.wst||0,a=-(MODS.act||0);b.className='redtxt wst'+(st?' s'+st:'');
  b.innerHTML=st===3?`MORIBONDO · −${a} Azioni<br>Tiro della Morte!`:st===2?`FERITO GRAVEMENTE<br>−${a} alle Azioni`:st===1?`Ferito Lievemente<br>${a?'−'+a+' Azioni (ferite crit.)':'nessun malus'}`:(a?`Ferite critiche<br>−${a} alle Azioni`:'−2 alle Azioni Quando<br>Ferito Gravemente')}
 const bers=()=>(cur.data.__fx||[]).some(f=>f.n==='Berserker');
 function openWoundState(){const el=modal('','main'),pen=()=>tmPen();
@@ -775,6 +775,29 @@ function updCpb(){const b=$('#cpsyb');if(!b)return;const um=parseInt(($('[data-k
  const idx=isNaN(emp)?-1:emp>=3?0:emp===2?1:emp===1?2:(!isNaN(um)&&um<0)?4:3;
  if(idx<0){b.style.background='';b.textContent='Cyberpsicosi · soglie';b.title='Soglie della cyberpsicosi (dal manuale)';return}
  b.style.background=CPCOL[idx];b.textContent='Cyberpsicosi · '+CPSH[idx];b.title=CPSY[idx][0]+': '+CPSY[idx][1]}
+function rissaDmg(){const f=maSt('fis');let d=maDmg(f);if(instCw().some(x=>/^Cyberbraccio/.test(x.n))&&d==='1d6')d='2d6';return d}
+function updRissa(){Object.entries(IT()).forEach(([k,x])=>{if(x.t!=='rissa')return;const v=rissaDmg();if(cur.data[k+'.d']!==v){cur.data[k+'.d']=v;const e=$(`[data-k="${k}.d"]`);if(e)e.value=v}})}
+function openRissa(key){
+ const el=modal('','main');
+ const draw=()=>{const fis=maSt('fis'),cy=instCw().some(x=>/^Cyberbraccio/.test(x.n)),dm=rissaDmg(),tot=skTotal('Rissa'),elu=skTotal('Elusione'),row=Object.entries(IT()).find(([k,x])=>x.t==='rissa');
+  el.querySelector('.mb').innerHTML=`<button class="g mx" data-m="close">✕</button><h2>Rissa</h2>
+  <p class="muted">Combattimento a mani nude (pugni, calci, testate, gomitate) e prese. Abilità DES.</p>
+  <div class="is">Attacco: DES + Rissa = <b>${tot}</b> (+1d10) · difensore: DES + Elusione = <b>${elu}</b> (+1d10) · danno <b>${dm}</b> · CF 2</div>
+  <h3>Attacco</h3><p>Due attacchi per Azione (CF 2). DES + Rissa + 1d10 contro DES + Elusione + 1d10 del bersaglio; il difensore vince i pareggi. Il danno dipende dal FIS e l’armatura lo riduce (il PA si ablata se viene superato). Chi ha un Cyberbraccio infligge sempre almeno 2d6.</p>
+  <table class="wt"><tr><th>FIS</th><th>1–4</th><th>5–6 (o 1–4 con Cyberbraccio)</th><th>7–10</th><th>11+</th></tr><tr><td>Danno</td>${['1d6','2d6','3d6','4d6'].map(d=>`<td class="${d===dm?'cur':''}">${d}</td>`).join('')}</tr></table>
+  <p><b>FIS attuale: ${isNaN(fis)?'?':fis}${cy?' · Cyberbraccio installato':''} → danno ${dm}</b></p>
+  <h3>Colpo Mirato</h3><p>Come Azione CF 1 con −8 alla Prova: se colpisce, il danno che supera il PA della Testa è raddoppiato.</p>
+  <h3>Lottare (Azione CF 1)</h3><p>Serve una mano libera e un bersaglio entro 2 m (1 quadretto). Prova contrapposta DES + Rissa + 1d10 per entrambi: se vinci, afferri l’avversario. Chi è in Lotta subisce −2 a tutte le Prove, non può usare il proprio Movimento (viene trascinato dall’altro) e non può usare armi a due mani. Puoi lasciare la presa in qualsiasi momento senza Azioni; l’avversario (o un alleato che interviene) deve usare un’Azione e vincere una Prova contrapposta di Rissa contro la tua Lotta. Con la stessa Azione puoi anche strappare un oggetto impugnato (non fissato) dalle mani del bersaglio.</p>
+  <h3>Strangolare (Azione CF 1, durante una Lotta)</h3><p>Nessuna Prova: infliggi danni pari al tuo FIS (<b>${isNaN(fis)?'?':fis}</b>) direttamente ai PF, ignorando il PA senza ablarlo. Se scendono sotto 0 PF la vittima resta a 1 PF ma perde i sensi per 1 minuto (20 Round). Chi è strangolato per 3 Round consecutivi perde i sensi per 1 minuto, a prescindere dai PF rimasti.</p>
+  <h3>Lanciare (Azione CF 1, durante una Lotta)</h3><p>Nessuna Prova: scagli l’avversario in uno spazio entro 2 m infliggendogli danni pari al tuo FIS direttamente ai PF (ignora il PA, senza ablarlo). La Lotta finisce e la vittima è Prona. Se la lanci in un punto pericoloso (spuntoni, dirupo) subisce danni aggiuntivi decisi dal GM.</p>
+  <h3>Coperture</h3><p>Gli attacchi di Rissa non possono danneggiare le Coperture d’acciaio, a meno che tu abbia un Cyberbraccio o FIS 10 o più.</p>
+  <h3>Arti Marziali</h3><p>Hai uno Stile di Arti Marziali? Usa il suo livello al posto di Rissa e ignora metà dell’armatura: <button class="g" data-m="ma">Apri Arti Marziali</button></p>
+  <div class="ia" style="margin-top:12px">${row?`<button class="d" data-m="rdel">Rimuovi “Rissa” dalla sezione armi</button>`:`<button data-m="radd">Aggiungi “Rissa” alla sezione armi</button>`}</div>`};
+ el._H.radd=()=>{const i=[0,1,2,3,4,5].find(k=>!cur.data[`w.${k}.n`]);if(i===undefined){alert('Gli slot armi sono tutti pieni.');return}
+  IT()['w.'+i]={t:'rissa',n:'Rissa (a mani nude)'};Object.assign(cur.data,{[`w.${i}.n`]:'Rissa (a mani nude)',[`w.${i}.d`]:rissaDmg(),[`w.${i}.c`]:'—',[`w.${i}.f`]:'2',[`w.${i}.o`]:'Rissa · DES · danno in base al FIS (aggiornato in automatico); lotta, strangolare, lanciare: tocca per le regole'});fill();touch();toast(`Rissa → slot ${i+1}`);draw()};
+ el._H.rdel=()=>{const r=Object.entries(IT()).find(([k,x])=>x.t==='rissa');if(r){clearRows(r[0]);fill();touch()}draw()};
+ el._H.ma=()=>{el.remove();openMa()};
+ draw()}
 function openMa(){
  const el=modal('','main');
  const draw=()=>{const L=cur.data.__ma=cur.data.__ma||[];const fis=maSt('fis'),des=maSt('des');
@@ -855,8 +878,8 @@ function openDeps(){
 /* ----- inventario strutturato ----- */
 const IT=()=>cur.data.__it=cur.data.__it||{};
 const CATS=()=>({weapons:GD.weapons,armor:GD.armor,drugs:GD.drugs,veh:GD.veh,gear:GD.gear,cyberware:GD.cw,housing:GD.housing,life:GD.life});
-const catOf=it=>(CATS()[it.t]||[]).find(x=>x.n===it.n);
-const priceOf=it=>{const c=catOf(it);if(!c)return 0;return it.t==='cyberware'?c.c:it.t==='housing'?(c.b||0):it.t==='life'?0:(it.t==='weapons'&&it.qc?qprice(c.p,it.q):(c.p||0))};
+const catOf=it=>{const c=(CATS()[it.t]||[]).find(x=>x.n===it.n);if(c&&c.mm&&it.t==='weapons')return Object.assign({},c,c.mm[it.mi||0]||{});return c};
+const priceOf=it=>{const c=catOf(it);if(!c)return 0;return it.t==='cyberware'?(it.pp?c.c*2:c.c):it.t==='housing'?(c.b||0):it.t==='life'?0:(it.t==='weapons'&&it.qc?qprice(c.p,it.q):(c.p||0))};
 const pcat=p=>PC[p]||(p>10000?'Superlussuoso':'');
 const handTxt=h=>h==='var.'?'mani variabili':h==='2'?'2 mani':'1 mano';
 const zn=id=>(CWD.find(x=>x[0]===id)||[])[1]||id;
@@ -885,6 +908,8 @@ function migrate(){let ch=false;try{syncMuni()}catch(e){}const I=IT(),d=cur.data
   if(cn&&!hasN('Collegamento Neurale')){const kb=placeCw(cn,'neu','Base 2077');if(I[kb])I[kb].hl=0;ch=true}
   if(d['cw.neu.chk']){['Alveolo','Connettore d’Interfaccia'].forEach(n=>{const c=GD.cw.find(q=>q.n===n);if(c&&!hasN(n)){const k=placeCw(c,'neu','Base 2077');if(I[k])I[k].hl=0;ch=true}})}
   d.__i2077=1;ch=true}
+ if(!d.__ibio&&d['cw.neu.chk']){const bm=GD.cw.find(q=>q.n==='Biomonitor');if(bm){if(!Object.values(I).some(x=>x.t==='cyberware'&&x.n==='Biomonitor')){const z=zonesFor(bm)[0];if(z){const k=placeCw(bm,z,'Base 2077');if(I[k])I[k].hl=0}}d.__ibio=1;ch=true}}
+ if(!d.__mm28){Object.entries(I).forEach(([k,w])=>{if(w.t!=='weapons')return;const b=GD.weapons.find(x=>x.n===w.n);if(!b||!b.mm)return;const c=catOf(w),o=ammoOpts(c);w.max=parseInt(c.m)||0;if(w.ld>w.max)w.ld=w.max;if(w.am&&!o.some(x=>x.v===w.am))w.am=(o.find(x=>x.v==='Base|')||o[0]||{}).v||'';d[k+'.d']=dmgFor(c,w.am||'Base|');d[k+'.c']=isBow(w)?'':String(w.ld);d[k+'.o']=wO(k)});d.__mm28=1;ch=true;try{syncMuni()}catch(e){}}
  if(d.alloggio){const h=GD.housing.find(x=>x.n===d.alloggio.replace(/ \(di proprietà\)$/,''));if(h)add('alloggio',{t:'housing',n:h.n,own:/proprietà/.test(d.alloggio)})}
  if(d.stile){const l=GD.life.find(x=>x.n===d.stile);if(l)add('stile',{t:'life',n:l.n})}
  return ch}
@@ -953,8 +978,15 @@ const MAGT={'Pistola|12':[18,36],'Pistola|8':[14,28],'Mitra|30':[40,50],'Mitra|4
 const magRow=c=>MAGT[(c.rg||'')+'|'+(c.m||'')]||null;
 const accOk=c=>c&&c.c!=='Insolite'&&c.c!=='Mischia'&&c.rg&&!/Arco/.test(c.rg);
 function accWhy(c,a){if(!accOk(c))return'non applicabile a questa arma';if(a.ab&&c.s!==a.ab)return'solo armi con abilità '+a.ab;return''}
+function swMode(key,i){const w=IT()[key];if(!w)return;const base=(CATS().weapons||[]).find(x=>x.n===w.n);if(!base||!base.mm||!base.mm[i])return;
+ const sidx=j=>base.mm[j].sh?0:j,a=sidx(w.mi||0),b=sidx(i);
+ if(a!==b){w.ms=w.ms||{};w.ms[a]={am:w.am,max:w.max,ld:w.ld};const s=w.ms[b];
+  if(s){w.am=s.am;w.max=s.max;w.ld=s.ld}else{const c2=Object.assign({},base,base.mm[b]),o=ammoOpts(c2),def=(o.find(x=>x.v==='Base|')||o.find(x=>x.v==='Base|Slug')||o.find(x=>x.v==='Perforanti')||o[0]||{}).v;w.am=def||'';w.max=parseInt(c2.m)||0;w.ld=w.max}}
+ w.mi=i;const c=catOf(w);
+ Object.assign(cur.data,{[key+'.d']:dmgFor(c,w.am||'Base|'),[key+'.f']:String(c.f),[key+'.c']:isBow(w)?String(AM_()[w.am||'Base|']||0):String(w.ld||'')});
+ cur.data[key+'.o']=wO(key);syncMuni();fill();touch()}
 function wO(key){const w=IT()[key],c=catOf(w)||{},acc=(w.acc||[]).map(n=>WACC.find(x=>x.n===n)).filter(Boolean),nc=acc.some(a=>a.nc);
- return [c.s,handTxt(c.h),(c.o==='SÌ'&&!nc)?'occultabile':'',w.q?(w.q==='B'?'Bassa Qualità':'Alta Qualità'):'',c.x,w.am?'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,''):'',acc.length?'Accessori: '+acc.map(a=>a.n+' ('+a.sh+')').join(', '):''].filter(Boolean).join(' · ')}
+ return [c.mn?'Modalità: '+c.mn:'',c.s,handTxt(c.h),(c.o==='SÌ'&&!nc)?'occultabile':'',w.q?(w.q==='B'?'Bassa Qualità':'Alta Qualità'):'',c.x,w.am?'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,''):'',acc.length?'Accessori: '+acc.map(a=>a.n+' ('+a.sh+')').join(', '):''].filter(Boolean).join(' · ')}
 function accApply(key){const w=IT()[key],c=catOf(w)||{},acc=(w.acc||[]).map(n=>WACC.find(x=>x.n===n)).filter(Boolean);
  let mx=parseInt(c.m)||0;const mg=acc.find(a=>a.mag!==undefined),row=magRow(c);if(mg&&row)mx=row[mg.mag];
  if(w.max!==mx){w.max=mx;if(w.ld>mx){const ex=w.ld-mx,a=AM_();a[w.am||'Base|']=(a[w.am||'Base|']||0)+ex;syncMuni();w.ld=mx;cur.data[key+'.c']=String(mx)}}
@@ -976,7 +1008,7 @@ function cwArmorAdd(key,c){const I=IT(),d=cur.data;let n=0;
   Object.assign(d,{[`ar.${l}.n`]:'Armatura Subdermale',[`ar.${l}.pa`]:'11',[`ar.${l}.pen`]:''});I['ar.'+l]={t:'cwarmor',n:c.n,of:key,prev};n++});return n}
 function cwArmorDrop(kk){const I=IT(),d=cur.data,x=I[kk];if(!x)return;d[kk+'.n']='';d[kk+'.pa']='';d[kk+'.pen']='';
  if(x.prev){Object.assign(d,{[kk+'.n']:x.prev.n,[kk+'.pa']:x.prev.pa,[kk+'.pen']:x.prev.pen});if(x.prev.it)I[kk]=x.prev.it;else delete I[kk]}else delete I[kk]}
-function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return openItem(it.of);
+function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return openItem(it.of);if(it.t==='rissa')return openRissa(key);
  const el=modal('','sub');
  const draw=()=>{it=IT()[key];if(!it){el.remove();return}if(it.t==='weapons'&&!isBow(it))it.ld=Math.max(0,parseNum(cur.data[key+'.c']));const c=catOf(it)||{};let h='';
   if(it.t==='cwweapon'){const cc=GD.cw.find(q=>q.n===it.n)||{},W=CWW[it.n]||[],r=IT()[it.of];
@@ -989,6 +1021,7 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
   h+=`<h2>${esc(it.n)}</h2><div class="muted">${P?eur(P)+(pcat(P)?' · '+pcat(P):''):''}</div>`;
   if(it.t==='weapons'){
    h+=`<div class="is">${c.s} · danno ${c.d||'—'} · CF ${c.f} · ${handTxt(c.h)} · ${c.o==='SÌ'?'occultabile':'non occultabile'}</div>${(TXT(c.n)||c.x)?`<div class="id">${TXH(c.n,c.x)}</div>`:''}`;
+   {const bs=(CATS().weapons||[]).find(x=>x.n===it.n);if(bs&&bs.mm)h+=`<h3>Modalità attiva</h3><div class="r2" style="flex-wrap:wrap">${bs.mm.map((m,j)=>`<button class="${(it.mi||0)===j?'':'g'}" data-m="mode" data-i="${j}">${esc(m.mn)}</button>`).join('')}</div>${c.mx?`<div class="id">${esc(c.mx)}</div>`:''}<div class="muted">Ogni modalità ha abilità, caricatore, munizioni e VD propri.</div>`}
    if(it.q||c.q)h+=`<div class="id">${QTX[it.q||c.q]}</div>`;if(it.max){h+=`<h3>Munizioni caricate</h3><div class="muted">In scorta di questo tipo (${esc(amLabel(it.am||'Base|'))}): <b>${AM_()[it.am||'Base|']||0}</b> colpi</div><div class="ammo"><button class="g" data-m="am" data-d="-10">−10</button><button class="g" data-m="am" data-d="-1">−1</button><b id="amv">${it.ld} / ${it.max}</b><button class="g" data-m="am" data-d="1">+1</button><button class="g" data-m="am" data-d="10">+10</button></div><div class="r2"><button data-m="reload">Ricarica (${it.max})</button><button class="g" data-m="am0">Scarica (0)</button></div>`}
    if(isBow(it)){h+=`<h3>Frecce / dardi</h3><div class="muted">Nessun caricatore: il numero in scheda è il totale in scorta del tipo scelto (${esc(amLabel(it.am||'Base|'))}).</div><div class="ammo"><button class="g" data-m="bam" data-d="-10">−10</button><button class="g" data-m="bam" data-d="-1">−1</button><b id="amv">${AM_()[it.am||'Base|']||0}</b><button class="g" data-m="bam" data-d="1">+1</button><button class="g" data-m="bam" data-d="10">+10</button></div>`}
    const o=ammoOpts(c);
@@ -996,7 +1029,7 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
    const md=(c.md||'').split(',').filter(Boolean);if(md.length)h+=`<h3>Modalità di fuoco</h3>${md.map(m=>`<div class="id">${MODES[m]}</div>`).join('')}`;
    if(c.k==='Frecce')h+=`<div class="id">${MODES.fre}</div>`;
    if(c.k==='Granate'||c.k==='Razzi')h+=`<div class="id">${MODES.esp}</div>`;
-   const rg=rangeHtml(c,/auto/.test(c.md||''));if(rg)h+=`<h3>VD per distanza</h3>${rg}`;
+   {const bs=(CATS().weapons||[]).find(x=>x.n===it.n);if(bs&&bs.mm&&bs.mm.length>1){h+='<h3>VD per distanza (tutte le modalità)</h3>'+bs.mm.map((m,j)=>{const c2=Object.assign({},bs,m),r2=rangeHtml(c2,/auto/.test(c2.md||''));return`<div class="id"><b>${esc(m.mn)}</b>${(it.mi||0)===j?' (attiva)':''} · ${esc(c2.s)} · danno ${c2.d||'—'}${c2.m?' · caricatore '+c2.m:''}</div>${r2||'<div class="muted">Nessuna tabella di gittata.</div>'}`}).join('')}else{const rg=rangeHtml(c,/auto/.test(c.md||''));if(rg)h+=`<h3>VD per distanza</h3>${rg}`}}
    h+=accHtml(it,c);
   }
   else if(it.t==='armor'){h+=`<div class="is">PA ${c.pa} · ${c.pen==='0'?'nessuna penalità':'penalità '+c.pen+' a RIF, DES e VEL'}</div><div class="id">${TXH(c.n,c.d)}</div><div class="id">Ogni volta che il danno supera il PA, l’armatura perde 1 PA (ablazione). Se indossi più pezzi, conta la penalità più alta (non si sommano) e i PA non si sommano.</div>`}
@@ -1014,7 +1047,7 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
   else if(it.t==='housing'){h+=`<div class="is">Affitto: ${c.r===null?'—':c.free?'fornito dalla Corp':eur(c.r)+'/mese'} · Acquisto: ${c.b?eur(c.b):'—'}${it.own?' · <b>di tua proprietà</b>':''}</div><div class="id">${esc(c.d)}</div>`}
   else if(it.t==='life'){h+=`<div class="is">${eur(c.p)} al mese</div><div class="id">${esc(c.d)}</div>`}
   h+='<div class="ia" style="margin-top:12px">';
-  if(it.t==='gear')h+=`<button data-m="usegear">Usa / consuma 1</button><button class="g" data-m="sell">Vendi 1</button>`;else if(it.t==='drugs')h+=`<button data-m="use">Usa una dose</button><button class="g" data-m="sell">Vendi 1 dose</button>`;
+  if(it.t==='gear')h+=`<button data-m="usegear">${GFX[it.n]?'Usa 1 (applica l’effetto)':'Usa / consuma 1'}</button><button class="g" data-m="sell">Vendi 1</button>`;else if(it.t==='drugs')h+=`<button data-m="use">Usa una dose</button><button class="g" data-m="sell">Vendi 1 dose</button>`;
   else if(it.t==='housing'){if(!it.own)h+=`<button data-m="rentp">Paga affitto</button>`;if(it.own)h+=`<button class="g" data-m="sell">Vendi</button>`}
   else if(it.t==='life')h+=`<button data-m="lifep">Paga il mese</button>`;
   else h+=`<button class="g" data-m="sell">Vendi</button>`;
@@ -1024,8 +1057,9 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
  const wf=()=>{const w=IT()[key];if(!w)return;const i=key;cur.data[i+'.c']=String(w.ld);fill();touch()};
  el._H.bam=b=>{const w=IT()[key],a=AM_(),t=w.am||'Base|';a[t]=Math.max(0,(a[t]||0)+(+b.dataset.d));syncMuni();fill();touch();draw()};
  el._H.am=b=>{const w=IT()[key];w.ld=Math.max(0,Math.min(w.max,Math.max(0,parseNum(cur.data[key+'.c']))+(+b.dataset.d)));wf();draw()};
- el._H.reload=()=>{const w=IT()[key],need=w.max-w.ld;if(takeAmmo(w.am||'Base|',need)<0)return;w.ld=w.max;wf();draw()};
- el._H.am0=()=>{const w=IT()[key];if(w.ld>0){const a=AM_();a[w.am||'Base|']=(a[w.am||'Base|']||0)+w.ld;syncMuni()}w.ld=0;wf();draw()};
+ el._H.mode=b=>{swMode(key,+b.dataset.i);draw()};
+ el._H.reload=()=>{const w=IT()[key],need=w.max-w.ld;if(w.am&&takeAmmo(w.am,need)<0)return;w.ld=w.max;wf();draw()};
+ el._H.am0=()=>{const w=IT()[key];if(w.ld>0&&w.am){const a=AM_();a[w.am||'Base|']=(a[w.am||'Base|']||0)+w.ld;syncMuni()}w.ld=0;wf();draw()};
  el._I=e=>{if(e.target.id==='amt'&&isBow(IT()[key])){const w=IT()[key],c=catOf(w);w.am=e.target.value;cur.data[key+'.d']=dmgFor(c,w.am);cur.data[key+'.o']=wO(key);syncMuni();fill();touch();draw();return}
   if(e.target.id==='amt'){const w=IT()[key],c=catOf(w),old=w.am||'Base|';const a=AM_();a[old]=(a[old]||0)+(w.ld||0);if(takeAmmo(e.target.value,w.max)<0){a[old]=Math.max(0,a[old]-(w.ld||0));draw();return}w.am=e.target.value;w.ld=w.max;cur.data[key+'.c']=String(w.max);cur.data[key+'.d']=dmgFor(c,w.am);
    cur.data[key+'.o']=wO(key);fill();touch();draw()}};
@@ -1045,27 +1079,59 @@ function openItem(key){let it=IT()[key];if(!it)return;if(it.t==='cwspan')return 
   if(it0.t==='cyberware'&&/\.base$/.test(key)&&zoneBusy(it0.z)){alert(`Prima rimuovi il cyberware installato su "${zn(it0.z)}": dipende da ${it0.n}.`);return}
   if(!confirm(`Rimuovere "${it0.n}" dalla scheda senza incassare nulla?`))return;removeItem(key);el.remove()};
  el._H.use=()=>useDrug(key,el,draw);
- el._H.usegear=()=>{const it0=IT()[key];if(!it0||!confirm(`Usare/consumare 1 unità di ${it0.n}?`))return;it0.q--;if(it0.q<=0){clearRows(key);el.remove()}else cur.data[key+'.n']=it0.q>1?`${it0.n} ×${it0.q}`:it0.n;fill();touch();if(IT()[key])draw()};
+ el._H.usegear=async()=>{const it0=IT()[key];if(!it0)return;if(GFX[it0.n]){if(!await GFX[it0.n]())return}else if(!confirm(`Usare/consumare 1 unità di ${it0.n}?`))return;it0.q--;if(it0.q<=0){clearRows(key);el.remove()}else cur.data[key+'.n']=it0.q>1?`${it0.n} ×${it0.q}`:it0.n;fill();touch();if(IT()[key])draw()};
  el._H.rentp=()=>payRent();el._H.lifep=()=>payLife();
 }
+/* ----- consumabili con effetto ----- */
+const gdn=()=>{const g=cur.data.__date||{};return(g.d&&g.m&&g.y)?Math.floor(Date.UTC(g.y,g.m-1,g.d)/864e5):Math.floor(Date.now()/864e5)};
+const limHit=(n,days)=>{const L=cur.data.__lim||{};return L[n]!==undefined&&gdn()-L[n]<days};
+const limSet=n=>{(cur.data.__lim=cur.data.__lim||{})[n]=gdn()};
+function fxAdd(n,dur,note){const F=cur.data.__fx=cur.data.__fx||[];const f=F.find(x=>x.n===n);if(f)f.doses++;else F.push({n,doses:1,dur,note,nodrug:1})}
+const GFX={
+ 'Speedheal':async()=>{if(!confirm('Usare 1 Speedheal?'))return false;
+  if(!confirm('Somministrarlo a te stesso?\nOK = a te (recuperi PF subito)\nAnnulla = a un altro paziente (si consuma solo la dose)'))return true;
+  const pf=parseNum(cur.data.pf);if(!isNaN(pf)&&pf<1){alert('Un paziente Morente (0 PF) non beneficia dello Speedheal: va prima Stabilizzato.');return false}
+  if(limHit('Speedheal',1)&&!confirm('Hai già ricevuto una dose oggi (se ne può ricevere una al giorno). Somministrare comunque?'))return false;
+  const mx=parseNum(cur.data.pfM),p0=isNaN(pf)?0:pf,heal=E('fis')+E('vol'),np=isNaN(mx)?p0+heal:Math.min(mx,p0+heal);
+  cur.data.pf=String(np);limSet('Speedheal');logAdd(`Speedheal: +${np-p0} PF`,0);toast(`Speedheal: +${np-p0} PF (FIS+VOL = ${heal})`);return true},
+ 'Stim':async()=>{if(!confirm('Usare 1 Stim?'))return false;
+  if(!confirm('Somministrarlo a te stesso?\nOK = a te (per 1 ora ignori le penalità di Ferito Gravemente)\nAnnulla = a un altro paziente'))return true;
+  if(limHit('Stim',1)&&!confirm('Hai già ricevuto una dose oggi (una sola al giorno). Somministrare comunque?'))return false;
+  limSet('Stim');fxAdd('Stim','1 ora','ignori le penalità della Soglia Ferito Gravemente');toast('Stim: penalità Ferito Gravemente ignorate per 1 ora');return true},
+ 'Rapidetox':async()=>{if(!confirm('Usare 1 Rapidetox?'))return false;
+  if(!confirm('Somministrarlo a te stesso?\nOK = a te (elimina gli effetti di droghe, veleni e tossine in corso)\nAnnulla = a un altro paziente'))return true;
+  const F=cur.data.__fx||[],n=F.filter(f=>GD.drugs.some(d=>d.n===f.n)).length;cur.data.__fx=F.filter(f=>!GD.drugs.some(d=>d.n===f.n));
+  toast(n?`Rapidetox: ${n} effetto/i di droga rimosso/i`:'Rapidetox: nessun effetto di droga attivo');return true},
+ 'Antibiotico':async()=>{if(!confirm('Usare 1 Antibiotico?'))return false;
+  if(!confirm('Somministrarlo a te stesso?\nOK = a te (+2 PF al giorno di guarigione per una settimana)\nAnnulla = a un altro paziente'))return true;
+  if((cur.data.__fx||[]).some(f=>f.n==='Antibiotico')&&!confirm('Hai già un Antibiotico attivo (una sola dose alla volta). Somministrare comunque?'))return false;
+  fxAdd('Antibiotico','1 settimana','guarigione +2 PF al giorno (se la guarigione è già iniziata)');toast('Antibiotico: +2 PF/giorno per una settimana');return true},
+ 'Surge':async()=>{if(!confirm('Usare 1 Surge?'))return false;
+  if(!confirm('Somministrarlo a te stesso?\nOK = a te (per un giorno nessuna penalità da mancanza di sonno)\nAnnulla = a un altro paziente'))return true;
+  if(limHit('Surge',7)&&!confirm('Hai già ricevuto una dose negli ultimi 7 giorni (una sola a settimana). Somministrare comunque?'))return false;
+  limSet('Surge');fxAdd('Surge','1 giorno','nessuna penalità per mancanza di sonno');toast('Surge attivo per un giorno');return true}};
 /* ----- uso droghe ed effetti ----- */
-const FXM={'Boost':{p:{st:{int:2}},d:{st:{int:-2}}},'Synthcoke':{p:{st:{rif:1}},d:{st:{rif:-2}}},'Black Lace':{p:{},d:{st:{rif:-2}}},
+const FXM={'Prime Time':{p:{st:{car:2,vol:2},note:'Emozioni soppresse'},d:{st:{car:-2}}},'Sixgun':{p:{st:{rif:-2,vel:-2},note:'+2 VEL quando sei Collegato; Scollegamenti sempre sicuri; 1 Umanità per un’Azione NET extra per Turno'},d:{note:'VEL −2 quando ti Colleghi senza effetto primario'}},'Timewarp':{p:{note:'Iniziativa +3 (anche dopo il tiro)'},d:{note:'Iniziativa −2 se non sei sotto effetto'}},'Berserker':{p:{note:'Niente Danni Bonus da Ferite Critiche; penalità Ferito Gravemente/Moribondo e Faccia-a-Faccia dimezzate'},d:{note:'Penalità al Tiro della Morte +1'}},'Blue Glass':{p:{note:'Flash allucinatori: il GM ti dice quando perdi l’Azione'},d:{}},
+ 'Piranha Smash':{p:{sk:['Contorsionismo','Conversazione','Danza','Persuasione','Recitare','Sensibilità'],v:2},d:{sk:['Contorsionismo','Conversazione','Persuasione','Recitare','Sensibilità'],v:-2}},'Boost':{p:{st:{int:2}},d:{st:{int:-2}}},'Synthcoke':{p:{st:{rif:1}},d:{st:{rif:-2}}},'Black Lace':{p:{},d:{st:{rif:-2}}},
  'Smash':{p:{sk:['Contorsionismo','Conversazione','Danza','Persuasione','Recitare','Sensibilità'],v:2},d:{sk:['Contorsionismo','Conversazione','Persuasione','Recitare','Sensibilità'],v:-2}}};
 async function useDrug(key,el,draw){const it=IT()[key],c=catOf(it);if(!it||it.q<1)return;
  if(!confirm(`Assumere 1 dose di ${it.n}?\nSubirai subito l’effetto primario (${c.dur}).`))return;
  let loss=0;const ld=c.loss||(it.n==='Black Lace'?'2d6':'');if(ld){loss=await askDice(`Perdita d’Umanità per <b>${esc(it.n)}</b> (${ld}).${c.recov?' La recuperi alla fine dell’effetto primario.':' La recuperi se resisti all’effetto secondario.'}`,ld);if(loss===null)return}
+ let gain=0;if(c.gain){gain=await askDice(`Recupero d’Umanità per <b>${esc(it.n)}</b> (${c.gain}). Non può superare il massimo consentito dalla terapia.`,c.gain);if(gain===null)return;const mxu=parseNum(cur.data.umM),umc=parseNum(cur.data.um);if(!isNaN(mxu)&&!isNaN(umc))gain=Math.max(0,Math.min(gain,mxu-umc))}
  it.q--;const F=cur.data.__fx=cur.data.__fx||[];let f=F.find(x=>x.n===it.n);
- if(f){f.doses++;f.loss=(f.loss||0)+loss}else F.push({n:it.n,doses:1,loss});
+ if(f){f.doses++;f.loss=(f.loss||0)+loss;f.gain=(f.gain||0)+gain}else F.push({n:it.n,doses:1,loss,gain});
+ if(gain){cur.data.um=String(parseNum(cur.data.um)+gain);logAdd(`Umanità +${gain} (${it.n})`,0)}
  if(loss){cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));logAdd(`Umanità −${loss} (Black Lace)`,0)}
  if(it.q<=0){clearRows(key);if(el)el.remove()}else{cur.data[key+'.n']=`${it.n} ×${it.q}`}
  fill();touch();toast(`${it.n}: effetto primario attivo`);if(el&&IT()[key])draw()}
 const skid=nm=>[...new Set(SKALL.filter(x=>slug(x.label.replace(/\s*\(×2\)/,''))===slug(nm.replace(/\s*\(×2\)/,''))).map(x=>/^sk\.([^.]+)/.exec(x.key)[1]))];
 function skTotal(name){const id='sk.'+slug(name);const l=parseNum(cur.data[id+'.l']);const x=SKALL.find(z=>slug(z.label)===slug(name));
  const st=x?E(x.code.toLowerCase()):0;return st+Math.max(l,MODS.min[slug(name)]||0)+(MODS.sk[slug(name)]||0)}
-async function endFx(i){const F=cur.data.__fx||[],f=F[i];if(!f)return;const c=GD.drugs.find(x=>x.n===f.n);
+async function endFx(i){const F=cur.data.__fx||[],f=F[i];if(!f)return;const c=GD.drugs.find(x=>x.n===f.n);if(!c){F.splice(i,1);fill();touch();return}
  const rid=skid('Resistere a Tortura/Droghe')[0]||'',base=E('vol')+Math.max(parseNum(cur.data['sk.'+rid+'.l']),MODS.min[rid]||0)+(MODS.sk[rid]||0);
  const r=await askDice(`L’effetto primario di <b>${f.n}</b> è finito. Prova di Resistere: VOL + Resistere a Tortura/Droghe = <b>${base}</b>, più il d10, contro VD <b>${c.vd}</b>.`,'1d10');if(r===null)return;
- const tot=base+r,ok=tot>=c.vd;F.splice(i,1);if(c.recov&&f.loss){cur.data.um=String(parseNum(cur.data.um)+f.loss);logAdd(`Umanità recuperata +${f.loss} (${f.n})`,0);f.loss=0}
+ const tot=base+r,ok=tot>=c.vd;F.splice(i,1);
+ if(c.nodep){const g=f.gain||0;if(ok)alert(`Totale ${tot} contro VD ${c.vd}: prova SUPERATA. Mantieni l’Umanità recuperata (${g}).`);else{cur.data.um=String(Math.max(0,parseNum(cur.data.um)-g));logAdd(`Umanità persa −${g} (${f.n})`,0);alert(`Totale ${tot} contro VD ${c.vd}: prova FALLITA.\n${c.sec}\nPerdi i ${g} punti d’Umanità ottenuti.`)}fill();touch();return}if(c.recov&&f.loss){cur.data.um=String(parseNum(cur.data.um)+f.loss);logAdd(`Umanità recuperata +${f.loss} (${f.n})`,0);f.loss=0}
  if(ok){if(f.loss){cur.data.um=String(parseNum(cur.data.um)+f.loss);logAdd(`Umanità recuperata +${f.loss} (${f.n})`,0)}alert(`Totale ${tot} contro VD ${c.vd}: prova SUPERATA. Nessuna dipendenza.${f.loss?`\nRecuperi ${f.loss} Umanità.`:''}`)}
  else{const D=cur.data.__dip=cur.data.__dip||[];const had=D.includes(f.n);if(!had)D.push(f.n);alert(`Totale ${tot} contro VD ${c.vd}: prova FALLITA.\nEffetto secondario: ${c.sec}${had?'\n(Eri già dipendente.)':'\nDipendenza aggiunta alla scheda.'}`);syncList();return}
  fill();touch()}
@@ -1090,14 +1156,17 @@ function calcMods(){const M={st:{},sk:{},min:{},notes:[]},ins=instCw(),cnt=n=>in
  ins.forEach(x=>{if(x.sk){M.min[x.sk]=3;M.notes.push(`Chip Abilità: ${x.skl||x.sk} Livello minimo 3`)}});
  // droghe
  const fx=cur.data.__fx||[],on=n=>fx.some(f=>f.n===n),ap=(m,why)=>{if(!m)return;if(m.st)for(const k in m.st){M.st[k]=(M.st[k]||0)+m.st[k];M.notes.push(`${why}: ${k.toUpperCase()} ${m.st[k]>0?'+':''}${m.st[k]}`)}
-  if(m.sk){m.sk.forEach(nm=>skid(nm).forEach(s=>{M.sk[s]=(M.sk[s]||0)+m.v}));M.notes.push(`${why}: ${m.sk.length} abilità ${m.v>0?'+':''}${m.v}`)}};
+  if(m.sk){m.sk.forEach(nm=>skid(nm).forEach(s=>{M.sk[s]=(M.sk[s]||0)+m.v}));M.notes.push(`${why}: ${m.sk.length} abilità ${m.v>0?'+':''}${m.v}`)}
+  if(m.note)M.notes.push(`${why}: ${m.note}`)};
+ fx.forEach(f=>{if(f.nodrug&&f.note)M.notes.push(`${f.n}: ${f.note}`)});
  fx.forEach(f=>{if(FXM[f.n])ap(FXM[f.n].p,f.n+' (attivo)')});
  (cur.data.__dip||[]).forEach(n=>{if(FXM[n]&&!on(n))ap(FXM[n].d,n+' (dipendenza)')});
  {const pf=parseInt((($('[data-k="pf"]')||{}).value)),pm=parseInt((($('[data-k="pfM"]')||{}).value)),fg=parseInt((($('[data-k="fg"]')||{}).value));
   let st=0;if(!isNaN(pf)){if(pf<1)st=3;else if(!isNaN(fg)&&pf<fg)st=2;else if(!isNaN(pm)&&pf<pm)st=1}
   M.wst=st;let act=st===2?2:st===3?4:0,vel=st===3?6:0;const bz=on('Berserker');
   if(st>1&&bz){act=Math.floor(act/2);vel=Math.floor(vel/2)}
-  if(st>1)M.notes.push(`${WST[st][0]}: −${act} a tutte le Azioni${vel?`, −${vel} VEL (minimo 1)`:''}${bz?' (dimezzato dal Berserker)':''}`);
+  const ig=st===2&&(on('Black Lace')||on('Stim'));if(ig)act=0;
+  if(st>1)M.notes.push(ig?`${WST[st][0]}: penalità ignorata (${on('Stim')?'Stim':'Black Lace'})`:`${WST[st][0]}: −${act} a tutte le Azioni${vel?`, −${vel} VEL (minimo 1)`:''}${bz?' (dimezzato dal Berserker)':''}`);
   (cur.data.__fc||[]).map(wd).filter(Boolean).forEach(w=>{const a=/[−-](\d)\s+a tutte le Azioni\./.exec(w.e),v=/[−-](\d)\s+VEL/.exec(w.e);
    if(a)act+=+a[1];if(v)vel+=+v[1];if(a||v||/[−-]\d/.test(w.e))M.notes.push(`Ferita critica · ${w.n}: ${w.e}`)});
   M.act=-act;
@@ -1114,7 +1183,7 @@ function cwEffText(it){const n=it.n;if(n==='Laccio OsseoMuscolare')return'FIS +2
  if(n==='Tatuaggio Luminoso')return'Con 3 o più installati: Guardaroba e Stile +2.';
  if(n==='Chimipelle'||n==='Tecnocapelli')return'Con Chimipelle e Tecnocapelli insieme: Cura della Persona +2.';return''}
 function renderFx(){const b=$('#fxl');if(!b)return;const F=cur.data.__fx||[];
- b.innerHTML=(F.length?F.map((f,i)=>{const c=GD.drugs.find(x=>x.n===f.n);return`<div class="fxr"><b>${esc(f.n)}</b> ×${f.doses} · ${c?c.dur:''}<button class="g" data-act="fxend" data-i="${i}">Effetto finito → prova secondaria</button></div>`}).join(''):'')+(MODS.notes.length?`<div class="muted" style="margin-top:6px"><b>Modificatori applicati:</b><br>${MODS.notes.map(esc).join('<br>')}</div>`:'')||'<span class="muted">Nessun effetto attivo.</span>'}
+ b.innerHTML=(F.length?F.map((f,i)=>{const c=GD.drugs.find(x=>x.n===f.n);return`<div class="fxr"><b>${esc(f.n)}</b> ×${f.doses} · ${c?c.dur:esc(f.dur||'')}<button class="g" data-act="fxend" data-i="${i}">${c?'Effetto finito → prova secondaria':'Termina effetto'}</button></div>`}).join(''):'')+(MODS.notes.length?`<div class="muted" style="margin-top:6px"><b>Modificatori applicati:</b><br>${MODS.notes.map(esc).join('<br>')}</div>`:'')||'<span class="muted">Nessun effetto attivo.</span>'}
 /* ----- chip ferite/dipendenze ----- */
 function renderChips(){$$('.chp',app).forEach(box=>{const t=box.dataset.chips;let L=t==='fc'?(cur.data.__fc||[]).map(x=>{const w=wd(x);return w?w.n:null}):(cur.data.__dip||[]);
  let h=L.map((n,i)=>n?`<button class="chip" data-act="chip" data-c="${t}" data-i="${i}">${esc(n)}</button>`:'').join('');
@@ -1199,20 +1268,21 @@ async function buyCw1(c,zone){
  const miss=cwCheck(c,zone);
  if(miss.length){alert(`Non puoi installare "${c.n}": richiede ${miss.join(', ')}.\nAcquista prima il componente base.`);return}
  if(!isBase){const n=Math.max(1,c.s||0);for(const z of targets)if(c.s>0&&freeRun(z,n)<0){alert(`Nessun posto libero in "${zn(z)}": servono ${n} slot consecutivi (scheda pag. 3).`);return}}
- let price=c.c,sk=null,skl=null;
+ let price=c.c*(pair?2:1),sk=null,skl=null;
  if(c.n==='Chip Abilità'){const r=await chooseSkill();if(!r)return;sk=r.s;skl=r.l;price=r.mult===2?1000:500}
  if(!confirmBuy(c.n+(skl?': '+skl:''),price))return;
- let loss=0;if(c.u>0){loss=await askDice(`Perdita d’Umanità per <b>${esc(c.n)}</b>.`,c.ud||'1d6');if(loss===null)return}
+ let loss=0,loss2=0;if(c.u>0){loss=await askDice(`Perdita d’Umanità per <b>${esc(c.n)}</b>${pair?' (1ª parte della coppia)':''}.`,c.ud||'1d6');if(loss===null)return;if(pair){loss2=await askDice(`Perdita d’Umanità per <b>${esc(c.n)}</b> (2ª parte della coppia).`,c.ud||'1d6');if(loss2===null)return}}
+ const lt=loss+loss2,red=2*(pair?2:1);
  if(price>0){if(!spend(price,'Cyberware: '+c.n+(skl?' ('+skl+')':'')))return}else logAdd('Cyberware: '+c.n+(skl?' ('+skl+')':''),0);
  const LE=cur.data.__log[0];
  const when=gd(),keys=targets.map(z=>placeCw(c,z,when,sk,skl));
  if(keys.length===2){IT()[keys[0]].pair=keys[1];IT()[keys[1]].pair=keys[0]}
  let wadd=false;if(CWW[c.n])wadd=addCwWeapon(keys[0],c);
  let aadd=0;if(c.n==='Armatura Subdermale')aadd=cwArmorAdd(keys[0],c);
- keys.forEach((k,i)=>{if(IT()[k])IT()[k].hl=i?0:loss});LE.u={k:'cw',keys:keys.slice(),loss};if(loss>0){LE.h=loss;cur.data.um=String(Math.max(0,parseNum(cur.data.um)-loss));
-  cur.data.__umRed=(cur.data.__umRed||0)+2;if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(Math.max(0,parseNum(cur.data.umM)-2));
+ keys.forEach((k,i)=>{if(IT()[k]){IT()[k].hl=i?loss2:loss;if(pair)IT()[k].pp=1}});LE.u={k:'cw',keys:keys.slice(),loss:lt,red};if(lt>0){LE.h=lt;cur.data.um=String(Math.max(0,parseNum(cur.data.um)-lt));
+  cur.data.__umRed=(cur.data.__umRed||0)+red;if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(Math.max(0,parseNum(cur.data.umM)-red));
   fill();calc();const mxu=parseNum(cur.data.umM);if(!isNaN(mxu)&&parseNum(cur.data.um)>mxu)cur.data.um=String(mxu)}
- fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${loss?` · Umanità −${loss}, massima −2`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}${aadd?' · aggiunta alla sezione armature':''}`);return true}
+ fill();touch();toast(`${c.n} installato (${targets.map(zn).join(' + ')})${lt?` · Umanità −${lt}, massima −${red}`:''}${wadd?' · aggiunto alla sezione armi':CWW[c.n]?' · sezione armi piena':''}${aadd?' · aggiunta alla sezione armature':''}`);return true}
 /* ----- negozio ----- */
 
 /* ===== moda ===== */
@@ -1267,7 +1337,7 @@ function openDetail(type,x,ctx){const r=x.raw,el=modal('','sub');let act='',extr
  else if(type==='cyberware'){const zs=zonesFor(r),pair=isPaired(r);
   const miss=cwCheck(r,ctx.zone&&zs.includes(ctx.zone)?ctx.zone:zs[0]);
   extra=`<div class="is">${r.g} · installazione: ${r.i==='N/A'?'Chipware':r.i} · slot: ${r.s} · perdita d’Umanità: ${r.u?r.u+' ('+r.ud+')':'nessuna'}</div>${(r.rq||[]).length?`<div class="rqd"><b class="red">RICHIEDE:</b> ${r.rq.map(t=>esc(t.replace(/^Richiede\s*/,''))).join(' ')}</div>`:''}`;
-  act=(pair?`<span class="muted">Si installa in entrambe le zone (${zs.map(zn).join(' + ')})</span>`:zs.length>1?`<select class="t zs" id="zs">${zs.map(z=>`<option value="${z}"${z===ctx.zone?' selected':''}>${zn(z)}</option>`).join('')}</select>`:`<span class="muted">Zona: ${zn(zs[0])}</span>`)+`<button data-m="buy">Acquista (${eur(r.n==='Chip Abilità'?500:r.c)}${r.n==='Chip Abilità'?' o 1.000':''})</button>`}
+  act=(pair?`<span class="muted">Si installa in entrambe le zone (${zs.map(zn).join(' + ')})</span>`:zs.length>1?`<select class="t zs" id="zs">${zs.map(z=>`<option value="${z}"${z===ctx.zone?' selected':''}>${zn(z)}</option>`).join('')}</select>`:`<span class="muted">Zona: ${zn(zs[0])}</span>`)+`<button data-m="buy">Acquista (${eur(r.n==='Chip Abilità'?500:r.c*(pair?2:1))}${r.n==='Chip Abilità'?' o 1.000':''})</button>${pair?'<span class="muted">Coppia obbligatoria: prezzo ×2 e Umanità persa due volte</span>':''}`}
  el.querySelector('.mb').innerHTML=POL(`<button class="g mx" data-m="close">✕</button><h2>${esc(x.n)}</h2><div class="muted">${pr}</div>${(type==='weapons'?wpnExtra(r):extra)||`<div class="is">${esc(x.st)}</div>`}<div class="id">${FMT(x.d)}</div>${type==='weapons'&&r.k?`<div class="id"><b>Munizioni:</b> ${esc(r.k.replace(',',' / '))}${r.m?' · caricatore '+r.m:''}</div>`:''}${srcOf(r)!=='Manuale base'?`<div class="muted">Fonte: ${esc(srcOf(r))}</div>`:''}<div class="ia" style="flex-wrap:wrap">${act}</div>`);
  el._H.buy=async()=>{
   if(type==='weapons'){const sel=$('#fslot',el).value;let i=sel==='auto'?[0,1,2,3,4,5].find(k=>!cur.data[`w.${k}.n`]):+sel;
@@ -1276,7 +1346,7 @@ function openDetail(type,x,ctx){const r=x.raw,el=modal('','sub');let act='',extr
    const qq=r.q||($('#fq',el)||{}).value||'',pw=r.q?r.p:qprice(r.p,qq);if(!confirmBuy(r.n+(qq&&!r.q?' ('+(qq==='B'?'Bassa':'Alta')+' Qualità)':''),pw))return;if(!spend(pw,'Arma: '+r.n+(qq&&!r.q?' ('+(qq==='B'?'Bassa':'Alta')+' Q.)':'')))return;
    if(IT()['w.'+i])clearRows('w.'+i);const w=newWeapon(r,NaN);if(qq){w.q=qq;if(!r.q)w.qc=1}IT()['w.'+i]=w;
    Object.assign(cur.data,{[`w.${i}.n`]:r.n,[`w.${i}.d`]:dmgFor(r,w.am||'Base|'),[`w.${i}.c`]:String(w.max||''),[`w.${i}.f`]:String(r.f),[`w.${i}.o`]:[r.s,handTxt(r.h),r.o==='SÌ'?'occultabile':'',qq?(qq==='B'?'Bassa Qualità':'Alta Qualità'):'',r.x,w.am?'Munizioni: '+w.am.replace('|',' · ').replace(/ · $/,''):''].filter(Boolean).join(' · ')});
-   syncMuni();fill();touch();toast(`${r.n} → slot ${i+1}`);el.remove()}
+   if(r.mm)cur.data[`w.${i}.o`]=wO(`w.${i}`);syncMuni();fill();touch();toast(`${r.n} → slot ${i+1}`);el.remove()}
   else if(type==='moda'){const pi=+$('#mpart',el).value,qn=Math.max(1,parseInt($('#qty',el).value)||1),tot=r.pr[pi]*qn,txt=r.s+' '+r.u;
    if(!confirmBuy(`${MODA_P[pi]}: ${txt}${qn>1?' ×'+qn:''}`,tot))return;
    if(!spend(tot,`Moda: ${MODA_P[pi]} · ${txt}${qn>1?' ×'+qn:''}`,{k:'moda',i:pi,t:txt,q:qn}))return;
@@ -1316,14 +1386,14 @@ function openMoney(){
   const ex=u&&u.k==='cw'?u.keys.filter(k=>IT()[k]&&IT()[k].t==='cyberware'):[];
   let msg=`Annullare "${x.d}"?`;
   if(x.a)msg+=`\n${x.a<0?'Riavrai':'Restituirai'} ${eur(Math.abs(x.a))}.`;
-  if(u&&u.k==='cw'){if(u.loss)msg+=`\nRecupererai ${u.loss} Umanità e l’Umanità massima +2.`;msg+=ex.length?`\nIl cyberware verrà rimosso dalla scheda.`:`\n(Il cyberware non è più installato.)`}
+  if(u&&u.k==='cw'){if(u.loss)msg+=`\nRecupererai ${u.loss} Umanità e l’Umanità massima +${u.red||2}.`;msg+=ex.length?`\nIl cyberware verrà rimosso dalla scheda.`:`\n(Il cyberware non è più installato.)`}
   else if(u&&u.k==='ammo')msg+=`\nVerranno tolte ${u.n} munizioni (${esc(amLabel(u.v))}) dalla scorta.`;
   else if(u&&u.k==='moda')msg+=`\nIl capo verrà tolto dalla sezione Moda.`;
   else if(u&&u.k==='acc')msg+=`\nL’accessorio verrà rimosso dall’arma.`;
   else if(x.a)msg+=`\nL’oggetto eventualmente acquistato NON viene rimosso: eliminalo tu dalla scheda.`;
   if(!confirm(msg))return;
   if(u&&u.k==='cw'){ex.forEach(k=>{if(IT()[k])removeItem(k)});
-   if(u.loss){cur.data.um=String(parseNum(cur.data.um)+u.loss);cur.data.__umRed=Math.max(0,(cur.data.__umRed||0)-2);if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(parseNum(cur.data.umM)+2);fill();calc();const mx=parseNum(cur.data.umM);if(!isNaN(mx)&&parseNum(cur.data.um)>mx)cur.data.um=String(mx)}}
+   if(u.loss){cur.data.um=String(parseNum(cur.data.um)+u.loss);cur.data.__umRed=Math.max(0,(cur.data.__umRed||0)-(u.red||2));if(!S.auto&&!isNaN(parseNum(cur.data.umM)))cur.data.umM=String(parseNum(cur.data.umM)+(u.red||2));fill();calc();const mx=parseNum(cur.data.umM);if(!isNaN(mx)&&parseNum(cur.data.um)>mx)cur.data.um=String(mx)}}
   if(u&&u.k==='ammo'){const a=AM_();a[u.v]=Math.max(0,(a[u.v]||0)-u.n);syncMuni();fill()}
   if(u&&u.k==='moda'){modaSub(u.i,u.t,u.q);fill()}
   if(u&&u.k==='acc'&&IT()[u.key]&&IT()[u.key].n===u.wn&&accRemove(u.key,u.n)){fill()}
@@ -1335,7 +1405,7 @@ document.addEventListener('click',e=>{
  if(!cur||cur.draft)return;
  const itn=e.target.closest('[data-it]');if(itn&&!e.target.closest('[data-act]')){e.preventDefault();openItem(itn.dataset.it);return}
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
- if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='wound')openWoundState();else if(a==='cpsy')openCpsy();else if(a==='mart')openMa();else if(a==='dip')openDeps();
+ if(a==='roleab'){if(e.target.closest('input'))return;openRoleAb()}else if(a==='statinfo')statInfo(t.textContent.trim());else if(a==='skinfo')skInfo(t.dataset.n);else if(a==='ammo')openAmmo();else if(a==='role')openRole();else if(a==='fc')openWounds();else if(a==='wound')openWoundState();else if(a==='cpsy')openCpsy();else if(a==='mart')openMa();else if(a==='rissa')openRissa();else if(a==='dip')openDeps();
  else if(a==='shop')openShop(t.dataset.t,t.dataset.z?{zone:t.dataset.z,fg:!!t.dataset.fg}:{});
  else if(a==='dice')openDice(+t.dataset.s);else if(a==='cwfocus')cwFocus(t.dataset.z);else if(a==='payrent')payRent();else if(a==='paylife')payLife();else if(a==='money')openMoney();
  else if(a==='chip'){const i=+t.dataset.i;t.dataset.c==='fc'?openWoundCard(i):openDepCard(i)}
@@ -1559,7 +1629,8 @@ function wpnExtra(r){let h=`<div class="is">${esc(r.s)} · danno ${r.d||'—'} �
  if(md.length||r.k==='Frecce'||r.k==='Granate'||r.k==='Razzi'){h+='<h3>Modalità di fuoco</h3>';md.forEach(m=>{if(MODES[m])h+=`<div class="id">${MODES[m]}</div>`});if(r.k==='Frecce')h+=`<div class="id">${MODES.fre}</div>`;if(r.k==='Granate'||r.k==='Razzi')h+=`<div class="id">${MODES.esp}</div>`}
  if(!r.md&&r.rg&&!/Arco|Lancia/.test(r.rg))h+='<h3>Modalità di fuoco</h3><div class="id"><b>Colpo Singolo</b>: un attacco per Azione. (Nessun Fuoco Automatico per quest’arma.)</div>';
  const o=ammoOpts(r);if(o.length)h+=`<h3>Munizioni utilizzabili</h3><div class="id">${o.map(x=>esc(x.l)).join(' · ')}${r.m?' · caricatore '+r.m:''}</div>`;
- const rg=r.rg?rangeHtml(r,/auto/.test(r.md||'')):'';
+ let rg=r.rg?rangeHtml(r,/auto/.test(r.md||'')):'';
+ if(r.mm&&r.mm.length>1){h+='<h3>Modalità, munizioni e VD per distanza</h3>'+r.mm.map(m=>{const c2=Object.assign({},r,m);return`<div class="id"><b>${esc(m.mn)}</b> · ${esc(c2.s)} · danno ${c2.d||'—'}${c2.m?' · caricatore '+c2.m:''}${c2.k?' · munizioni: '+esc(c2.k.replace(/,/g,' / ')):''}${c2.mx?'<br>'+esc(c2.mx):''}</div>`+(c2.rg?rangeHtml(c2,/auto/.test(c2.md||'')):'')}).join('');rg=''}
  if(rg)h+=`<h3>VD per distanza</h3>${rg}`;
  else if(r.c==='Mischia')h+='<h3>Portata</h3><div class="id">Arma da mischia: si usa a contatto (nessuna tabella di gittata).</div>';
  if(r.c!=='Insolite'&&r.c!=='Mischia'&&r.rg)h+=`<h3>Accessori</h3><div class="id">3 Slot Accessori. Accessori disponibili: ${ACC.map(a=>a[0]+' ('+eur(a[1])+')').join(', ')}. Montare lo stesso accessorio più volte è inutile.</div>`;
@@ -1637,6 +1708,23 @@ const W=n=>GD.weapons.find(w=>w.n===n);
 Object.assign(W('KTech TechHammer'),{x:'Cartucce a Pallini. Può impiegare Slug, Cartucce a Pallini o Razzi Smart. I Razzi Smart non richiedono il Cyberware Mirino.',p:1000,q:'',k:'Slug,Pallini,Razzi'});
 Object.assign(W('Sternmeyer M-04 (Fucile d’Assalto Variabile)'),{p:500,q:'B',m:'20',md:'auto,sopp',x:'Bassa Qualità. Combinazione. Fuoco Automatico (4). Fuoco di Soppressione. Un inceppamento blocca entrambe le modalità. Può impiegare Granate non-Base.'});
 W('Rostović Ulični Uništitelj').m='3';
+GD.ranges['Lanciarete']=GD.ranges['Shotgun (Slug)'].map((v,i)=>i<3?v:'—');
+{const S=(n,o,mm)=>{const w=W(n);if(!w){console.warn('manca',n);return}Object.assign(w,o);w.mm=mm};
+S('Eagletech Survivalist',{c:'Insolite',s:'Tiro con l’Arco',d:'4d6',m:'',k:'Frecce',rg:'Arco e Balestra',md:''},[{mn:'Balestra'},{mn:'Fucile d’Assalto',d:'5d6',m:'10',k:'Proiettili',rg:'Fucile d’Assalto',md:'',mx:'Fucile d’Assalto: niente Fuoco Automatico, 10 colpi, si usa con Tiro con l’Arco. In entrambe le modalità si può sfruttare il Mirino di Precisione integrato.'}]);
+S('Faisal’s Dead or Alive',{c:'Insolite'},[{mn:'Shotgun'},{mn:'Lanciarete',d:'—',m:'2',k:'',rg:'Lanciarete',md:'',mx:'Lanciarete di Bassa Qualità non rimovibile: 2 reti nel caricatore, CF 1, Armi a Spalla con la Tabella della Gittata degli Shotgun fino a 25 m. Se colpisce la rete avvolge il bersaglio in Lotta (reti multiple non cumulative): non può Muoversi né usare armi a due mani, −2 a tutte le Azioni fisiche. La rete ha 15 PF.'}]);
+S('Sternmeyer M-04 (Fucile d’Assalto Variabile)',{c:'Insolite',s:'Armi a Spalla',d:'5d6'},[{mn:'Fucile',ao:['Base']},{mn:'Lanciagranate',s:'Armi Pesanti',d:'6d6',m:'2',k:'Granate',rg:'Lanciagranate',md:'esp',ao:null,mx:'Lanciagranate: 2 Granate (anche non Base), si usa con Armi Pesanti. Fucile e lanciagranate hanno caricatori indipendenti, da ricaricare con un’Azione ciascuno. Un inceppamento blocca entrambe le modalità.'}]);
+S('KTech TechHammer',{c:'Insolite',s:'Armi a Spalla',d:'5d6',m:'4',k:'Slug,Pallini',rg:'Shotgun (Slug)',md:'pal'},[{mn:'Shotgun'},{mn:'Razzi Smart',s:'Armi Pesanti',d:'8d6',m:'2',k:'Razzi',rg:'Lanciarazzi',md:'esp',ao:['Smart'],mx:'Lanciarazzi con Armi Pesanti: usa solo Razzi Smart (il puntatore laser sostituisce il Cyberware Mirino). Il caricatore interno contiene 4 Slug Base oppure 2 Razzi Smart.'}]);
+S('Militech Mastiff SMG',{s:'Pistole',d:'2d6',m:'30',k:'Proiettili',rg:'Mitra',md:'auto,sopp'},[{mn:'Mitra'},{mn:'Shotgun',s:'Armi a Spalla',d:'5d6',m:'3',k:'Slug,Pallini',rg:'Shotgun (Slug)',md:'pal',mx:'Shotgun a 3 colpi: caricatore separato da quello del mitra, da ricaricare con un’Azione.'}]);
+S('Tommyknocker',{s:'Pistole',d:'4d6',m:'8',k:'Proiettili',rg:'Pistola'},[{mn:'Pistola Molto Pesante'},{mn:'Shotgun',s:'Armi a Spalla',d:'5d6',m:'2',k:'Slug,Pallini',rg:'Shotgun (Slug)',md:'pal',mx:'Shotgun di Bassa Qualità con caricatore tubolare da 2 colpi, da ricaricare separatamente. Senza FIS 10+ o due mani, dopo aver sparato l’arma vola via fino a 6 m.'}]);
+S('BudgetArms Triple Threat',{k:'Razzi',rg:'Lanciarazzi'},[{mn:'Lanciarazzi'},{mn:'Lanciagranate',d:'6d6',m:'1',k:'Granate',rg:'Lanciagranate',md:'esp',mx:'Lanciagranate Insolito di Bassa Qualità non rimovibile sotto la canna (capacità non indicata dal manuale: impostata a 1). Può usare Granate non Base.'}]);
+S('ModFire 10X',{s:'Pistole',d:'3d6',m:'8',f:'2',h:'1',o:'SÌ',k:'Proiettili',rg:'Pistola'},[{mn:'Pistola Pesante'},{mn:'Mitra',d:'2d6',m:'30',f:'1',h:'1',o:'SÌ',rg:'Mitra',md:'auto,sopp'},{mn:'Fucile d’Assalto',s:'Armi a Spalla',d:'5d6',m:'25',f:'1',h:'2',o:'NO',rg:'Fucile d’Assalto',md:'auto,sopp'}]);
+S('Sanroo Hello Cutie Ultra-K8',{d:'4d6',md:''},[{mn:'Pistola Molto Pesante'},{mn:'Mitra Pesante',d:'3d6',rg:'Mitra',md:'auto,sopp',sh:1,mx:'Si passa da una modalità all’altra con un’Azione; il caricatore da 30 colpi è lo stesso.'}]);
+S('Arasaka Prototipo di Fucile d’Assalto Variabile',{},[{mn:'Fucile d’Assalto'},{mn:'Cannone a Rotaia',m:'8',k:'',md:'',mx:'Cannone a Rotaia: niente Fuoco Automatico né Colpi Mirati; ignora le Armature con meno di PA 7. Ogni colpo usa una delle 8 cariche della batteria (ricarica 1 ora; batteria di scorta 50 E$). Cambio modalità: un’Azione, prima dell’Iniziativa.'}]);
+S('Militech Fox (Pistola a Doppio Munizionamento)',{},[{mn:'Caricatore 1',mx:'Due caricatori da 10 colpi, ciascuno con un tipo di Munizioni diverso (anche non Base). A ogni colpo si sceglie quale usare; si ricaricano separatamente.'},{mn:'Caricatore 2',mx:'Due caricatori da 10 colpi, ciascuno con un tipo di Munizioni diverso (anche non Base). A ogni colpo si sceglie quale usare; si ricaricano separatamente.'}]);
+S('Pursuit Security Inc. Bouncer',{s:'Armi da Mischia',d:'2d6',m:'8',f:'2'},[{mn:'Storditore'},{mn:'Microwaver',s:'Pistole',d:'—',f:'1',sh:1,mx:'Microwaver: nessun danno diretto (effetti EMP, CPRED pag. 348). Condivide la batteria da 8 cariche con lo Storditore: a batteria scarica nessuna delle due modalità funziona.'}]);
+GD.tx['Sternmeyer M-04 (Fucile d’Assalto Variabile)']="Sternmeyer M-04\nSternmeyer\n\nL’M-04 della Sternmeyer è una compatta arma d’assalto multiruolo, ideata per risolvere rapidamente ogni situazione. Il primo prototipo di questo fucile bullpup risultò troppo leggero, per cui venne aggiunto un lanciagranate come contrappeso.\n\nFu una decisione ispirata dal dio degli armaioli. Il caricatore delle granate è agganciato alla parte inferiore del lanciatore, mentre quello del fucile è inserito nel calcio. L’M-04 non ha bisogno d’altro, è un’arma bilanciata, che pesa appena 4,5 kg e distrugge tutto ciò che incontra. L’unico problema è il grilletto a doppia funzione piuttosto “duro”, ma compensato dall’incredibile versatilità.\n\nIl M-04 è una Combinazione Insolita di Fucile e Lanciagranate di Bassa Qualità, dotati di caricatori indipendenti. Il primo contiene 20 colpi, il secondo 2 Granate. Devono essere ricaricati separatamente, usando un’Azione per ciascuno. Se una delle due modalità s’inceppa, l’intera arma diventa inutilizzabile finché non si impiega un’Azione per correggerne il malfunzionamento. Pur essendo un’arma Insolita, può usare Granate non Base.";if(GD.tx['Zhirafa Rhinocefist'])GD.tx['Zhirafa Rhinocefist']=GD.tx['Zhirafa Rhinocefist'].replace(/^\(Molto Oneroso\)\s*/,'');
+const dr=GD.drugs.find(d=>d.n==='Immunosoppressori');if(dr){dr.gain='2d6';dr.nodep=1}}
+
 const jk=t=>(t||'').replace(/\s*—?\s*(descrizioni complete per|complete per)\s*$/,'').replace(/rimuo- vere/g,'rimuovere');
 GD.weapons.forEach(w=>w.x=jk(w.x));GD.armor.forEach(a=>a.d=jk(a.d));GD.gear.forEach(g=>g.d=jk(g.d));GD.veh.forEach(v=>v.d=jk(v.d));
 })();

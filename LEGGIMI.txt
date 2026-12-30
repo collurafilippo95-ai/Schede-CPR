@@ -148,3 +148,11 @@ Controllo totale del catalogo su tutti i documenti del progetto. Aggiunto quel c
 - Equipaggiamento: tutta la Lista Generale del Manuale Base (52 oggetti: Binocolo, Borsa da Meditech, Tecnoscanner, Cyberdeck Bassa/Standard/Alta Qualita', Criopompa, Visore Virtuality, ecc.), Telai Lineari esterni Beta/Sigma, farmaci Meditech (Antibiotico, Rapidetox, Speedheal, Stim, Surge), hardware per Cyberdeck base, 15 Programmi e 15 Black ICE/Demoni (categorie Programmi e Black ICE).
 - Da "Tutto sugli Agent": Breacher, Crunch Whistle, 4 Agent (Segotari Double Agent, Wyzard Merlyn, Zetatech Grade A e A-Plus) e 11 App.
 - Controllo requisiti: "Disco Ex" richiede lo Slot Cyberdeck per Neuroporta; un solo Speedware anche con il Sandevistan Sperimentale.
+
+=== v29 ===
+- Armi composite (fucile+lanciagranate, balestra, lanciarete, ecc.): ogni modalita' ha abilita', danno, caricatore, munizioni e VD per distanza propri. Nella carta dell'arma scegli la "Modalita' attiva"; la scheda (danno, colpi, note) si aggiorna. Valgono per Sternmeyer M-04, Eagletech Survivalist, Faisal's Dead or Alive (nuova modalita' Lanciarete), KTech TechHammer, Militech Mastiff, Tommyknocker, Triple Threat, ModFire 10X, Ultra-K8, Prototipo Arasaka (Cannone a Rotaia), Militech Fox (2 caricatori), Bouncer.
+- Sternmeyer M-04: ora e' un'arma a spalla (il lanciagranate usa Armi Pesanti); corretta la descrizione che era quella del Prototipo Arasaka.
+- Pulsante "Rissa" (pag. 1, accanto ad Arti Marziali): regole (attacco, danno per FIS, cyberbraccio, colpo mirato, lottare, strangolare, lanciare) e riga "Rissa" nella sezione armi con danno aggiornato in automatico.
+- Consumabili: Speedheal cura FIS+VOL PF (non se Morente, 1 al giorno), Stim ignora le penalita' di Ferito Gravemente per 1 ora, Rapidetox toglie gli effetti di droga, Antibiotico e Surge attivano il loro effetto. Droghe: Prime Time, Sixgun, Timewarp, Berserker, Blue Glass, Piranha Smash e Immunosoppressori (+2d6 Umanita') applicano gli effetti. Black Lace ignora le penalita' di Ferito Gravemente.
+- Cyberware da montare in coppia (cyberocchi, cybergambe...): costo doppio, Umanita' persa due volte (due tiri) e massima -4.
+- Biomonitor installato di base come Alveolo e Connettore, senza costo.
